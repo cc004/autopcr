@@ -1,4 +1,5 @@
 from collections import Counter
+from pydantic import PrivateAttr
 from .base import Component, RequestHandler
 from .apiclient import apiclient
 from ..model.modelbase import *
@@ -17,6 +18,9 @@ from asyncio import Lock
 _data_lck = Lock()
 
 class datamgr(BaseModel, Component[apiclient]):
+    if not PYDANTIC_V2:
+        _container: apiclient = PrivateAttr()
+
     ready: bool = False
     settings: IniSetting = None
     stamina_full_recovery_time: int = 0
@@ -62,7 +66,7 @@ class datamgr(BaseModel, Component[apiclient]):
     cleared_byway_quest_id_set: Set[int] = set({})
     return_fes_info_list: List[ReturnFesInfo] = None
     data_time: int = 0
-    version: int = 7
+    version: int = 8
     caravan_dishes: typing.Counter[int] = Counter()
     user_clan_battle_ex_equip_restriction: Dict[int, RestrictionExtraEquip] = {}
     talent_quest_area_info: Dict[int, TalentQuestAreaInfo] = {}
@@ -74,6 +78,11 @@ class datamgr(BaseModel, Component[apiclient]):
     alces_appear_story_flag: int = 0
     alces_receive_tutorial_item_flag: int = 0
     unit_role_gacha_exec_count: int = 0
+
+    def __setstate__(self, state):
+        if PYDANTIC_V2 and not isinstance(state.get("__pydantic_fields_set__"), set):
+            raise ValueError("Incompatible Pydantic client cache")
+        super().__setstate__(state)
 
     @staticmethod
     async def try_update_database(ver: int):
