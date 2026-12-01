@@ -2,7 +2,7 @@ from typing import Dict, List, Set
 
 from ...util.ilp_solver import memory_use_average
 
-from ...model.common import ChangeRarityUnit, DeckListData, GachaPointInfo, GrandArenaHistoryDetailInfo, GrandArenaHistoryInfo, GrandArenaSearchOpponent, ProfileUserInfo, RankingSearchOpponent, RedeemUnitInfo, RedeemUnitSlotInfo, UnitData, UnitDataLight, VersusResult, VersusResultDetail
+from ...model.common import ChangeRarityUnit, DeckListData, GachaBonusResult, GachaPointInfo, GrandArenaHistoryDetailInfo, GrandArenaHistoryInfo, GrandArenaSearchOpponent, ProfileUserInfo, RankingSearchOpponent, RedeemUnitInfo, RedeemUnitSlotInfo, UnitData, UnitDataLight, VersusResult, VersusResultDetail
 from ...model.responses import GachaIndexResponse, PsyTopResponse
 from ...db.models import GachaExchangeLineup
 from ...model.custom import ArenaQueryResult, GachaReward, ItemType, eRedeemUnitUnlockCondition
@@ -393,8 +393,19 @@ class gacha_exchange_chara(Module):
             raise AbortError(f"当前pt为{gacha_point.current_point}<{gacha_point.max_point}，未到达天井")
 
         resp = await client.gacha_exchange_point(exchange_id, gacha_exchange_unit_id, gacha_point.current_point)
-        msg = await client.serialize_reward_summary(resp.reward_info_list)
-        self._log(f"兑换了{db.get_unit_name(gacha_exchange_unit_id)}，获得了:\n{msg}")
+        rewards = [item for item in resp.reward_info_list or [] if item.type != eInventoryType.Unit]
+        for slot in GachaBonusResult.__fields__:
+            items = getattr(resp.bonus_reward_info_list, slot, None) or [getattr(resp.bonus_reward_info, slot, None)]
+            for item in items:
+                if item is not None and db.is_unit_memory((item.type, item.id)):
+                    if item.received is not None:
+                        item = item.copy(update={"count": item.received})
+                    rewards.append(item)
+
+        msg = f"兑换了{db.get_unit_name(gacha_exchange_unit_id)}"
+        if rewards:
+            msg += f"，获得了:\n{await client.serialize_reward_summary(rewards)}"
+        self._log(msg)
 
 
 @description('查看会战支援角色的详细数据，拒绝内鬼！')
