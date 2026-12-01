@@ -1466,6 +1466,20 @@ class GachaExchangePointResponse(responses.GachaExchangePointResponse):
             for item in self.reward_info_list:
                 mgr.update_inventory(item)
 
+        for slot in GachaBonusResult.__fields__:
+            items = getattr(self.bonus_reward_info_list, slot, None) or [getattr(self.bonus_reward_info, slot, None)]
+            for item in items:
+                if item is None or not db.is_unit_memory((item.type, item.id)):
+                    continue
+                if item.stock is not None:
+                    mgr.update_inventory(item)
+                else:
+                    token = (item.type, item.id)
+                    gained = item.received if item.received is not None else item.count
+                    current = mgr.get_inventory(token)
+                    if gained is not None and current is not None:
+                        mgr.set_inventory(token, current + gained)
+
 @handles
 class UnitEquipExResponse(responses.UnitEquipExResponse):
     async def update(self, mgr: datamgr, request):
