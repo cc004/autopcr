@@ -410,6 +410,9 @@ unique_equip_2_pure_memory_id = [
         117801, # 瓜扇
         117701, # 瓜狗
         117901, # 瓜爆
+        119901, # 圣诞宫子
+        119301, # 圣诞璃乃
+        119201, # 圣诞真阳
 ]
 @conditional_execution1("very_hard_sweep_run_time", ["vh庆典"])
 @description('储备专二需求的150碎片' + ','.join(db.get_unit_name(unit_id) for unit_id in unique_equip_2_pure_memory_id))
