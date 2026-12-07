@@ -1114,12 +1114,12 @@ class pcrclient(apiclient):
         req.id = 0
         return await self.request(req)
 
-    async def get_tower_top(self):
+    async def get_tower_top(self, *, return_cleared_ex_quest: bool = False) -> TowerTopResponse:
         if not self.data.is_quest_cleared(11009001):
             raise SkipError("未解锁露娜塔")
         req = TowerTopRequest()
         req.is_first = 1
-        req.return_cleared_ex_quest = 0
+        req.return_cleared_ex_quest = int(return_cleared_ex_quest)
         return await self.request(req)
 
     async def tower_cloister_battle_skip(self, times: int):
