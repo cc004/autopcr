@@ -809,18 +809,19 @@ class GachaExecResponse(responses.GachaExecResponse):
     async def update(self, mgr: datamgr, request):
         if self.reward_info_list:
             for item in self.reward_info_list:
-                mgr.update_inventory(item)
+                mgr.update_inventory(item, is_reward=True)
 
-        if self.bonus_reward_info:
-            for item in vars(self.bonus_reward_info).values():
+        for slot in GachaBonusResult.__fields__:
+            items = getattr(self.bonus_reward_info_list, slot, None) or [getattr(self.bonus_reward_info, slot, None)]
+            for item in items:
                 if item is not None:
-                    mgr.update_inventory(item)
+                    mgr.update_inventory(item, is_reward=True)
 
         if self.prize_reward_info:
             for prize in vars(self.prize_reward_info).values():
                 if prize is not None:
                     for item in prize.rewards:
-                        mgr.update_inventory(item)
+                        mgr.update_inventory(item, is_reward=True)
 
         if self.gacha_point_info:
             mgr.gacha_point[self.gacha_point_info.exchange_id] = self.gacha_point_info
@@ -1464,21 +1465,13 @@ class GachaExchangePointResponse(responses.GachaExchangePointResponse):
             mgr.gacha_point[self.gacha_point_info.exchange_id] = self.gacha_point_info
         if self.reward_info_list:
             for item in self.reward_info_list:
-                mgr.update_inventory(item)
+                mgr.update_inventory(item, is_reward=True)
 
         for slot in GachaBonusResult.__fields__:
             items = getattr(self.bonus_reward_info_list, slot, None) or [getattr(self.bonus_reward_info, slot, None)]
             for item in items:
-                if item is None:
-                    continue
-                if item.stock is not None:
-                    mgr.update_inventory(item)
-                else:
-                    token = (item.type, item.id)
-                    gained = item.received if item.received is not None else item.count
-                    current = mgr.get_inventory(token)
-                    if gained is not None and current is not None:
-                        mgr.set_inventory(token, current + gained)
+                if item is not None:
+                    mgr.update_inventory(item, is_reward=True)
 
 @handles
 class UnitEquipExResponse(responses.UnitEquipExResponse):

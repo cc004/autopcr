@@ -542,12 +542,22 @@ class datamgr(BaseModel, Component[apiclient]):
 
         return ret
 
-    def update_inventory(self, item: InventoryInfo):
+    def update_inventory(self, item: InventoryInfo, is_reward: bool = False):
         token = (item.type, item.id)
         if token == db.mana:
-            self.gold.gold_id_free = item.stock
+            if item.stock is not None or not is_reward:
+                self.gold.gold_id_free = item.stock
+            elif self.gold and self.gold.gold_id_free is not None:
+                gained = item.received if item.received is not None else item.count
+                if gained is not None:
+                    self.gold.gold_id_free += gained
         elif token == db.jewel:
-            self.jewel.free_jewel = item.stock
+            if item.stock is not None or not is_reward:
+                self.jewel.free_jewel = item.stock
+            elif self.jewel and self.jewel.free_jewel is not None:
+                gained = item.received if item.received is not None else item.count
+                if gained is not None:
+                    self.jewel.free_jewel += gained
         elif item.type == eInventoryType.Unit:
             self.unit[item.id] = item.unit_data
             if item.id not in self.unit_love_data:
@@ -556,17 +566,24 @@ class datamgr(BaseModel, Component[apiclient]):
                 self.unit_love_data[unit_id].chara_id = unit_id
                 self.unit_love_data[unit_id].chara_love = 0
                 self.unit_love_data[unit_id].love_level = 0
-        elif item.type == eInventoryType.ExtraEquip and item.ex_equip:
-            self.ex_equips[item.ex_equip.serial_id] = item.ex_equip
+        elif item.type == eInventoryType.ExtraEquip:
+            if item.ex_equip:
+                self.ex_equips[item.ex_equip.serial_id] = item.ex_equip
         elif item.type == eInventoryType.CaravanDish:
             if item.stock is not None:
                 self.caravan_dishes[item.id] = item.stock
             elif item.received is not None:
                 self.caravan_dishes[item.id] += item.received
-            else:
+            elif item.count is not None:
                 self.caravan_dishes[item.id] += item.count
         else:
-            self.inventory[token] = item.stock
+            if item.stock is not None or not is_reward:
+                self.inventory[token] = item.stock
+            else:
+                gained = item.received if item.received is not None else item.count
+                current = self.get_inventory(token)
+                if gained is not None and current is not None:
+                    self.set_inventory(token, current + gained)
 
     def recover_max_time(self, quest: int) -> int:
         if db.is_normal_quest(quest):
