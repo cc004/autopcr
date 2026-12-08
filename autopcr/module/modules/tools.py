@@ -397,7 +397,7 @@ class gacha_exchange_chara(Module):
         for slot in GachaBonusResult.__fields__:
             items = getattr(resp.bonus_reward_info_list, slot, None) or [getattr(resp.bonus_reward_info, slot, None)]
             for item in items:
-                if item is not None and db.is_unit_memory((item.type, item.id)):
+                if item is not None:
                     if item.received is not None:
                         item = item.copy(update={"count": item.received})
                     rewards.append(item)

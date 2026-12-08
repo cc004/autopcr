@@ -1469,7 +1469,7 @@ class GachaExchangePointResponse(responses.GachaExchangePointResponse):
         for slot in GachaBonusResult.__fields__:
             items = getattr(self.bonus_reward_info_list, slot, None) or [getattr(self.bonus_reward_info, slot, None)]
             for item in items:
-                if item is None or not db.is_unit_memory((item.type, item.id)):
+                if item is None:
                     continue
                 if item.stock is not None:
                     mgr.update_inventory(item)
