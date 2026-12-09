@@ -13,6 +13,7 @@ from ..db.dbmgr import instance as dbmgr
 from ..db.database import db
 from ..db.models import ItemDatum, TrainingQuestDatum
 from ..util.linq import flow
+from ..util.logger import instance as logger
 from asyncio import Lock
 
 _data_lck = Lock()
@@ -545,9 +546,27 @@ class datamgr(BaseModel, Component[apiclient]):
     def update_inventory(self, item: InventoryInfo):
         token = (item.type, item.id)
         if token == db.mana:
-            self.gold.gold_id_free = item.stock
+            if item.stock is not None:
+                self.gold.gold_id_free = item.stock
+            else:
+                gained = item.received if item.received is not None else item.count
+                if gained is None:
+                    logger.warning('Unhandled mana inventory update: %s', item)
+                elif self.gold and self.gold.gold_id_free is not None:
+                    self.gold.gold_id_free += gained
+                else:
+                    logger.warning('Skipped mana inventory increment because current stock is None: %s', item)
         elif token == db.jewel:
-            self.jewel.free_jewel = item.stock
+            if item.stock is not None:
+                self.jewel.free_jewel = item.stock
+            else:
+                gained = item.received if item.received is not None else item.count
+                if gained is None:
+                    logger.warning('Unhandled jewel inventory update: %s', item)
+                elif self.jewel and self.jewel.free_jewel is not None:
+                    self.jewel.free_jewel += gained
+                else:
+                    logger.warning('Skipped jewel inventory increment because current stock is None: %s', item)
         elif item.type == eInventoryType.Unit:
             self.unit[item.id] = item.unit_data
             if item.id not in self.unit_love_data:
@@ -556,17 +575,34 @@ class datamgr(BaseModel, Component[apiclient]):
                 self.unit_love_data[unit_id].chara_id = unit_id
                 self.unit_love_data[unit_id].chara_love = 0
                 self.unit_love_data[unit_id].love_level = 0
-        elif item.type == eInventoryType.ExtraEquip and item.ex_equip:
-            self.ex_equips[item.ex_equip.serial_id] = item.ex_equip
+        elif item.type == eInventoryType.ExtraEquip:
+            if item.ex_equip is not None:
+                self.ex_equips[item.ex_equip.serial_id] = item.ex_equip
+            elif item.stock is None and (item.received is not None or item.count is not None):
+                pass  # EX装备满仓进礼物箱或自动分解时不返回ex_equip实例
+            else:
+                logger.warning('Unhandled ExtraEquip inventory update: %s', item)
         elif item.type == eInventoryType.CaravanDish:
             if item.stock is not None:
                 self.caravan_dishes[item.id] = item.stock
             elif item.received is not None:
                 self.caravan_dishes[item.id] += item.received
-            else:
+            elif item.count is not None:
                 self.caravan_dishes[item.id] += item.count
+            else:
+                logger.warning('Unhandled CaravanDish inventory update: %s', item)
         else:
-            self.inventory[token] = item.stock
+            if item.stock is not None:
+                self.inventory[token] = item.stock
+            else:
+                gained = item.received if item.received is not None else item.count
+                current = self.get_inventory(token)
+                if gained is None:
+                    logger.warning('Unhandled inventory update: %s', item)
+                elif current is not None:
+                    self.set_inventory(token, current + gained)
+                else:
+                    logger.warning('Skipped inventory increment because current stock is None: %s', item)
 
     def recover_max_time(self, quest: int) -> int:
         if db.is_normal_quest(quest):
