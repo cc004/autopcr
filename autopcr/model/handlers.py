@@ -32,9 +32,6 @@ class SourceIniGetMaintenanceStatusResponse(sdkrequests.SourceIniGetMaintenanceS
 @handles
 class CaravanTopResponse(responses.CaravanTopResponse):
     async def update(self, mgr: datamgr, request):
-        if self.caravan_item_list:
-            for item in self.caravan_item_list:
-                mgr.update_inventory(item)
         if self.init_reward_list:
             for item in self.init_reward_list:
                 mgr.update_inventory(item)
@@ -46,6 +43,9 @@ class CaravanTopResponse(responses.CaravanTopResponse):
                 mgr.update_inventory(item)
         if self.reset_reward:
             for item in self.reset_reward:
+                mgr.update_inventory(item)
+        if self.caravan_item_list:
+            for item in self.caravan_item_list:
                 mgr.update_inventory(item)
 
 @handles
@@ -324,11 +324,11 @@ class ShopBuyResponse(responses.ShopBuyResponse):
     async def update(self, mgr: datamgr, request):
         if self.user_gold:
             mgr.gold = self.user_gold
-        if self.item_data:
-            for item in self.item_data:
-                mgr.update_inventory(item)
         if self.purchase_list:
             for item in self.purchase_list:
+                mgr.update_inventory(item)
+        if self.item_data:
+            for item in self.item_data:
                 mgr.update_inventory(item)
         if self.user_jewel:
             mgr.jewel = self.user_jewel
@@ -730,7 +730,7 @@ class SevenMissionAcceptResponse(responses.SevenMissionAcceptResponse):
 @handles
 class MreBattleSkipResponse(responses.MreBattleSkipResponse):
     async def update(self, mgr: datamgr, request):
-        for reward_list in (self.item_list, self.clear_reward_list, self.challenge_reward_list):
+        for reward_list in (self.clear_reward_list, self.challenge_reward_list, self.item_list):
             for item in reward_list or []:
                 mgr.update_inventory(item)
         if self.user_gold:
@@ -751,13 +751,13 @@ class HatsuneBossBattleSkipResponse(responses.HatsuneBossBattleSkipResponse):
             for result in self.crush_reward_list:
                 for item in result.reward_list:
                     mgr.update_inventory(item)
-        if self.item_list:
-            for item in self.item_list:
-                mgr.update_inventory(item)
         if self.quest_result_list:
             for result in self.quest_result_list:
                 for item in result.reward_list:
                     mgr.update_inventory(item)
+        if self.item_list:
+            for item in self.item_list:
+                mgr.update_inventory(item)
         if self.user_gold:
             mgr.gold = self.user_gold
 
@@ -809,19 +809,19 @@ class GachaExecResponse(responses.GachaExecResponse):
     async def update(self, mgr: datamgr, request):
         if self.reward_info_list:
             for item in self.reward_info_list:
-                mgr.update_inventory(item, is_reward=True)
+                mgr.update_inventory(item)
 
         for slot in GachaBonusResult.__fields__:
             items = getattr(self.bonus_reward_info_list, slot, None) or [getattr(self.bonus_reward_info, slot, None)]
             for item in items:
                 if item is not None:
-                    mgr.update_inventory(item, is_reward=True)
+                    mgr.update_inventory(item)
 
         if self.prize_reward_info:
             for prize in vars(self.prize_reward_info).values():
                 if prize is not None:
                     for item in prize.rewards:
-                        mgr.update_inventory(item, is_reward=True)
+                        mgr.update_inventory(item)
 
         if self.gacha_point_info:
             mgr.gacha_point[self.gacha_point_info.exchange_id] = self.gacha_point_info
@@ -1232,15 +1232,15 @@ class UnitMultiPromotionResponse(responses.UnitMultiPromotionResponse):
         mgr.unit[self.unit_data.id] = self.unit_data
         if self.user_gold:
             mgr.gold = self.user_gold
+        if self.refund_items:
+            for item in self.refund_items:
+                mgr.update_inventory(item)
         if self.item_data:
             for item in self.item_data:
                 mgr.update_inventory(item)
         if self.equip_list:
             for equip in self.equip_list:
                 mgr.update_inventory(equip)
-        if self.refund_items:
-            for item in self.refund_items:
-                mgr.update_inventory(item)
 
 @handles
 class ShopWithdrawGoldFromBankResponse(responses.ShopWithdrawGoldFromBankResponse):
@@ -1465,13 +1465,13 @@ class GachaExchangePointResponse(responses.GachaExchangePointResponse):
             mgr.gacha_point[self.gacha_point_info.exchange_id] = self.gacha_point_info
         if self.reward_info_list:
             for item in self.reward_info_list:
-                mgr.update_inventory(item, is_reward=True)
+                mgr.update_inventory(item)
 
         for slot in GachaBonusResult.__fields__:
             items = getattr(self.bonus_reward_info_list, slot, None) or [getattr(self.bonus_reward_info, slot, None)]
             for item in items:
                 if item is not None:
-                    mgr.update_inventory(item, is_reward=True)
+                    mgr.update_inventory(item)
 
 @handles
 class UnitEquipExResponse(responses.UnitEquipExResponse):
