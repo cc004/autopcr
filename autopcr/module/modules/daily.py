@@ -274,7 +274,7 @@ _USER_INFO_DISPLAY_ORDER = (
 @description('展示基本信息，固定显示玩家名、体力、等级、钻石、母猪石、全角色战力，可自定义显示其他信息')
 @name('基本信息')
 @default(True)
-@booltype('user_info_show_warnings', '汇总本次警告和中止提示', True)
+@booltype('user_info_show_warnings', '汇总警告', True)
 @multichoice(
     "user_info_display", "显示信息",
     ['心碎', '星幽碎片', '炼金点数', '香水'],
