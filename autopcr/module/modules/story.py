@@ -1,7 +1,7 @@
 from ..modulebase import *
 from ..config import *
 from ...core.pcrclient import pcrclient
-from ...core.apiclient import ApiException, NetworkException, apiclient
+from ...core.apiclient import apiclient
 from ...model.error import *
 from ...db.database import db
 from ...model.enums import *
@@ -122,25 +122,12 @@ class main_story_reading(Module):
 @name('阅读露娜塔剧情')
 @default(True)
 class tower_story_reading(Module):
-    async def _check_ex_quest_progress(self, client: pcrclient, quest_id: int) -> bool:
-        try:
-            top = await client.get_tower_top(return_cleared_ex_quest=True)
-        except ApiException as error:
-            self._log(f"tower/top 查询失败，status={error.status}，result_code={error.result_code}，{error}")
-            return False
-        except (NetworkException, SkipError) as error:
-            self._log(f"tower/top 查询未完成（{type(error).__name__}）")
-            return False
-
-        cleared = top.cleared_ex_quest_ids
-        is_cleared = cleared is not None and quest_id in cleared
-        if cleared is None:
-            progress = "未返回 cleared_ex_quest_ids"
-        else:
-            progress = (f"cleared_ex_quest_ids 包含 {quest_id}={is_cleared}，"
-                        f"共 {len(cleared)} 项，最大的 5 个 ID={sorted(cleared)[-5:]}")
-        self._log(f"tower/top 返回 next_quest_id={top.next_quest_id}，{progress}")
-        return is_cleared
+    async def _is_summit_ex_cleared(self, client: pcrclient, quest_id: int) -> bool:
+        tower = client.data.tower_status
+        if tower is not None and tower.max_cleared_ex_quest_id == quest_id:
+            return True
+        top = await client.get_tower_top(return_cleared_ex_quest=True)
+        return quest_id in (top.cleared_ex_quest_ids or [])
 
     async def do_task(self, client: pcrclient):
         read_story = set(client.data.read_story_ids)
@@ -153,36 +140,19 @@ class tower_story_reading(Module):
                 continue
 
             quest_id = story.unlock_quest_id
-            story_info = (f"《{story.title}》story_id={story.story_id}，"
-                          f"pre_story_id={story.pre_story_id}，unlock_quest_id={quest_id}")
             if not await client.unlock_quest_id(quest_id):
-                quest = db.tower_quest.get(quest_id)
-                ex_floor = None
-                if quest is not None:
-                    required_floor = str(quest.floor_num)
+                # 第 30 章第 4 话要求通关 780 层 EX，普通塔层进度无法判定。
+                if story.story_id == 7030004 and quest_id == 72570780:
+                    if not await self._is_summit_ex_cleared(client, quest_id):
+                        self._log(f"《{story.title}》需先通关 780 层 EX")
+                        break
                 else:
-                    ex_floor = next((q.floor_num for q in db.tower_quest.values()
-                                     if q.open_tower_ex_quest_id == quest_id), None)
-                    required_floor = f"{ex_floor} 层 EX" if ex_floor is not None else "未找到对应塔层"
-                tower = client.data.tower_status
-                cleared_floor = tower.cleared_floor_num if tower is not None else None
-                cleared_ex = tower.max_cleared_ex_quest_id if tower is not None else None
-                # EX 分别记录通关。登录只返回最高已通关 ID，其他 EX 需查通关名单。
-                ex_cleared = ex_floor is not None and (
-                    cleared_ex == quest_id or await self._check_ex_quest_progress(client, quest_id)
-                )
-                if not ex_cleared:
-                    self._log(f"{story_info}，未确认所需关卡已通关，未请求剧情接口。"
-                              f"要求楼层={required_floor}，登录 cleared_floor_num={cleared_floor}，"
-                              f"max_cleared_ex_quest_id={cleared_ex}")
+                    quest = db.tower_quest.get(quest_id)
+                    requirement = f"第 {quest.floor_num} 层" if quest is not None else f"关卡 {quest_id}"
+                    self._log(f"《{story.title}》需先通关{requirement}")
                     break
 
-            try:
-                await client.read_story(story.story_id)
-            except ApiException as error:
-                self._log(f"{story_info}，剧情接口返回错误，"
-                          f"status={error.status}，result_code={error.result_code}")
-                raise
+            await client.read_story(story.story_id)
             read_story.add(story.story_id)
             read_count += 1
             self._log(f"阅读了{story.title}")
