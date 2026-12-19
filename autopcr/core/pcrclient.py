@@ -1751,7 +1751,6 @@ class pcrclient(apiclient):
                 quest_id = quest,
                 daily_clear_count = 0,
             ))
-            qinfo.__dict__['daily_recovery_count'] = 0
         else:
             if not quest in self.data.quest_dict:
                 raise AbortError(f"任务{name}未通关或不存在")
@@ -1761,12 +1760,8 @@ class pcrclient(apiclient):
                 raise AbortError(f"任务{name}未三星")
 
         info = db.quest_info[quest]
-        if db.is_talent_quest(quest): # fix
-            setattr(info, 'daily_limit', self.data.settings.talent_quest.daily_clear_limit_count)
-        elif db.is_abyss_quest(quest):
-            setattr(info, 'daily_limit', self.data.settings.abyss.daily_clear_limit_count)
-
-        if info.daily_limit and is_total:
+        daily_limit = self.data.get_quest_daily_limit(quest)
+        if daily_limit and is_total:
             times -= qinfo.daily_clear_count
         if self.quest_skip_remaining is not None:
             times = min(times, self.quest_skip_remaining)
@@ -1775,12 +1770,18 @@ class pcrclient(apiclient):
         if not stamina_coefficient: stamina_coefficient = 100
         result: List[InventoryInfo] = []
         clear_count = 0
-        async def skip(times) -> Tuple[bool, List[InventoryInfo]]:
+        async def skip(times: int, reset: bool = False) -> Tuple[bool, List[InventoryInfo]]:
             while self.data.stamina < int(math.floor((info.stamina * (stamina_coefficient / 100)))) * times:
                 if self.stamina_recover_cnt > self.data.recover_stamina_exec_count:
                     await self.recover_stamina()
                 else:
                     return True, []
+            # 确认体力足够扫荡后再消耗宝石重置。
+            if reset:
+                if db.is_talent_quest(quest):
+                    await self.talent_quest_recovery_challenge(db.get_talent_id_from_quest_id(quest))
+                else:
+                    await self.recover_challenge(quest)
             if db.is_shiori_quest(quest):
                 event = db.quest_to_event[quest].event_id
                 resp = await self.shiori_quest_skip(event, quest, times)
@@ -1811,21 +1812,20 @@ class pcrclient(apiclient):
             return False, result
 
         no_stamina = False
-        if info.daily_limit:
-            max_times = ((self.data.recover_max_time(quest) if recover else 0) + 1) * info.daily_limit - qinfo.daily_clear_count
+        if daily_limit:
+            max_times = ((self.data.recover_max_time(quest) if recover else 0) + 1) * daily_limit - qinfo.daily_clear_count
             times = min(times, max_times)
             if times <= 0:
                 raise SkipError(f"任务{name}已达最大次数")
-            remain = info.daily_limit * (qinfo.daily_recovery_count + 1) - qinfo.daily_clear_count
+            remain = daily_limit * (getattr(qinfo, 'daily_recovery_count', 0) + 1) - qinfo.daily_clear_count
+            if remain < 0:
+                raise SkipError(f"任务{name}已挑战次数超出当前上限，跳过重置")
             while times > 0:
-                if remain == 0:
-                    if db.is_talent_quest(quest):
-                        await self.talent_quest_recovery_challenge(db.get_talent_id_from_quest_id(quest))
-                    else:
-                        await self.recover_challenge(quest)
-                    remain = info.daily_limit
+                reset = remain == 0
+                if reset:
+                    remain = daily_limit
                 t = min(times, remain)
-                no_stamina, resp = await skip(t)
+                no_stamina, resp = await skip(t, reset)
                 if no_stamina:
                     break
 
