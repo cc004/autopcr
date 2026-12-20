@@ -167,6 +167,28 @@ class datamgr(BaseModel, Component[apiclient]):
     def get_dungeon_mana_campaign_times(self) -> int:
         return self.get_campaign_times(db.is_dungeon_mana_campaign) // 1000
 
+    def get_quest_daily_limit(self, quest: int) -> int:
+        """每轮挑战上限，首次挑战和重置后均计入次数庆典。"""
+        if db.is_abyss_quest(quest):
+            return self.settings.abyss.daily_clear_limit_count
+        if db.is_talent_quest(quest):
+            base = self.settings.talent_quest.daily_clear_limit_count
+            category = eCampaignCategory.CHALLENGE_NUM_TALENT_QUEST
+        else:
+            base = db.quest_info[quest].daily_limit
+            if db.is_hard_quest(quest):
+                category = eCampaignCategory.CHALLENGE_NUM_HARD
+            elif db.is_very_hard_quest(quest):
+                category = eCampaignCategory.CHALLENGE_NUM_VERY_HARD
+            else:
+                return base
+
+        # 次数庆典的 value 是追加次数，直接使用原值。
+        return base + self.get_campaign_times(
+            lambda cid: db.campaign_schedule[cid].campaign_category == category
+            and db.is_quest_effective_scope_in_campaign(quest, cid)
+        )
+
     def get_quest_stamina_half_campaign_times(self, quest: int) -> int:
         func = lambda campaign_id: \
             (

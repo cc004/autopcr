@@ -107,6 +107,8 @@ class CampaignSchedule(ISchedule):
         return super().enabled and db.campaign_schedule[self.id].lv_to == -1
 
     def get_description(self) -> str:
+        if self.campaign_category == eCampaignCategory.FREE_RECOVERY_TALENT_QUEST:
+            return "深域本 免费重置"
         cat = eCampaignCategory(self.campaign_category).name.split('_')
         for i in range(1, len(cat)):
             high_part = '_'.join(cat[:i])
@@ -114,6 +116,8 @@ class CampaignSchedule(ISchedule):
             try:
                 high = CampaignSchedule.eCampaignCategoryHigh[high_part].value
                 low = CampaignSchedule.eCampaignCategoryLow[low_part].value
+                if high_part == 'CHALLENGE_NUM':
+                    return f"{low} {high}+{int(self.value)}"
                 return f"{low} {high}*{self.value / 1000.0}"
             except KeyError:
                 continue
