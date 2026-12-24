@@ -495,6 +495,9 @@ class UniqueEquip1SPMemory():
         (108301, Type.MasterShop),  # 瓜眼
         (108401, Type.MasterShop),  # 圣千
         (108601, Type.MasterShop),  # 圣锤
+        (108801, Type.MasterShop),  # 优衣（新年）
+        (108701, Type.MasterShop),  # 日和莉（新年）
+        (108901, Type.Sweep),  # 怜（新年）
     ]
 
     @staticmethod
