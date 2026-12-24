@@ -122,27 +122,45 @@ class main_story_reading(Module):
 @name('阅读露娜塔剧情')
 @default(True)
 class tower_story_reading(Module):
+    async def _is_summit_ex_cleared(self, client: pcrclient, quest_id: int) -> bool:
+        tower = client.data.tower_status
+        if tower is not None and tower.max_cleared_ex_quest_id == quest_id:
+            return True
+        top = await client.get_tower_top(return_cleared_ex_quest=True)
+        return quest_id in (top.cleared_ex_quest_ids or [])
+
     async def do_task(self, client: pcrclient):
         read_story = set(client.data.read_story_ids)
         read_story.add(0) # no pre story
+        read_count = 0
+        now = apiclient.datetime
         for story in db.tower_story:
-            now = apiclient.datetime
-            start_time = db.parse_time(story.start_time)
-            if now < start_time:
+            if (story.story_id in read_story or story.pre_story_id not in read_story
+                    or now < db.parse_time(story.start_time)):
                 continue
-            if story.story_id not in read_story and story.pre_story_id in read_story:
-                if not await client.unlock_quest_id(story.unlock_quest_id):
-                    floor_num = db.tower_quest[story.unlock_quest_id].floor_num if story.unlock_quest_id in db.tower_quest else 0
-                    self._log(f"层数{floor_num}未通关，无法观看{story.title}\n")
+
+            quest_id = story.unlock_quest_id
+            if not await client.unlock_quest_id(quest_id):
+                # 第 30 章第 4 话要求通关 780 层 EX，普通塔层进度无法判定。
+                if story.story_id == 7030004 and quest_id == 72570780:
+                    if not await self._is_summit_ex_cleared(client, quest_id):
+                        self._log(f"《{story.title}》需先通关 780 层 EX")
+                        break
+                else:
+                    quest = db.tower_quest.get(quest_id)
+                    requirement = f"第 {quest.floor_num} 层" if quest is not None else f"关卡 {quest_id}"
+                    self._log(f"《{story.title}》需先通关{requirement}")
                     break
-                await client.read_story(story.story_id)
-                read_story.add(story.story_id)
-                self._log(f"阅读了{story.title}")
+
+            await client.read_story(story.story_id)
+            read_story.add(story.story_id)
+            read_count += 1
+            self._log(f"阅读了{story.title}")
 
         client.data.read_story_ids = list(read_story)
         if not self.log:
             raise SkipError("不存在未阅读的露娜塔剧情")
-        self._log(f"共{len(self.log)}篇")
+        self._log(f"共{read_count}篇")
 
 @name('阅读活动剧情')
 @default(True)
