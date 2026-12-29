@@ -596,36 +596,55 @@ class ex_equip_state(Module):
         self._log(f"恢复了{len(apply_changes)}个普通EX装备槽位")
 
 
-@name('撤下会战EX装')
+@name('卸下EX装备')
 @default(True)
-@description('')
-class remove_cb_ex_equip(Module):
+@singlechoice('remove_ex_equip_scope', '卸下范围', '会战EX', ['普通EX', '会战EX', '全部EX'])
+@description('按所选范围卸下所有角色的EX装备，自动跳过会战CD中的装备。')
+class remove_ex_equip(Module):
     async def do_task(self, client: pcrclient):
+        scope = self.get_config('remove_ex_equip_scope')
         ex_cnt = 0
+        cb_ex_cnt = 0
         unit_cnt = 0
-        forbidden = set(client.data.user_clan_battle_ex_equip_restriction.keys())
         no_remove_for_forbidden = 0
         for unit_id in client.data.unit:
             unit = client.data.unit[unit_id]
             exchange_list = []
-            for ex_equip in unit.cb_ex_equip_slot:
-                if ex_equip.serial_id != 0 and ex_equip.serial_id not in forbidden:
-                    exchange_list.append(ExtraEquipChangeSlot(slot=ex_equip.slot, serial_id=0))
-                    ex_cnt += 1
-                elif ex_equip.serial_id in forbidden:
-                    no_remove_for_forbidden += 1
+            cb_exchange_list = []
+            if scope in ['普通EX', '全部EX']:
+                for ex_equip in unit.ex_equip_slot or []:
+                    if ex_equip.serial_id:
+                        exchange_list.append(ExtraEquipChangeSlot(slot=ex_equip.slot, serial_id=0))
+            if scope in ['会战EX', '全部EX']:
+                for ex_equip in unit.cb_ex_equip_slot or []:
+                    if not ex_equip.serial_id:
+                        continue
+                    if ex_equip.serial_id in client.data.user_clan_battle_ex_equip_restriction:
+                        no_remove_for_forbidden += 1
+                    else:
+                        cb_exchange_list.append(ExtraEquipChangeSlot(slot=ex_equip.slot, serial_id=0))
 
-            if exchange_list:
-                unit_cnt += 1
+            if exchange_list or cb_exchange_list:
                 await client.unit_equip_ex([ExtraEquipChangeUnit(
-                        unit_id=unit_id, 
-                        ex_equip_slot = None,
-                        cb_ex_equip_slot=exchange_list)])
+                    unit_id=unit_id,
+                    ex_equip_slot=exchange_list or None,
+                    cb_ex_equip_slot=cb_exchange_list or None)])
+                unit_cnt += 1
+                ex_cnt += len(exchange_list)
+                cb_ex_cnt += len(cb_exchange_list)
+
+        if not unit_cnt:
+            if no_remove_for_forbidden:
+                raise SkipError(f"剩余{no_remove_for_forbidden}件会战EX装备均因会战CD无法卸下")
+            raise SkipError("所有EX装备均已卸下")
+
+        msg = []
         if ex_cnt:
-            msg = f"（{no_remove_for_forbidden}个因会战CD未撤下）" if no_remove_for_forbidden else ""
-            self._log(f"撤下了{unit_cnt}个角色的{ex_cnt}个会战EX装备{msg}")
-        else:
-            raise SkipError("所有会战EX装备均已撤下")
+            msg.append(f"{ex_cnt}件普通EX装备")
+        if cb_ex_cnt:
+            msg.append(f"{cb_ex_cnt}件会战EX装备")
+        skipped = f"（另有{no_remove_for_forbidden}件会战EX装备因会战CD未卸下）" if no_remove_for_forbidden else ""
+        self._log(f"卸下了{unit_cnt}个角色的{'、'.join(msg)}{skipped}")
 
 
 @name('EX装战力最高搭配')
