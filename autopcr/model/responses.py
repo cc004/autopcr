@@ -1,4 +1,4 @@
-from typing import List, Dict
+from typing import List, Dict, Union
 from .modelbase import ResponseBase
 from .common import *
 from .enums import *
@@ -209,7 +209,6 @@ class ClanBattleRehearsalStartResponse(ResponseBase):
     limit_time: int = None
     enemy_data: UnitData = None
     battle_log_id: int = None
-    skin_data_for_request: List[SkinDataForRequest] = None
     seed: int = None
     current_hp: int = None
 class ClanBattleReloadDetailInfoResponse(ResponseBase):
@@ -250,7 +249,6 @@ class ClanBattleStartResponse(ResponseBase):
     battle_log_id: int = None
     current_hp: int = None
     user_gold: UserGold = None
-    skin_data_for_request: List[SkinDataForRequest] = None
     seed: int = None
 class ClanBattleSuggestDeckListResponse(ResponseBase):
     suggest_deck_list: List[ClanBattleSuggestDeck] = None
@@ -312,7 +310,6 @@ class ClanBattleTrainingStartResponse(ResponseBase):
     limit_time: int = None
     enemy_data: UnitData = None
     battle_log_id: int = None
-    skin_data_for_request: List[SkinDataForRequest] = None
     seed: int = None
     current_hp: int = None
 class ClanBlockListResponse(ResponseBase):
@@ -517,6 +514,7 @@ class DungeonEnterAreaResponse(ResponseBase):
     pattern: int = None
 class DungeonInfoResponse(ResponseBase):
     enter_area_id: int = None
+    enter_area_info_list: List[DungeonEnterAreaInfo] = None
     rest_challenge_count: List[RestChallengeInfo] = None
     dungeon_cleared_area_id_list: List[int] = None
     season_pack_rate: int = None
@@ -666,8 +664,9 @@ class GachaExchangePointResponse(ResponseBase):
     sdfes_gacha_point_info: GachaPointInfo = None
     bonus_reward_info: GachaBonusResult = None
     growth_unit_info: GachaGrowthUnitInfo = None
-    remain_limit_count_bonus: int = None
+    remain_limit_count_bonus_list: List[GachaBonusTargetUnitInfo] = None
     bonus_reward_info_list: GachaBonusResultList = None
+    remain_limit_count_bonus_list_by_gacha: List[GachaBonusTargetUnitInfoList] = None
 class GachaExecResponse(ResponseBase):
     reward_info_list: List[InventoryInfo] = None
     prize_reward_info: PrizeRewardInfo = None
@@ -676,16 +675,15 @@ class GachaExecResponse(ResponseBase):
     add_present_count: int = None
     bonus_reward_info: GachaBonusResult = None
     growth_unit_info: GachaGrowthUnitInfo = None
+    remain_limit_count_bonus_list: List[GachaBonusTargetUnitInfo] = None
     user_gold: UserGold = None
     bonus_reward_info_list: GachaBonusResultList = None
-    remain_limit_count_bonus: int = None
     remain_exec_gacha_bonus: int = None
     exec_bonus_reward_info_list: List[InventoryInfo] = None
     connect_coin_info: InventoryInfo = None
     exchange_point_bonus_reward_list: List[InventoryInfo] = None
 class GachaIndexResponse(ResponseBase):
     gacha_info: List[GachaParameter] = None
-    nngtime: int = None
     campaign_info: CampaignGachaInfo = None
     sdg_url_param: str = None
     gacha_point_reset_list: List[GachaPointReset] = None
@@ -695,6 +693,14 @@ class GachaIndexResponse(ResponseBase):
     current_gacha_point: int = None
     ticket_gacha_info: List[TicketGachaParameter] = None
     resident_gacha_point_reset: GachaPointReset = None
+    resident_fg1_exec_cnt: int = None
+    resident_fg1_last_exec_time: int = None
+    resident_fg10_exec_cnt: int = None
+    resident_fg10_last_exec_time: int = None
+    resident_exchange_num: int = None
+    resident_max_exchange_num: int = None
+    resident_need_exchange: bool = None
+    resident_finished_info: MonthlyGachaInfo = None
 class GachaPrizeHistoryResponse(ResponseBase):
     gacha_prize_history_list: List[GachaPrizeHistoryList] = None
 class GachaPrizeRewardResponse(ResponseBase):
@@ -878,6 +884,7 @@ class HatsuneQuestFinishResponse(ResponseBase):
     unlock_boss_id_list: List[int] = None
     caravan_dice_point: int = None
     add_topic_ticket: InventoryInfo = None
+    stamina_point: InventoryInfo = None
 class HatsuneQuestRetireResponse(ResponseBase):
     pass
 class HatsuneQuestSkipResponse(ResponseBase):
@@ -901,6 +908,7 @@ class HatsuneQuestSkipResponse(ResponseBase):
     new_sub_story_info_list: List[EventSubStoryInfo] = None
     caravan_dice_point: int = None
     add_topic_ticket: InventoryInfo = None
+    stamina_point: InventoryInfo = None
 class HatsuneQuestStartResponse(ResponseBase):
     quest_wave_info: List[WaveEnemyInfoList] = None
     user_info: UserStaminaInfo = None
@@ -977,7 +985,7 @@ class HatsuneSpecialBattleStartResponse(ResponseBase):
     hit_treasure_nums: List[int] = None
     hit_treasure_list: List[EventHitTreasureInfo] = None
 class HatsuneTopResponse(ResponseBase):
-    event_status: HatsuneEventStatus = None
+    event_status: Union[List[HatsuneEventStatus], HatsuneEventStatus] = None
     additional_stories: List[HatsuneEventStoryState] = None
     boss_ticket_info: InventoryInfo = None
     event_decks: List[DeckData] = None
@@ -1063,6 +1071,14 @@ class HomeIndexResponse(ResponseBase):
     limited_mission_category_list: List[UserLimitedMissionCategoryInfo] = None
     mirage_info: MirageInfoFromHomeIndex = None
     mre_schedule_id_list: List[int] = None
+    battlepass_info_list: List[UserBattlepassInfo] = None
+    is_battlepass_mission_receive_auto: bool = None
+    is_battlepass_level_receive_auto: bool = None
+    direct_reward_list: List[InventoryInfo] = None
+    selected_sfc_schedule_id_list: List[int] = None
+    limited_item_appeared_shop_list: List[int] = None
+    is_display_limited_item_notice: bool = None
+    empress_adv_read_flag: bool = None
 class ItemETicketExchangeResponse(ResponseBase):
     reward_list: List[InventoryInfo] = None
     item_data: List[InventoryInfo] = None
@@ -1230,8 +1246,6 @@ class LoadIndexResponse(ResponseBase):
     bgm: List[MusicIdData] = None
     unlock_story_ids: List[int] = None
     can_campaign_gacha: int = None
-    can_guarantee_gacha: int = None
-    can_limited_guarantee_gacha: int = None
     start_dash_fes_info_list: List[StartDashFesInfo] = None
     return_fes_info_list: List[ReturnFesInfo] = None
     growth_unit_list: List[GrowthInfo] = None
@@ -1273,10 +1287,8 @@ class LoadIndexResponse(ResponseBase):
     een_n: int = None
     een_r: int = None
     serialcode_restrict_release_time: int = None
-    chr: int = None
     nls: int = None
     event_sub_story: List[EventSubStory] = None
-    cbsa: int = None
     legion_term: int = None
     part_maintenance_status: List[PartMaintenanceStatus] = None
     bank_bought: int = None
@@ -1286,16 +1298,11 @@ class LoadIndexResponse(ResponseBase):
     sre_term: SreTermInfo = None
     wac_start_time: int = None
     wac_end_time: int = None
-    tcb: int = None
-    ubr: int = None
-    evfm: int = None
     giu: int = None
-    exeq: int = None
     recheck_dmm_jewel: str = None
     shmb: int = None
     tvq: int = None
     sar: int = None
-    mss: int = None
     ags: int = None
     rug: int = None
     tpc: int = None
@@ -1311,19 +1318,14 @@ class LoadIndexResponse(ResponseBase):
     adc: int = None
     receive_caravan_dice_count: int = None
     receive_labyrinth_passport_count: int = None
-    drc: int = None
-    hsm: int = None
     resident_info: MonthlyGachaInfo = None
-    aso: int = None
     princess_knight_rank_exp: int = None
     princess_knight_info: PrincessKnightInfo = None
-    cns: int = None
-    sdlb: int = None
-    cbslf: int = None
     unlocked_topic_talk_event_id_list: List[int] = None
     seven_story_list: List[SevenStory] = None
     gtm: int = None
     mre_story_list: List[MreStory] = None
+    crcb: int = None
     tier_pack_info: TierPackInfo = None
 class LoadNextDayIndexResponse(ResponseBase):
     daily_reset_time: int = None
@@ -1346,12 +1348,10 @@ class LoadNextDayIndexResponse(ResponseBase):
     legion_term: int = None
     part_maintenance_status: List[PartMaintenanceStatus] = None
     sre_term: SreTermInfo = None
-    bnk: int = None
     taq_banner_status: int = None
     taq_coop_room_id: int = None
     wac_start_time: int = None
     wac_end_time: int = None
-    tcb: int = None
     tvq: int = None
     sar: int = None
     mss: int = None
@@ -1366,15 +1366,12 @@ class LoadNextDayIndexResponse(ResponseBase):
     adc: int = None
     receive_caravan_dice_count: int = None
     receive_labyrinth_passport_count: int = None
-    drc: int = None
     hsm: int = None
-    aso: int = None
     guarantee_gacha_counter_list: List[GuaranteeGachaCounter] = None
     resident_info: MonthlyGachaInfo = None
     cns: int = None
-    sdlb: int = None
-    cbslf: int = None
     gtm: int = None
+    crcb: int = None
 class MirokuBattleFinishResponse(ResponseBase):
     damage_result: int = None
     attack_count: int = None
@@ -1430,8 +1427,6 @@ class MusicTopResponse(ResponseBase):
     bgm_keys: List[int] = None
     music_list_purchased: List[MusicPurchasedData] = None
 class MyPageRegisterMyPageResponse(ResponseBase):
-    pass
-class MyPageSetMyPageResponse(ResponseBase):
     pass
 class OtherClanInfoResponse(ResponseBase):
     clan: OtherClanData = None
@@ -1590,6 +1585,7 @@ class QuestFinishResponse(ResponseBase):
     state_exchange_stamina: eExchangeStaminaState = None
     user_gold: UserGold = None
     caravan_dice_point: int = None
+    stamina_point: InventoryInfo = None
 class QuestRecoverChallengeMultipleResponse(ResponseBase):
     user_jewel: UserJewel = None
     user_quest: List[QuestRecoverInfo] = None
@@ -1628,6 +1624,7 @@ class QuestSkipMultipleResponse(ResponseBase):
     state_exchange_stamina: eExchangeStaminaState = None
     caravan_dice_point: int = None
     talent_quest_area_info: List[TalentQuestAreaInfo] = None
+    stamina_point: InventoryInfo = None
 class QuestSkipResponse(ResponseBase):
     quest_result_list: List[QuestResult] = None
     bonus_reward_list: List[InventoryInfo] = None
@@ -1645,6 +1642,7 @@ class QuestSkipResponse(ResponseBase):
     clan_point: ClanPoint = None
     state_exchange_stamina: eExchangeStaminaState = None
     caravan_dice_point: int = None
+    stamina_point: InventoryInfo = None
 class QuestStartResponse(ResponseBase):
     quest_wave_info: List[WaveEnemyInfoList] = None
     limit_time: int = None
@@ -1695,22 +1693,10 @@ class RoomItemSellResponse(ResponseBase):
     user_gold: UserGold = None
     item_data: List[InventoryInfo] = None
     add_present_count: int = None
-class RoomLevelUpEndResponse(ResponseBase):
-    user_room_item: RoomUserItem = None
-    max_exec_num_list: MaxExecNumList = None
 class RoomLevelUpShorteningResponse(ResponseBase):
     user_room_item: RoomUserItem = None
     user_jewel: UserJewel = None
     max_exec_num_list: MaxExecNumList = None
-class RoomLevelUpStartResponse(ResponseBase):
-    user_room_item: RoomUserItem = None
-    user_gold: UserGold = None
-    item_data: List[InventoryInfo] = None
-class RoomLevelUpStopResponse(ResponseBase):
-    user_room_item: RoomUserItem = None
-    user_gold: UserGold = None
-    item_data: List[InventoryInfo] = None
-    add_present_count: int = None
 class RoomLikeHistoryResponse(ResponseBase):
     total_like: int = None
     total_be_liked: int = None
@@ -1729,8 +1715,6 @@ class RoomLikeResponse(ResponseBase):
 class RoomMultiGiveGiftResponse(ResponseBase):
     level_info: LevelInfo = None
     user_gift_item_list: List[InventoryInfo] = None
-class RoomMultiLevelUpEndResponse(ResponseBase):
-    user_room_item_list: List[RoomUserItem] = None
 class RoomMysetDeleteResponse(ResponseBase):
     pass
 class RoomMysetListResponse(ResponseBase):
@@ -1922,6 +1906,7 @@ class ShioriQuestFinishResponse(ResponseBase):
     unlock_bosses: List[HatsuneEventBossStatus] = None
     unlock_boss_id_list: List[int] = None
     caravan_dice_point: int = None
+    stamina_point: InventoryInfo = None
 class ShioriQuestRetireResponse(ResponseBase):
     pass
 class ShioriQuestSkipResponse(ResponseBase):
@@ -1942,6 +1927,7 @@ class ShioriQuestSkipResponse(ResponseBase):
     release_diary_ids: List[int] = None
     release_nyx_story_ids: List[int] = None
     caravan_dice_point: int = None
+    stamina_point: InventoryInfo = None
 class ShioriQuestStartResponse(ResponseBase):
     quest_wave_info: List[WaveEnemyInfoList] = None
     user_info: UserStaminaInfo = None
@@ -1978,10 +1964,6 @@ class ShopAlchemyResponse(ResponseBase):
     user_gold: UserGold = None
     alchemy_reward_time: int = None
     add_present_count: int = None
-class ShopBuyMultipleResponse(ResponseBase):
-    purchase_list: List[InventoryInfo] = None
-    item_data: List[InventoryInfo] = None
-    user_gold: UserGold = None
 class ShopBuyResponse(ResponseBase):
     purchase_list: List[InventoryInfo] = None
     item_data: List[InventoryInfo] = None
@@ -2162,6 +2144,8 @@ class SreEventTopResponse(ResponseBase):
     target_time: int = None
     add_present_count: int = None
     missions: List[UserMissionInfo] = None
+    sre_boss_destroyed_list: List[int] = None
+    adv_id_list: List[int] = None
 class SreEventUpdateDeckResponse(ResponseBase):
     pass
 class SreMissionAcceptResponse(ResponseBase):
@@ -2810,6 +2794,7 @@ class AbyssQuestFinishResponse(ResponseBase):
     clan_point: ClanPoint = None
     caravan_dice_point: int = None
     daily_clear_count_list: List[AbyssDailyClearCountList] = None
+    stamina_point: InventoryInfo = None
 class AbyssQuestRetireResponse(ResponseBase):
     pass
 class AbyssQuestSkipMultipleResponse(ResponseBase):
@@ -2826,6 +2811,7 @@ class AbyssQuestSkipMultipleResponse(ResponseBase):
     caravan_dice_point: int = None
     add_present_count: int = None
     daily_clear_count_list: List[AbyssDailyClearCountList] = None
+    stamina_point: InventoryInfo = None
 class AbyssQuestStartResponse(ResponseBase):
     seed: int = None
     battle_log_id: int = None
@@ -2875,6 +2861,7 @@ class AcnEndlessBattleFinishResponse(ResponseBase):
     today_boss_ticket_archived_num: int = None
     today_individual_kill_count: int = None
     kill_gold_reward_info: InventoryInfo = None
+    stamina_point: InventoryInfo = None
 class AcnEndlessBattleStartResponse(ResponseBase):
     battle_log_id: int = None
     seed: int = None
@@ -2969,6 +2956,28 @@ class AsmStartResponse(ResponseBase):
 class AsmTopResponse(ResponseBase):
     asm_archive_info: List[AsmArchiveInfo] = None
     asm_memory_gauge_info: List[AsmMemoryGaugeInfo] = None
+class BattlepassLevelUpResponse(ResponseBase):
+    reward_list: List[InventoryInfo] = None
+    user_jewel: UserJewel = None
+class BattlepassReceiveLevelRewardAutoResponse(ResponseBase):
+    add_present_count: int = None
+    add_present_season_id_list: List[int] = None
+class BattlepassReceiveLevelRewardResponse(ResponseBase):
+    reward_list: List[InventoryInfo] = None
+    user_jewel: UserJewel = None
+    user_gold: UserGold = None
+    stamina_info: UserStaminaInfo = None
+    add_present_count: int = None
+class BattlepassReceiveMissionRewardAutoResponse(ResponseBase):
+    reward_list: List[InventoryInfo] = None
+    is_battlepass_level_receive_auto: bool = None
+class BattlepassReceiveMissionRewardResponse(ResponseBase):
+    reward_list: List[InventoryInfo] = None
+class BattlepassReleaseLineResponse(ResponseBase):
+    reward_list: List[InventoryInfo] = None
+    user_jewel: UserJewel = None
+class BattlepassTopResponse(ResponseBase):
+    line_list: List[UserBattlepassLineInfo] = None
 class BsmBattleFinishResponse(ResponseBase):
     battle_point: int = None
 class BsmBattleStartResponse(ResponseBase):
@@ -3233,6 +3242,13 @@ class ColosseumTopResponse(ResponseBase):
     schedule_id: int = None
     acceptable_mission_count: int = None
     scores: List[ColosseumScore] = None
+class ConnectRankEnhanceResponse(ResponseBase):
+    unit_data_list: List[UnitData] = None
+    item_data: List[InventoryInfo] = None
+class ConnectRankExceedLimitResponse(ResponseBase):
+    unit_data: UnitData = None
+    item_data: List[InventoryInfo] = None
+    user_gold: UserGold = None
 class ConnectShopItemListResponse(ResponseBase):
     shop_list: List[ShopInfo] = None
 class CrownBossBattleFinishResponse(ResponseBase):
@@ -3262,6 +3278,8 @@ class CrownEventTopResponse(ResponseBase):
     clear_quest_list: List[SevenClearQuest] = None
     boss_info: List[SevenBossInfo] = None
     event_decks: List[DeckData] = None
+    limited_mission_progress_list: List[UserMissionProgressInfo] = None
+    limited_mission_category: UserLimitedMissionCategoryInfo = None
 class CrownFavoriteResponse(ResponseBase):
     pass
 class CrownMissionAcceptResponse(ResponseBase):
@@ -3293,6 +3311,7 @@ class CrownQuestFinishResponse(ResponseBase):
     unlock_story_ids: List[int] = None
     unlock_sub_contents_story_ids: List[int] = None
     new_dear_story_id_list: List[int] = None
+    stamina_point: InventoryInfo = None
 class CrownQuestRetireResponse(ResponseBase):
     pass
 class CrownQuestSkipMultipleResponse(ResponseBase):
@@ -3311,22 +3330,13 @@ class CrownQuestSkipMultipleResponse(ResponseBase):
     add_present_count: int = None
     upper_limit_flag: bool = None
     item_list: List[InventoryInfo] = None
+    stamina_point: InventoryInfo = None
 class CrownQuestStartResponse(ResponseBase):
     seed: int = None
     battle_log_id: int = None
     support_position: int = None
 class CrownUnlockScenarioBossResponse(ResponseBase):
     pass
-class CustomMissionAcceptResponse(ResponseBase):
-    team_level: int = None
-    team_exp: int = None
-    stamina_info: UserStaminaInfo = None
-    rewards: List[InventoryInfo] = None
-    flag_exchange_team_exp: bool = None
-    add_present_count: int = None
-    release_contents: List[ReleaseContentData] = None
-    room_item_level_mission: List[int] = None
-    season_pack_mission_id_list: List[int] = None
 class DomeBattleFinishResponse(ResponseBase):
     quest_challenge_status: DomeQuestChallengeStatus = None
     rewards: List[InventoryInfo] = None
@@ -3364,6 +3374,35 @@ class DomeTopResponse(ResponseBase):
     last_clear_round: int = None
 class EmblemPossessionResponse(ResponseBase):
     emblem_possession_list: List[EmblemPossessionStructure] = None
+class EmpressBattleFinishResponse(ResponseBase):
+    quest_id: int = None
+    result_type: int = None
+    damage_result: int = None
+    attack_count: int = None
+    first_clear_reward_list: List[InventoryInfo] = None
+    user_jewel: UserJewel = None
+    user_gold: UserGold = None
+    add_present_count: int = None
+class EmpressBattleRetireResponse(ResponseBase):
+    pass
+class EmpressBattleStartResponse(ResponseBase):
+    seed: int = None
+    battle_log_id: int = None
+    support_position_list: List[int] = None
+class EmpressPrincessSelectResponse(ResponseBase):
+    pass
+class EmpressTopResponse(ResponseBase):
+    solo_boss_info_list: List[EmpressBossInfo] = None
+    my_support_list: List[SupportUnitSetting] = None
+    raid_boss_reward: List[InventoryInfo] = None
+    extermination_boss_id_list: List[int] = None
+    add_present_count: int = None
+    missions: List[UserMissionInfo] = None
+    sfc_list: List[SfcSelectData] = None
+    event_finish_flag: bool = None
+    adv_id_list: List[int] = None
+class EmpressUpdateDeckResponse(ResponseBase):
+    pass
 class EnhanceTalentLevelResponse(ResponseBase):
     princess_knight_rank_exp: int = None
     item_list: List[InventoryInfo] = None
@@ -3375,6 +3414,14 @@ class EnhanceTeamSkillResponse(ResponseBase):
     princess_knight_rank_exp: int = None
     item_list: List[InventoryInfo] = None
     user_gold: UserGold = None
+class EquipmentMultiAutomaticEnhanceUniqueResponse(ResponseBase):
+    unit_data_list: List[UnitData] = None
+    equip_list: List[InventoryInfo] = None
+    item_list: List[InventoryInfo] = None
+    growth_sphere_unit_id_list: List[int] = None
+    growth_sphere_list: List[MultiAutomaticEnhanceUniqueGrowthSphere] = None
+    user_gold: UserGold = None
+    result_list: List[MultiAutomaticEnhanceUniqueResult] = None
 class ExchangeTicketRewardListResponse(ResponseBase):
     exchange_list: List[ExchangeInfo] = None
 class ExchangeTicketUseResponse(ResponseBase):
@@ -3389,11 +3436,6 @@ class ExternalPaymentApplyPendingProductListResponse(ResponseBase):
     chara_e_ticket_purchased_times: List[CharaExchangeTicketProductData] = None
     beginner_chara_e_ticket_purchased_times: List[BeginnerCharaExchangeTicketProductData] = None
     season_pack_end_time_info_list: List[SeasonPackEndTimeInfo] = None
-class GachaMonthlyIndexResponse(ResponseBase):
-    gacha_info: List[GachaParameter] = None
-    exchange_num: int = None
-    max_exchange_num: int = None
-    free_gacha_info: MonthlyFreeGachaInfo = None
 class GetClearedUnitListResponse(ResponseBase):
     cleared_unit_list: List[SupportUnitStatus] = None
 class GetMreBossSupportListResponse(ResponseBase):
@@ -3440,6 +3482,7 @@ class HatsuneQuestSkipMultipleResponse(ResponseBase):
     new_dear_story_id_list: List[int] = None
     new_sub_story_info_list: List[EventSubStoryInfo] = None
     add_topic_ticket: InventoryInfo = None
+    stamina_point: InventoryInfo = None
 class HatsuneReadTopicTalkStoryResponse(ResponseBase):
     reward_info: List[InventoryInfo] = None
     user_jewel: UserJewel = None
@@ -3467,11 +3510,123 @@ class HatsuneUnlockRestrictedTopicTalkStoryResponse(ResponseBase):
     pass
 class HatsuneUpdateSkipQuestListResponse(ResponseBase):
     pass
+class HuntClearPartyListResponse(ResponseBase):
+    clear_party_list: List[QuestReplayResultData] = None
+class HuntMissionAcceptResponse(ResponseBase):
+    reward_list: List[InventoryInfo] = None
+    add_present_count: int = None
+    mission_list: List[UserMissionInfo] = None
+    user_jewel: UserJewel = None
+    user_gold: UserGold = None
+class HuntQuestFinishResponse(ResponseBase):
+    quest_id: int = None
+    result_type: int = None
+    level_info: LevelInfo = None
+    user_stamina_info: UserStaminaInfo = None
+    first_clear_reward_list: List[InventoryInfo] = None
+    reward_list: List[InventoryInfo] = None
+    flag_exchange_team_exp: bool = None
+    limited_shop_list: List[LimitedShop] = None
+    upper_limit_flag: bool = None
+    daily_shop: DailyShop = None
+    add_present_count: int = None
+    clan_point: ClanPoint = None
+    caravan_dice_point: int = None
+    state_exchange_stamina: eExchangeStaminaState = None
+    user_jewel: UserJewel = None
+    user_gold: UserGold = None
+    challenge_status_list: List[int] = None
+    stamina_point: InventoryInfo = None
+class HuntQuestRetireResponse(ResponseBase):
+    pass
+class HuntQuestStartResponse(ResponseBase):
+    battle_log_id: int = None
+    seed: int = None
+class HuntTopResponse(ResponseBase):
+    schedule_id: int = None
+    quest_challenge_status_list: List[HuntChallengeStatus] = None
+    mission_list: List[UserMissionInfo] = None
+class InvasionBattleFinishResponse(ResponseBase):
+    result_type: int = None
+    result_score: InvasionResultScore = None
+    reward_list: List[InventoryInfo] = None
+    clear_reward_list: List[InventoryInfo] = None
+    score_reward_list: List[InventoryInfo] = None
+    challenge_count: int = None
+    user_jewel: UserJewel = None
+    user_gold: UserGold = None
+    add_present_count: int = None
+class InvasionBattleRetireResponse(ResponseBase):
+    pass
+class InvasionBattleSkipMultipleResponse(ResponseBase):
+    acquired_score: int = None
+    reward_list: List[InventoryInfo] = None
+    score_reward_list: List[InventoryInfo] = None
+    challenge_count: int = None
+    user_jewel: UserJewel = None
+    user_gold: UserGold = None
+    add_present_count: int = None
+class InvasionBattleSkipResponse(ResponseBase):
+    result_score: InvasionResultScore = None
+    reward_list: List[InventoryInfo] = None
+    score_reward_list: List[InventoryInfo] = None
+    challenge_count: int = None
+    user_jewel: UserJewel = None
+    user_gold: UserGold = None
+    add_present_count: int = None
+class InvasionBattleStartResponse(ResponseBase):
+    seed: int = None
+    battle_log_id: int = None
+    support_position: int = None
+class InvasionLastBattleFinishResponse(ResponseBase):
+    result_type: int = None
+    result_score: InvasionResultScore = None
+    reward_list: List[InventoryInfo] = None
+    clear_reward_list: List[InventoryInfo] = None
+    score_reward_list: List[InventoryInfo] = None
+    user_jewel: UserJewel = None
+    user_gold: UserGold = None
+    add_present_count: int = None
+class InvasionLastBattleRetireResponse(ResponseBase):
+    pass
+class InvasionLastBattleSkipResponse(ResponseBase):
+    result_score: InvasionResultScore = None
+    reward_list: List[InventoryInfo] = None
+    score_reward_list: List[InventoryInfo] = None
+    challenge_count: int = None
+    user_jewel: UserJewel = None
+    user_gold: UserGold = None
+    add_present_count: int = None
+class InvasionLastBattleStartResponse(ResponseBase):
+    seed_list: List[int] = None
+    battle_log_id_list: List[int] = None
+    support_position: int = None
+class InvasionMissionAcceptResponse(ResponseBase):
+    mission_list: List[UserMissionInfo] = None
+    reward_list: List[InventoryInfo] = None
+    add_present_count: int = None
+class InvasionTopResponse(ResponseBase):
+    schedule_id: int = None
+    challenge_count: int = None
+    total_score: int = None
+    current_challenge_position: int = None
+    boss_info_list: List[InvasionBossInfo] = None
+    relic_list: List[int] = None
+    relic_deck: List[int] = None
+    lap_num: int = None
+    is_first_enter: bool = None
+    mission_list: List[UserMissionInfo] = None
+class InvasionUpdateRelicDeckResponse(ResponseBase):
+    pass
 class ItemConvertAlcesPointResponse(ResponseBase):
     user_equip: List[InventoryInfo] = None
     user_item: List[InventoryInfo] = None
     item_list: List[InventoryInfo] = None
     add_present_count: int = None
+class LabyrinthAvoidDefeatResponse(ResponseBase):
+    reward_list: List[InventoryInfo] = None
+    use_relic_id: int = None
+    status: LabyrinthStatus = None
 class LabyrinthBattleFinishResponse(ResponseBase):
     result_type: int = None
     use_relic_id: int = None
@@ -3481,6 +3636,9 @@ class LabyrinthBattleRetireResponse(ResponseBase):
     pass
 class LabyrinthBattleRetryResponse(ResponseBase):
     pass
+class LabyrinthBattleSkipResponse(ResponseBase):
+    status: LabyrinthStatus = None
+    block_status: eLabyrinthBlockStatus = None
 class LabyrinthBattleStartResponse(ResponseBase):
     seed: int = None
     battle_log_id: int = None
@@ -3522,6 +3680,7 @@ class LabyrinthExitResponse(ResponseBase):
     move_score: int = None
     battle_normal_score: int = None
     battle_hard_score: int = None
+    battle_hell_score: int = None
     battle_boss_score: int = None
     result_score: int = None
     add_labyrinth_point: int = None
@@ -3609,6 +3768,7 @@ class LabyrinthTopResponse(ResponseBase):
     reward_list: List[InventoryInfo] = None
     coin_shop_list: List[LabyrinthCoinShopInfo] = None
     skip_id_list: List[int] = None
+    renovation_release_time: str = None
 class LabyrinthUpdateDeckResponse(ResponseBase):
     pass
 class LabyrinthUpdateSkipListResponse(ResponseBase):
@@ -3618,6 +3778,8 @@ class LabyrinthUseRelicResponse(ResponseBase):
     reward_list: List[InventoryInfo] = None
 class LimitedMissionReadCategoryAnimationResponse(ResponseBase):
     reward_list: List[InventoryInfo] = None
+    mission_progress_list: List[UserMissionProgressInfo] = None
+    category_info: UserLimitedMissionCategoryInfo = None
     add_present_count: int = None
 class LimitedMissionReadGroupAnimationResponse(ResponseBase):
     reward_list: List[InventoryInfo] = None
@@ -3707,7 +3869,6 @@ class MreBattleSkipResponse(ResponseBase):
     after_target_boss_info: MreBossInfo = None
     clear_reward_list: List[InventoryInfo] = None
     challenge_reward_list: List[InventoryInfo] = None
-    item_list: List[InventoryInfo] = None
     user_jewel: UserJewel = None
     user_gold: UserGold = None
     add_present_count: int = None
@@ -3791,6 +3952,12 @@ class ProfilePictureFrameShopIndexResponse(ResponseBase):
     static_lineup_list: List[ProfilePictureFrameShopLineup] = None
 class ProfileSetPictureFrameResponse(ResponseBase):
     frame_id: int = None
+class RoomMultiLevelUpResponse(ResponseBase):
+    user_room_item_list: List[RoomUserItem] = None
+    reward_list: List[InventoryInfo] = None
+    stamina_info: UserStaminaInfo = None
+    add_present_count: int = None
+    item_data: List[InventoryInfo] = None
 class SeasonPassBuyLevelResponse(ResponseBase):
     user_jewel: UserJewel = None
     seasonpass_level: int = None
@@ -3913,6 +4080,7 @@ class SevenQuestFinishResponse(ResponseBase):
     unlock_story_ids: List[int] = None
     unlock_sub_contents_story_ids: List[int] = None
     new_dear_story_id_list: List[int] = None
+    stamina_point: InventoryInfo = None
 class SevenQuestRetireResponse(ResponseBase):
     pass
 class SevenQuestSkipMultipleResponse(ResponseBase):
@@ -3931,6 +4099,7 @@ class SevenQuestSkipMultipleResponse(ResponseBase):
     add_present_count: int = None
     upper_limit_flag: bool = None
     item_list: List[InventoryInfo] = None
+    stamina_point: InventoryInfo = None
 class SevenQuestStartResponse(ResponseBase):
     seed: int = None
     battle_log_id: int = None
@@ -3983,14 +4152,42 @@ class SevenTopResponse(ResponseBase):
     clear_quest_list: List[SevenClearQuest] = None
     boss_info: List[SevenBossInfo] = None
     event_decks: List[DeckData] = None
+    limited_mission_progress_list: List[UserMissionProgressInfo] = None
+    limited_mission_category: UserLimitedMissionCategoryInfo = None
 class SevenUnlockScenarioBossResponse(ResponseBase):
     pass
 class SevenUpdateSkipQuestListResponse(ResponseBase):
     pass
+class SfcSelectResponse(ResponseBase):
+    reward_list: List[InventoryInfo] = None
+    add_present_count: int = None
+class SfcTopResponse(ResponseBase):
+    is_selected: bool = None
 class ShopBuyBulkResponse(ResponseBase):
     purchase_list: List[InventoryInfo] = None
     item_data: List[InventoryInfo] = None
     user_gold: UserGold = None
+class SreAdvReadResponse(ResponseBase):
+    pass
+class StaminaPointShopBuyResponse(ResponseBase):
+    purchase_list: List[InventoryInfo] = None
+    item_data: List[InventoryInfo] = None
+class StaminaPointShopLineupResponse(ResponseBase):
+    shop_lineup_list: List[StaminaPointShopLineupInfo] = None
+class StaminaPoolGetListResponse(ResponseBase):
+    stamina_pool_info: StaminaPoolInfo = None
+class StaminaPoolReceiveResponse(ResponseBase):
+    user_stamina_info: UserStaminaInfo = None
+    is_difference: bool = None
+    missions: List[UserMissionInfo] = None
+    season_pack: List[UserSeasonPackInfo] = None
+    daily_reset_time: int = None
+    mission_reward_list: List[InventoryInfo] = None
+    limited_present_reward_list: List[InventoryInfo] = None
+    unlimited_present_reward_list: List[InventoryInfo] = None
+    room_reward_list: List[InventoryInfo] = None
+    user_room_item_list: List[RoomUserItem] = None
+    present_count: int = None
 class StoryDeleteBookmarkResponse(ResponseBase):
     pass
 class StoryRegisterBookmarkResponse(ResponseBase):
@@ -4082,6 +4279,7 @@ class TalentQuestFinishResponse(ResponseBase):
     add_present_count: int = None
     upper_limit_flag: bool = None
     talent_quest_area_info: List[TalentQuestAreaInfo] = None
+    stamina_point: InventoryInfo = None
 class TalentQuestRecoverChallengeResponse(ResponseBase):
     user_jewel: UserJewel = None
     user_talent_quest: TalentQuestRecoverInfo = None
@@ -4102,6 +4300,7 @@ class TalentQuestSkipResponse(ResponseBase):
     add_present_count: int = None
     upper_limit_flag: bool = None
     talent_quest_area_info: List[TalentQuestAreaInfo] = None
+    stamina_point: InventoryInfo = None
 class TalentQuestStartResponse(ResponseBase):
     seed: int = None
     battle_log_id: int = None
@@ -4121,6 +4320,10 @@ class TravelResultRoundEventResponse(ResponseBase):
     user_jewel: UserJewel = None
     user_gold: UserGold = None
     add_present_count: int = None
+class UniqueEquip1SpecializeResponse(ResponseBase):
+    unit_data: UnitData = None
+    item_list: List[InventoryInfo] = None
+    user_gold: UserGold = None
 class UniqueEquip2MultiEnhanceResponse(ResponseBase):
     unit_data: UnitData = None
     item_list: List[InventoryInfo] = None
@@ -4129,10 +4332,13 @@ class UnitChangeMultiAutomaticModeResponse(ResponseBase):
     pass
 class UnitChangeMultiAutomaticPromotionSettingResponse(ResponseBase):
     pass
+class UnitChangeMultiAutomaticUniqueEquipSettingResponse(ResponseBase):
+    pass
 class UnitGetMultiAutomaticSettingResponse(ResponseBase):
     enhance_setting_list: List[int] = None
     promotion_setting_list: List[int] = None
     mode: int = None
+    unique_equip_setting_list: List[int] = None
 class UnitMultiAutomaticPromotionResponse(ResponseBase):
     equip_list: List[InventoryInfo] = None
     unit_data: List[UnitData] = None

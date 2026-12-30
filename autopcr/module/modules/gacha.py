@@ -34,28 +34,39 @@ class normal_gacha(Module):
 @default(True)
 class monthly_gacha(Module):
     async def do_task(self, client: pcrclient):
-        if not client.data.resident_info or apiclient.datetime > db.parse_time(client.data.resident_info.end_time):
+        resident = client.data.resident_info
+        if not resident:
             raise SkipError("未购买凭证月卡")
-        resp = await client.get_gacha_resident_index()
-        if len(resp.gacha_info) != 1:
-            raise ValueError("怎么有多个凭证扭蛋可以同时抽取？")
-        end_time = db.parse_time(client.data.resident_info.end_time)
+        end_time = db.parse_time(resident.end_time)
+        if apiclient.datetime > end_time:
+            raise SkipError("未购买凭证月卡")
+        resp = await client.get_gacha_index()
+        if resp.resident_need_exchange:
+            raise AbortError("凭证扭蛋需要兑换角色，请上号处理")
+        candidates = [
+            pool for pool in resp.gacha_info or []
+            if resident.original_gacha_id and (pool.original_gacha_id or pool.id) == resident.original_gacha_id
+        ]
+        if len(candidates) != 1:
+            raise AbortError("无法唯一确定凭证扭蛋卡池，已停止抽取")
+        gacha = candidates[0]
         if db.is_today(end_time):
             self._warn("今日凭证扭蛋最后一天")
-        point_info = client.data.resident_info.gacha_point_info
+        point_info = resident.gacha_point_info
+        if not point_info or point_info.current_point is None or point_info.max_point is None:
+            raise AbortError("未获取到凭证扭蛋兑换点数，已停止抽取")
         if point_info.current_point >= point_info.max_point:
             raise AbortError(f"已达到天井{point_info.current_point}pt，请上号兑换角色")
-        gacha = resp.gacha_info[0]
         gacha_reward: GachaReward = GachaReward()
-        if not resp.free_gacha_info.fg1_exec_cnt:
+        if not resp.resident_fg1_exec_cnt:
             self._log("今日单抽已使用")
         else:
             self._log("使用单抽")
             gacha_reward += await client.exec_gacha_aware(gacha, 1, eGachaDrawType.Monthly_Free_Single, 1, 0, client.time)
 
-        if not resp.free_gacha_info.fg10_exec_cnt and resp.free_gacha_info.fg10_last_exec_time:
+        if not resp.resident_fg10_exec_cnt and resp.resident_fg10_last_exec_time:
             self._log("十连已使用")
-        elif resp.free_gacha_info.fg10_exec_cnt:
+        elif resp.resident_fg10_exec_cnt:
             self._log("使用十连")
             gacha_reward += await client.exec_gacha_aware(gacha, 10, eGachaDrawType.Monthly_Free_Multi, 1, 0, client.time)
 

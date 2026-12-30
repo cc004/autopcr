@@ -335,18 +335,6 @@ class ShopBuyResponse(responses.ShopBuyResponse):
 
 
 @handles
-class ShopBuyMultipleResponse(responses.ShopBuyMultipleResponse):
-    async def update(self, mgr: datamgr, request):
-        if self.user_gold:
-            mgr.gold = self.user_gold
-        if self.purchase_list:
-            for item in self.purchase_list:
-                mgr.update_inventory(item)
-        if self.item_data:
-            for item in self.item_data:
-                mgr.update_inventory(item)
-
-@handles
 class ShopBuyBulkResponse(responses.ShopBuyBulkResponse):
     async def update(self, mgr: datamgr, request):
         if self.user_gold:
@@ -393,12 +381,13 @@ class RoomMultiGiveGiftResponse(responses.RoomMultiGiveGiftResponse):
 
 
 @handles
-class RoomLevelUpStartResponse(responses.RoomLevelUpStartResponse):
+class RoomMultiLevelUpResponse(responses.RoomMultiLevelUpResponse):
     async def update(self, mgr: datamgr, request):
-        if self.user_gold:
-            mgr.gold = self.user_gold
-        if self.item_data:
-            for item in self.item_data:
+        if self.stamina_info:
+            mgr.stamina = self.stamina_info.user_stamina
+            mgr.stamina_full_recovery_time = self.stamina_info.stamina_full_recovery_time
+        for items in (self.reward_list, self.item_data):
+            for item in items or []:
                 mgr.update_inventory(item)
 
 
@@ -730,7 +719,7 @@ class SevenMissionAcceptResponse(responses.SevenMissionAcceptResponse):
 @handles
 class MreBattleSkipResponse(responses.MreBattleSkipResponse):
     async def update(self, mgr: datamgr, request):
-        for reward_list in (self.clear_reward_list, self.challenge_reward_list, self.item_list):
+        for reward_list in (self.clear_reward_list, self.challenge_reward_list):
             for item in reward_list or []:
                 mgr.update_inventory(item)
         if self.user_gold:
@@ -905,13 +894,14 @@ class SpecialDungeonEnterAreaResponse(responses.SpecialDungeonEnterAreaResponse)
 
 @handles
 class DungeonResetResponse(responses.DungeonResetResponse):
-    async def update(self, mgr: datamgr, request):
+    async def update(self, mgr: datamgr, request: DungeonResetRequest):
         mgr.dungeon_area_id = 0
-        type = self.dungeon_area[0].dungeon_type
-        for count in self.rest_challenge_count:
-            if count.dungeon_type == type:
-                mgr.dungeon_avaliable = count.count > 0
-                break
+        area = db.dungeon_area.get(request.dungeon_area_id)
+        if area:
+            mgr.dungeon_avaliable = any(
+                count.dungeon_type == area.dungeon_type and count.count > 0
+                for count in self.rest_challenge_count or []
+            )
 
 @handles
 class DungeonEnterAreaResponse(responses.DungeonEnterAreaResponse):

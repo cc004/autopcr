@@ -1,7 +1,7 @@
-from typing import List, Dict
+from typing import List, Dict, Union
 from .enums import *
 from pydantic import Field
-from .modelbase import BaseModel
+from .pydantic_compat import BaseModel
 from .custom import TalentQuestData
 
 class SkillLevelInfo(BaseModel):
@@ -14,6 +14,7 @@ class EquipSlot(BaseModel):
     enhancement_level: int = None
     enhancement_pt: int = None
     rank: int = None
+    is_specialized: bool = None
     status: int = None
 class ExchangePointRewardData(BaseModel):
     type: int = None
@@ -113,6 +114,8 @@ class UnitData(BaseModel):
     unlock_rarity_6_item: UnlockRarity6Slot = None
     ex_equip_slot: List[ExtraEquipSlot] = None
     cb_ex_equip_slot: List[ExtraEquipSlot] = None
+    connect_rank: int = None
+    connect_rank_limit: int = None
     TotalHpWithoutExtra: int = None
     TotalHp: int = None
     TotalAtkWithoutExtra: int = None
@@ -171,6 +174,8 @@ class UnitDataForView(BaseModel):
     unique_equip_slot: List[EquipSlot] = None
     ex_equip_slot: List[ExtraEquipSlot] = None
     cb_ex_equip_slot: List[ExtraEquipSlot] = None
+    connect_rank: int = None
+    connect_rank_limit: int = None
 class EmblemData(BaseModel):
     emblem_id: int = None
     ex_value: int = None
@@ -313,6 +318,8 @@ class UnitDataForClanMember(BaseModel):
     current_dispatch_bonus: int = None
     skin_data: SkinData = None
     unique_equipped_list: List[int] = None
+    connect_rank: int = None
+    connect_rank_limit: int = None
 class ClanMemberInfo(BaseModel):
     viewer_id: int = None
     name: str = None
@@ -354,6 +361,8 @@ class MyLogUnitData(BaseModel):
     ex_equip_slot: List[ExtraEquipSlot] = None
     cb_ex_equip_slot: List[ExtraEquipSlot] = None
     viewer_id: int = None
+    connect_rank: int = None
+    connect_rank_limit: int = None
 class ClanBattleBattleLog(BaseModel):
     target_viewer_id: int = None
     battle_log_id: int = None
@@ -506,6 +515,7 @@ class EquipSlotLight(BaseModel):
     is_slot: bool = None
     enhancement_pt: int = None
     rank: int = None
+    is_specialized: bool = None
 class UnitDataLight(BaseModel):
     id: int = None
     get_time: int = None
@@ -530,6 +540,8 @@ class UnitDataLight(BaseModel):
     unlock_rarity_6_item: UnlockRarity6Slot = None
     ex_equip_slot: List[ExtraEquipSlot] = None
     cb_ex_equip_slot: List[ExtraEquipSlot] = None
+    connect_rank: int = None
+    connect_rank_limit: int = None
 class ClanBattleSupportUnitLight(BaseModel):
     unit_data: UnitDataLight = None
     current_support_unit: int = None
@@ -549,6 +561,8 @@ class BattleTimelineUnitData(BaseModel):
     unit_rarity: int = None
     unit_level: int = None
     promotion_level: int = None
+    connect_rank: int = None
+    connect_rank_limit: int = None
     damage: int = None
 class BossInfo(BaseModel):
     order_num: int = None
@@ -696,6 +710,7 @@ class DailyTaskParam(BaseModel):
     boss_id: int = None
     is_renewal: bool = None
     unsold_items: List[InventoryInfo] = None
+    has_unsold_limited_item: bool = None
     buy_count: int = None
     skip_dungeon_area_id: int = None
     can_enter: bool = None
@@ -708,7 +723,7 @@ class DailyTaskParam(BaseModel):
     random_clan_member_name: str = None
     remaining_count: int = None
     is_season_changed: bool = None
-    special_dungeon_challenged: bool = None
+    story_id: int = None
 class DailyTaskData(BaseModel):
     task_type: int = None
     status: int = None
@@ -758,14 +773,16 @@ class DungeonUnit(BaseModel):
     unit_id: int = None
     hp: int = None
     energy: int = None
-    skill_limit_counter: int = None
+    skill_limit_counter: Union[List[SkillLimitCounter], int] = None
     max_hp: int = None
     power: int = None
     level: int = None
     rarity: int = None
     promotion_level: int = None
+    connect_rank: int = None
+    connect_rank_limit: int = None
     skin_data: SkinData = None
-    unique_equipped_list: List[int] = None
+    unique_equip_slot: List[EquipSlot] = None
     ex_equip_slot: List[ExtraEquipSlot] = None
     cb_ex_equip_slot: List[ExtraEquipSlot] = None
     parts_list: List[PartsInfo] = None
@@ -959,6 +976,9 @@ class ExchangePointBonusInfo(BaseModel):
     balloon_id: int = None
     balloon_text_color: str = None
     bonus_list: List[ExchangePointMilestoneData] = None
+class GachaBonusTargetUnitInfo(BaseModel):
+    target_unit_id: int = None
+    count: int = None
 class GachaParameter(BaseModel):
     id: int = None
     type: eGachaType = None
@@ -978,11 +998,11 @@ class GachaParameter(BaseModel):
     ticket_id_10: int = None
     selected_item_id: int = None
     bonus_item_list: List[GachaBonusItem] = None
+    remain_limit_count_bonus_list: List[GachaBonusTargetUnitInfo] = None
     free_gacha_campaign_id: int = None
     exec_count: int = None
     select_pickup_slot_num: int = None
     priority_list: List[int] = None
-    remain_limit_count_bonus: int = None
     remain_exec_gacha_bonus: int = None
     original_gacha_id: int = None
     remain_exec_count: int = None
@@ -1018,6 +1038,7 @@ class SupportUnitStatus(BaseModel):
     owner_name: str = None
     owner_viewer_id: int = None
     unit_data: UnitDataLight = None
+    support_position: int = None
     UserPositionStatus: int = None
     UnitParamData: UnitData = None
 class GrandArenaInfo(BaseModel):
@@ -1240,6 +1261,8 @@ class ReplayUnitDataForView(BaseModel):
     unique_equip_slot: List[EquipSlot] = None
     ex_equip_slot: List[ExtraEquipSlot] = None
     is_alive: int = None
+    connect_rank: int = None
+    connect_rank_limit: int = None
 class EventSpecialBattleExHistory(BaseModel):
     attack_num: int = None
     total_power: int = None
@@ -1286,8 +1309,12 @@ class UserQuestInfo(BaseModel):
     result_type: int = None
     daily_clear_count: int = None
     daily_recovery_count: int = None
+class DungeonEnterAreaInfo(BaseModel):
+    dungeon_type: int = None
+    dungeon_area_id: int = None
 class DungeonInfo(BaseModel):
     enter_area_id: int = None
+    enter_area_info_list: List[DungeonEnterAreaInfo] = None
     rest_challenge_count: List[RestChallengeInfo] = None
 class TrainingQuestCount(BaseModel):
     gold_quest: int = None
@@ -1852,6 +1879,8 @@ class SreSupportRental(BaseModel):
     support_num: int = None
     owner_viewer_id: int = None
     support_unit_id: int = None
+    battle_rarity: int = None
+    support_position: int = None
 class SreMainModeInfo(BaseModel):
     seed: int = None
     mode: int = None
@@ -1865,11 +1894,6 @@ class PostMultiUnlockRarity6Slot(BaseModel):
 class MusicPurchasedData(BaseModel):
     music_id: int = None
     purchased_time: int = None
-class MyPageOld(BaseModel):
-    type: int = None
-    id: int = None
-    music_id: int = None
-    still_skin_id: int = None
 class OtherClanData(BaseModel):
     detail: ClanInfo = None
     members: List[ClanMemberInfo] = None
@@ -1994,6 +2018,7 @@ class ProfileUserInfo(BaseModel):
     last_login_time: int = None
     friend_num: int = None
     princess_knight_rank_total_exp: int = None
+    total_connect_rank: int = None
     my_profile_picture_frame: int = None
 class ProfileQuestInfo(BaseModel):
     talent_quest: List[TalentQuestData] = None
@@ -2036,6 +2061,7 @@ class MyProfileCardDisplayStatus(BaseModel):
     grand_arena: bool = None
     tower: bool = None
     princess_knight_rank: bool = None
+    connect_rank: bool = None
 class MyProfileCardSetting(BaseModel):
     unit_id: int = None
     skin: int = None
@@ -2129,7 +2155,6 @@ class RoomUserItem(BaseModel):
     room_item_id: int = None
     room_item_level: int = None
     RoomItemSkinId: int = None
-    level_up_end_time: int = None
     item_base_time: int = None
     item_count: int = None
 class MaxExecNumList(BaseModel):
@@ -2217,6 +2242,8 @@ class DungeonMylogUnit(BaseModel):
     unique_equip_slot: List[EquipSlot] = None
     ex_equip_slot: List[ExtraEquipSlot] = None
     cb_ex_equip_slot: List[ExtraEquipSlot] = None
+    connect_rank: int = None
+    connect_rank_limit: int = None
 class DungeonMylogEnemy(BaseModel):
     enemy_id: int = None
     damage: int = None
@@ -2462,12 +2489,10 @@ class TravelAppearTopEvent(BaseModel):
     top_event_appear_id: int = None
     top_event_id: int = None
     top_event_pos_id: int = None
-    top_event_rarity: int = None
     top_event_choice_flag: int = None
     top_event_skin_id_list: List[int] = None
     TopEventPattern: int = None
     IsDebugCreate: bool = None
-    IsDebugDispTreasure: bool = None
     DebugChoiceSelectDramaId: int = None
     DebugDispRewardNum: int = None
 class TrialBattleFinishUnit(BaseModel):
@@ -2788,7 +2813,7 @@ class BsmMachine(BaseModel):
     gadget_parts_id_2: int = None
     gadget_bonus_id_2: int = None
     power: int = None
-    player_frame: int = None
+    my_profile_picture_frame: int = None
 class BsmMyMachine(BaseModel):
     machine_id: int = None
     machine_name: str = None
@@ -3019,11 +3044,6 @@ class GachaBonusResultList(BaseModel):
     bonus_8: List[InventoryInfo] = None
     bonus_9: List[InventoryInfo] = None
     bonus_10: List[InventoryInfo] = None
-class MonthlyFreeGachaInfo(BaseModel):
-    fg1_exec_cnt: int = None
-    fg1_last_exec_time: int = None
-    fg10_exec_cnt: int = None
-    fg10_last_exec_time: int = None
 class ExPlusInfo(BaseModel):
     enemy_unit: List[UnitHpInfo] = None
     enemy_point: int = None
@@ -3146,6 +3166,7 @@ class LabyrinthMapInfo(BaseModel):
     row: int = None
     block_id: int = None
     block_type: eLabyrinthBlockType = None
+    status: eLabyrinthBlockStatus = None
     is_visited: int = None
     quest_id: int = None
     next_block_id_list: List[int] = None
@@ -3180,6 +3201,7 @@ class MonthlyGachaInfo(BaseModel):
     exchange_num: int = None
     max_exchange_num: int = None
     gacha_point_info: GachaPointInfo = None
+    supply_unit_id_list: List[int] = None
 class SevenStoryInfo(BaseModel):
     story_id: int = None
     status: int = None
@@ -3300,3 +3322,146 @@ class UnitRoleMasteryEnhanceInfo(BaseModel):
     after_slot_level: int = None
     after_enhance_level: int = None
     item_list: List[InventoryInfoPost] = None
+class ConnectRankEnhanceInfo(BaseModel):
+    unit_id: int = None
+    consume_item_list: List[EnhanceRecipe] = None
+    before_rank: int = None
+    after_rank: int = None
+class ContentStaminaInfo(BaseModel):
+    id: int = None
+    stamina: int = None
+    end_time: int = None
+    next_progress_time: int = None
+class EmpressBossInfo(BaseModel):
+    quest_id: int = None
+    attack_count: int = None
+    enemy_status: SreEnemyUnit = None
+class EquipDonateNotification(BaseModel):
+    donation_list: List[EquipDonate] = None
+    equip_list: List[InventoryInfo] = None
+    request: EquipRequests = None
+class GachaBonusTargetUnitInfoList(BaseModel):
+    gacha_id: int = None
+    remain_limit_count_bonus_list: List[GachaBonusTargetUnitInfo] = None
+class HuntChallengeStatus(BaseModel):
+    quest_id: int = None
+    status_list: List[int] = None
+class InvasionBossInfo(BaseModel):
+    position_id: int = None
+    max_cleared_difficulty: int = None
+    max_score_difficulty: int = None
+    max_score: int = None
+class InvasionResultScore(BaseModel):
+    remain_time: int = None
+    acquired_score: int = None
+    score_rate: str = None
+    defeat_score: int = None
+    remain_time_score: int = None
+    new_record_score_flag: int = None
+class ItemLevelUpData(BaseModel):
+    serial_id: int = None
+    after_level: int = None
+class MissionNotice(BaseModel):
+    mission_id: int = None
+    count: int = None
+    max_times: int = None
+class MissionProgressNotification(BaseModel):
+    mission_scheme_id: eMissionProgressScheme = None
+    mission_id: int = None
+    exec_count: int = None
+    status: eMissionStatusType = None
+class MultiAutomaticEnhanceUniqueConsumeEquip(BaseModel):
+    equip_id: int = None
+    num: int = None
+class MultiAutomaticEnhanceUniqueConsumeItem(BaseModel):
+    item_id: int = None
+    num: int = None
+class MultiAutomaticEnhanceUniqueEnhancementData(BaseModel):
+    item_list: List[EnhanceRecipe] = None
+class MultiAutomaticEnhanceUniqueGrowthSphere(BaseModel):
+    unit_id: int = None
+    item_id: int = None
+class MultiAutomaticEnhanceUniqueRecipeData(BaseModel):
+    equip_recipe_list: List[EnhanceRecipe] = None
+    item_recipe_list: List[EnhanceRecipe] = None
+class MultiAutomaticEnhanceUniqueResult(BaseModel):
+    unit_id: int = None
+    slot: int = None
+    before_rank: int = None
+    after_rank: int = None
+    before_enhancement_pt: int = None
+    after_enhancement_pt: int = None
+    before_enhance_level: int = None
+    after_enhance_level: int = None
+    consume_gold: int = None
+    consume_item_list: List[MultiAutomaticEnhanceUniqueConsumeItem] = None
+    consume_equip_list: List[MultiAutomaticEnhanceUniqueConsumeEquip] = None
+class MultiAutomaticEnhanceUniqueSlot1(BaseModel):
+    current_rank: int = None
+    after_rank: int = None
+    current_enhancement_pt: int = None
+    after_enhancement_pt: int = None
+    craft_data: MultiAutomaticEnhanceUniqueRecipeData = None
+    rankup_data: MultiAutomaticEnhanceUniqueRecipeData = None
+    enhancement_data: MultiAutomaticEnhanceUniqueEnhancementData = None
+class MultiAutomaticEnhanceUniqueSlot2(BaseModel):
+    current_enhance_level: int = None
+    after_enhance_level: int = None
+    item_list: List[EnhanceRecipe] = None
+class MultiAutomaticEnhanceUniqueUnitInfo(BaseModel):
+    unit_id: int = None
+    slot1: MultiAutomaticEnhanceUniqueSlot1 = None
+    slot2: MultiAutomaticEnhanceUniqueSlot2 = None
+class Notification(BaseModel):
+    equip_donation: EquipDonateNotification = None
+    mission: List[MissionNotice] = None
+    mission_progress: List[MissionProgressNotification] = None
+class QuestReplayResultData(BaseModel):
+    clear_party_info: QuestReplayData = None
+    challenge_status_list: List[int] = None
+class RentalMultipleSupportUnitInfoByUnit(BaseModel):
+    unit_id: int = None
+    viewer_id: int = None
+    support_position: int = None
+    battle_rarity: int = None
+class RentalMultipleSupportUnitInfo(BaseModel):
+    support_type: int = None
+    support_unit_list: List[RentalMultipleSupportUnitInfoByUnit] = None
+class SfcSelectData(BaseModel):
+    schedule_id: int = None
+    select_value: int = None
+class StaminaPointShopBuyItem(BaseModel):
+    lineup_id: int = None
+    count: int = None
+class StaminaPointShopLineupInfo(BaseModel):
+    lineup_id: int = None
+    reward_type: int = None
+    reward_id: int = None
+    reward_count: int = None
+    price: int = None
+    purchase_count: int = None
+    stock: int = None
+class StaminaPoolInfo(BaseModel):
+    mission: List[ContentStaminaInfo] = None
+    limited_present: List[ContentStaminaInfo] = None
+    unlimited_present: List[ContentStaminaInfo] = None
+    room: List[ContentStaminaInfo] = None
+class UserBattlepassLineReceivedLevel(BaseModel):
+    line_id: int = None
+    level: int = None
+class UserBattlepassInfo(BaseModel):
+    season_id: int = None
+    point: int = None
+    max_level: int = None
+    weekly_reset_time: int = None
+    line_received_level_list: List[UserBattlepassLineReceivedLevel] = None
+    mission_progress_list: List[UserMissionProgressInfo] = None
+class UserBattlepassLevelInfo(BaseModel):
+    level: int = None
+    highlight: int = None
+    type: int = None
+    id: int = None
+    count: int = None
+class UserBattlepassLineInfo(BaseModel):
+    line_id: int = None
+    level_list: List[UserBattlepassLevelInfo] = None
