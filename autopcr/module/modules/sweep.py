@@ -113,7 +113,7 @@ class underground_skip(Module):
 
         double_mana = client.data.is_dungeon_mana_campaign()
         rest = infos.rest_challenge_count[0].count
-        if infos.enter_area_id != 0:
+        if infos.enter_area_id:
             if db.is_secret_dungeon_id(infos.enter_area_id):
                 raise SkipError("当前位于里地下城")
 
@@ -191,7 +191,7 @@ class special_underground_skip(Module):
 
         rest = infos.rest_challenge_count[0].count
 
-        if infos.enter_area_id != 0:
+        if infos.enter_area_id:
             if not db.is_secret_dungeon_id(infos.enter_area_id):
                 raise AbortError("当前位于普通地下城，不支持扫荡")
 
