@@ -290,19 +290,34 @@ class EquipListConfig(MultiSearchConfig):
     def candidate_display(self, equip_id: int):
         return db.get_equip_name(equip_id)
 
+def _ex_equip_sub_status_display(status: int) -> str:
+    if status in db.EX_EQUIP_GENERIC_SUB_STATUS_NAME:
+        return db.EX_EQUIP_GENERIC_SUB_STATUS_NAME[status]
+    return UnitAttribute.index2ch[eParamType(status)] if status else "任意"
+
 class ExEquipSubStatusConfig(SingleChoiceConfig):
     def __init__(self, key: str, desc: str):
-        super().__init__(key, desc, 12, db.ex_equip_sub_status_candidate)
+        super().__init__(key, desc, -2, db.ex_equip_sub_status_candidate)
+
+    def process_value(self, value):
+        if isinstance(value, list):
+            value = value[0] if value else 0
+        return db.EX_EQUIP_LEGACY_SUB_STATUS.get(value, value)
 
     def candidate_display(self, status: int):
-        return UnitAttribute.index2ch[eParamType(status)] if status else "任意"
+        return _ex_equip_sub_status_display(status)
 
 class ExEquipSubStatusRankConfig(MultiSearchConfig):
     def __init__(self, key: str, desc: str):
-        super().__init__(key, desc, [12, 13, 2, 4], db.ex_equip_sub_status_candidate)
+        super().__init__(key, desc, [-2, -1], db.ex_equip_sub_status_candidate)
+
+    def process_value(self, value):
+        if not isinstance(value, list):
+            value = [value]
+        return list(dict.fromkeys(db.EX_EQUIP_LEGACY_SUB_STATUS.get(v, v) for v in value))
 
     def candidate_display(self, status: int):
-        return UnitAttribute.index2ch[eParamType(status)] if status else "任意"
+        return _ex_equip_sub_status_display(status)
 
 class UnitListConfig(UnitConfigMixin, MultiSearchConfig):
     def __init__(self, key: str, desc: str):

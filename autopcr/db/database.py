@@ -3219,9 +3219,33 @@ class database():
         free_gacha_campaign = min(free_gacha_campaigns)
         return [gacha.gacha_id for gacha in self.campaign_free_gacha_data[free_gacha_campaign]]
 
+    # 通用炼成属性（-1/-2/-3）与物↔魔互补表：前端只暴露统一口径，执行前按装备分组解析
+    EX_EQUIP_GENERIC_SUB_STATUS = {-1: eParamType.ATK, -2: eParamType.PHYSICAL_PENETRATE, -3: eParamType.PHYSICAL_CRITICAL}
+    EX_EQUIP_SUB_STATUS_PARTNER = {
+        eParamType.ATK: eParamType.MAGIC_ATK,
+        eParamType.MAGIC_ATK: eParamType.ATK,
+        eParamType.PHYSICAL_CRITICAL: eParamType.MAGIC_CRITICAL,
+        eParamType.MAGIC_CRITICAL: eParamType.PHYSICAL_CRITICAL,
+        eParamType.PHYSICAL_PENETRATE: eParamType.MAGIC_PENETRATE,
+        eParamType.MAGIC_PENETRATE: eParamType.PHYSICAL_PENETRATE,
+    }
+    EX_EQUIP_GENERIC_SUB_STATUS_NAME = {-1: "攻击", -2: "贯通", -3: "暴击"}
+    EX_EQUIP_LEGACY_SUB_STATUS = {2: -1, 4: -1, 6: -3, 7: -3, 12: -2, 13: -2}
+
+    def resolve_ex_equip_sub_status(self, ex_equip_id: int, status: int) -> int:
+        """通用属性、或非本系的物/魔属性，都解析成该装备实际支持的属性；都不支持则报错。"""
+        real = self.EX_EQUIP_GENERIC_SUB_STATUS.get(status, status)
+        group = self.ex_equipment_sub_status_group[ex_equip_id]
+        supported = self.ex_equipment_sub_status[group.group_id]
+        if real in supported:
+            return int(real)
+        partner = self.EX_EQUIP_SUB_STATUS_PARTNER.get(real, real)
+        if partner in supported:
+            return int(partner)
+        raise ValueError(self.EX_EQUIP_GENERIC_SUB_STATUS_NAME.get(status, status))
+
     def ex_equip_sub_status_candidate(self) -> List[int]:
-        ids = list(set(j.status for i in self.ex_equipment_sub_status.values() for j in i.values()))
-        ids.append(0)
-        return sorted(ids)
+        # 只给前端保留统一口径：任意/攻击/贯通/暴击 + 通用防御词条
+        return [0, -1, -2, -3, int(eParamType.HP), int(eParamType.DEF), int(eParamType.MAGIC_DEF)]
 
 db = database()

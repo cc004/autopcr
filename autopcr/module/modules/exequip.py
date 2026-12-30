@@ -50,6 +50,7 @@ def _load_ex_equip_state_cache(module: Module):
 
 @name('彩装究极炼成')
 @default(True)
+@booltype('ex_equip_rainbow_enhance_stepwise', '逐次强化', True)
 @inttype('ex_equip_rainbow_enhance_pt_hold', '保留pt数(w)', 10, list(range(0, 10000)))
 @ExEquipSubStatusRankConfig('ex_equip_rainbow_enhance_rank', '属性优先级')
 @inttype('ex_equip_rainbow_enhance_no_max_num', '非满属性个数', 1, [0, 1, 2, 3, 4])
@@ -59,7 +60,7 @@ def _load_ex_equip_state_cache(module: Module):
 @ExEquipSubStatusConfig('ex_equip_rainbow_enchance_sub_status_1', '炼成属性1')
 @texttype('ex_equip_rainbow_enchance_id', '彩装id', 0)
 @singlechoice('ex_equip_rainbow_enchance_action', '做什么', '看属性', ['看属性', '炼成', '看概率'])
-@description('看属性指获取彩装id和炼成属性,炼成则进行究极炼成,看概率指根据炼成记录统计各属性概率,非满属性指属性值不必最大,以便手动用光球强化.属性优先级指目标属性值一样时,比较其他属性决定保留或放弃,优先级是按顺序从高到低,目标属性的优先级最高,不受属性优先级影响.满强目标属性会自动锁住.')
+@description('看属性指获取彩装id和炼成属性,炼成则进行究极炼成,看概率指根据炼成记录统计各属性概率,非满属性指属性值不必最大,以便手动用光球强化.属性优先级指目标属性值一样时,比较其他属性决定保留或放弃,优先级是按顺序从高到低,目标属性的优先级最高,不受属性优先级影响.满强目标属性会自动锁住.炼成属性只提供攻击/贯通/暴击等统一选项,后端会按装备自身支持的物理或魔法系列自动解析(物攻或魔攻/物贯或法贯/物爆或法爆),无需在物魔之间切换.逐次强化每次只炼成一次，速度较慢。达标目标数量增加时接受，减少时放弃，数量相同时仅接受加权分数更高的结果。')
 class ex_equip_rainbow_enchance(Module):
 
     async def do_task(self, client: pcrclient):
@@ -106,19 +107,23 @@ class ex_equip_rainbow_enchance(Module):
             if serial_id not in client.data.ex_equips or db.get_ex_equip_rarity(client.data.ex_equips[serial_id].ex_equipment_id) != 5:
                 raise AbortError("彩装id不存在")
             
-            group = db.ex_equipment_sub_status_group[client.data.ex_equips[serial_id].ex_equipment_id]
+            ex_equip_id = client.data.ex_equips[serial_id].ex_equipment_id
+            group = db.ex_equipment_sub_status_group[ex_equip_id]
             sub_status_data = db.ex_equipment_sub_status[group.group_id]
             target_sub_status = Counter()
             for i in range(1, 5):
                 val = self.get_config(f'ex_equip_rainbow_enchance_sub_status_{i}')
                 if val:
-                    target_sub_status[val] += 1
-            
+                    try:
+                        target_sub_status[db.resolve_ex_equip_sub_status(ex_equip_id, val)] += 1
+                    except ValueError as e:
+                        raise AbortError(f"该装备不支持的炼成属性: {e}")
+
             invalid_status = [status for status in target_sub_status if status not in sub_status_data]
             if invalid_status:
                 raise AbortError(f"炼成属性包含该装备不支持的属性: {', '.join(UnitAttribute.index2ch[eParamType(s)] for s in invalid_status)}")
 
-            self.cache_info = self.find_cache(str(client.data.ex_equips[serial_id].ex_equipment_id))
+            self.cache_info = self.find_cache(str(ex_equip_id))
             if not self.cache_info:
                 self.cache_info = Counter()
             else:
@@ -126,7 +131,14 @@ class ex_equip_rainbow_enchance(Module):
 
             base = 1
             self.weight = Counter()
-            rank_order = self.get_config('ex_equip_rainbow_enhance_rank')
+            rank_order = []
+            for key in self.get_config('ex_equip_rainbow_enhance_rank'):
+                try:
+                    resolved = db.resolve_ex_equip_sub_status(ex_equip_id, key)
+                except ValueError:
+                    continue
+                if resolved not in rank_order:
+                    rank_order.append(resolved)
             for key in rank_order[::-1]:
                 if key not in target_sub_status:
                     self.weight[key] += base
@@ -137,6 +149,7 @@ class ex_equip_rainbow_enchance(Module):
             # self._log(f"各属性加权值: " + ', '.join(f"{UnitAttribute.index2ch[eParamType(k)]}: {v}" for k, v in self.weight.items()))
 
             no_max_num = self.get_config('ex_equip_rainbow_enhance_no_max_num')
+            stepwise = self.get_config('ex_equip_rainbow_enhance_stepwise')
             target_cnt = sum(target_sub_status.values())
 
             if no_max_num > target_cnt:
@@ -184,7 +197,7 @@ class ex_equip_rainbow_enchance(Module):
                     break
 
                 per_exec_consume = Counter()
-                exec_count = ALCES_AUTO_EXEC_COUNT
+                exec_count = 1 if stepwise else ALCES_AUTO_EXEC_COUNT
                 for consume, item in db.alces_cost.items():
                     cost = item.count
                     cur = client.data.get_inventory(consume)
@@ -294,28 +307,28 @@ class ex_equip_rainbow_enchance(Module):
             if not status.is_lock:
                 self.cache_info[f"{status.status}-{status.step}"] += 1
 
-    async def decide_alces(self, client: pcrclient, alces_data: AlcesSubStatusResult, target_sub_status: Counter, record_result: bool = True, target_step: int = 5):
-        accept = False
-        current_max_sub_status = Counter()
+    def get_target_progress(self, sub_status, target_sub_status: Counter, target_step: int) -> int:
+        # 已锁定的目标槽始终计数，其余按本次结果中达到 target_step 的目标槽计数
+        cnt = Counter()
+        for status in sub_status or []:
+            if status.is_lock or status.step >= target_step:
+                cnt[status.status] += 1
+        return sum((cnt & target_sub_status).values())
 
+    async def decide_alces(self, client: pcrclient, alces_data: AlcesSubStatusResult, target_sub_status: Counter, record_result: bool = True, target_step: int = 5):
         if record_result:
             self.record_alces_result(alces_data)
 
-        for status in alces_data.sub_status:
-            if status.is_lock:
-                current_max_sub_status[status.status] += 1
-                continue
-            if current_max_sub_status[status.status] < target_sub_status[status.status] and status.step >= target_step:
-                current_max_sub_status[status.status] += 1
-                accept = True
-        
-        if not accept:
-            current_score = sum(status.step * self.weight[status.status] for status in client.data.ex_equips[alces_data.serial_id].sub_status or [])
-            nxt_score = sum(status.step * self.weight[status.status] for status in alces_data.sub_status)
-            # self._log(f"当前目标属性加权值{current_score}，新属性加权值{nxt_score}")
+        current_sub_status = client.data.ex_equips[alces_data.serial_id].sub_status or []
+        current_progress = self.get_target_progress(current_sub_status, target_sub_status, target_step)
+        nxt_progress = self.get_target_progress(alces_data.sub_status, target_sub_status, target_step)
 
-            if nxt_score > current_score:
-                accept = True
+        # 目标词条数量严格变多才无条件接受；数量不变时要求加权分数严格变好。
+        accept = nxt_progress > current_progress
+        if not accept and nxt_progress == current_progress:
+            current_score = sum(status.step * self.weight[status.status] for status in current_sub_status)
+            nxt_score = sum(status.step * self.weight[status.status] for status in (alces_data.sub_status or []))
+            accept = nxt_score > current_score
 
         if accept:
             await client.alces_fix_result(alces_data.serial_id)
