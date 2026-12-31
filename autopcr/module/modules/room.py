@@ -1,7 +1,6 @@
 from ..modulebase import *
 from ..config import *
 from ...core.pcrclient import pcrclient
-from ...core.apiclient import apiclient
 from ...model.error import *
 from ...db.database import db
 from ...model.enums import *
@@ -28,11 +27,11 @@ class room_accept_all(Module):
 class room_upper_all(Module):
     async def do_task(self, client: pcrclient):
         room = await client.room_start()
-        floors = {item.serial_id: floor + 1 for floor, floor_layout in enumerate(room.room_layout.floor_layout) for item in floor_layout.floor}
+        placed = {item.serial_id for layout in room.room_layout.floor_layout for item in layout.floor}
 
         for x in room.user_room_item_list:
-            if db.is_room_item_level_upable(client.data.team_level, x, apiclient.time):
-                if x.serial_id not in floors:
+            if db.is_room_item_level_upable(client.data.team_level, x):
+                if x.serial_id not in placed:
                     self._warn(f"{db.get_room_item_name(x.room_item_id)}未放置，无法升级")
                 else:
                     gold = client.data.get_shop_gold(eSystemId.GOLD_SHOP)
@@ -41,7 +40,7 @@ class room_upper_all(Module):
                         self._warn(f"金币{gold} < {cost}，无法升级{db.get_room_item_name(x.room_item_id)}至{x.room_item_level + 1}级")
                     else:
                         self._log(f"开始升级{db.get_room_item_name(x.room_item_id)}至{x.room_item_level + 1}级")
-                        await client.room_level_up_item(floors[x.serial_id], x)
+                        await client.room_level_up_item(x)
 
         if not self.log:
             raise SkipError('没有可升级的家园物品。')

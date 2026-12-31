@@ -1087,13 +1087,84 @@ class BannerNews(Base):
     is_show_room: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
+class BattlepassLimitedMission(Base):
+    __tablename__ = 'battlepass_limited_mission'
+    __table_args__ = (
+        Index('battlepass_limited_mission_0_season_id', 'season_id'),
+    )
+
+    mission_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    category: Mapped[int] = mapped_column(Integer, nullable=False)
+    condition_num: Mapped[int] = mapped_column(Integer, nullable=False)
+    condition_value: Mapped[int] = mapped_column(Integer, nullable=False)
+    description: Mapped[str] = mapped_column(Text, nullable=False)
+    disp_order: Mapped[int] = mapped_column(Integer, nullable=False)
+    end_time: Mapped[str] = mapped_column(Text, nullable=False)
+    label_type: Mapped[int] = mapped_column(Integer, nullable=False)
+    mission_condition: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_point: Mapped[int] = mapped_column(Integer, nullable=False)
+    season_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    start_time: Mapped[str] = mapped_column(Text, nullable=False)
+
+
+class BattlepassMission(Base):
+    __tablename__ = 'battlepass_mission'
+    __table_args__ = (
+        Index('battlepass_mission_0_season_id', 'season_id'),
+    )
+
+    mission_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    category: Mapped[int] = mapped_column(Integer, nullable=False)
+    condition_num: Mapped[int] = mapped_column(Integer, nullable=False)
+    condition_value: Mapped[int] = mapped_column(Integer, nullable=False)
+    description: Mapped[str] = mapped_column(Text, nullable=False)
+    disp_order: Mapped[int] = mapped_column(Integer, nullable=False)
+    label_type: Mapped[int] = mapped_column(Integer, nullable=False)
+    mission_condition: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_point: Mapped[int] = mapped_column(Integer, nullable=False)
+    season_id: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class BattlepassNaviComment(Base):
+    __tablename__ = 'battlepass_navi_comment'
+    __table_args__ = (
+        Index('battlepass_navi_comment_0_season_id', 'season_id'),
+    )
+
+    comment_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    character_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    face_type: Mapped[int] = mapped_column(Integer, nullable=False)
+    pos_x: Mapped[float] = mapped_column(REAL, nullable=False)
+    pos_y: Mapped[float] = mapped_column(REAL, nullable=False)
+    season_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    where_type: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class BattlepassSeason(Base):
+    __tablename__ = 'battlepass_season'
+
+    season_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    end_time: Mapped[str] = mapped_column(Text, nullable=False)
+    level_buy_price: Mapped[int] = mapped_column(Integer, nullable=False)
+    line_id_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    line_id_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    line_release_cost_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    line_release_plus_bonus_level: Mapped[int] = mapped_column(Integer, nullable=False)
+    line_release_plus_cost_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    name: Mapped[str] = mapped_column(Text, nullable=False)
+    next_level_point: Mapped[int] = mapped_column(Integer, nullable=False)
+    point_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    priority: Mapped[int] = mapped_column(Integer, nullable=False)
+    start_time: Mapped[str] = mapped_column(Text, nullable=False)
+
+
 class BeginnerCharaETicketDatum(Base):
     __tablename__ = 'beginner_chara_e_ticket_data'
 
-    ticket_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    beginner_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     chara_e_ticket_id: Mapped[int] = mapped_column(Integer, nullable=False)
     beginner_type: Mapped[int] = mapped_column(Integer, nullable=False)
-    beginner_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    ticket_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     beginner_limit_hour: Mapped[int] = mapped_column(Integer, nullable=False)
     end_time: Mapped[str] = mapped_column(Text, nullable=False)
     start_time: Mapped[str] = mapped_column(Text, nullable=False)
@@ -1562,9 +1633,9 @@ class BywayDeliveryQuestDatum(Base):
 
     condition_category: Mapped[int] = mapped_column(Integer, nullable=False)
     condition_id: Mapped[int] = mapped_column(Integer, nullable=False)
-    slot_id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    consume_num: Mapped[int] = mapped_column(Integer, nullable=False)
     quest_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    consume_num: Mapped[int] = mapped_column(Integer, nullable=False)
+    slot_id: Mapped[int] = mapped_column(Integer, primary_key=True)
 
 
 class BywayQuestDatum(Base):
@@ -3171,6 +3242,113 @@ class CombinedResultMotion(Base):
     unit_id_3: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
+class ConnectRankBonus(Base):
+    __tablename__ = 'connect_rank_bonus'
+    __table_args__ = (
+        Index('connect_rank_bonus_0_bonus_level', 'bonus_level'),
+    )
+
+    bonus_level: Mapped[int] = mapped_column(Integer, primary_key=True)
+    bonus_number: Mapped[int] = mapped_column(Integer, primary_key=True)
+    bonus_type: Mapped[int] = mapped_column(Integer, nullable=False)
+    description: Mapped[str] = mapped_column(Text, nullable=False)
+    description_type: Mapped[int] = mapped_column(Integer, nullable=False)
+    value_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    value_2: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class ConnectRankBoost(Base):
+    __tablename__ = 'connect_rank_boost'
+
+    system_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    coefficient: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class ConnectRankChart(Base):
+    __tablename__ = 'connect_rank_chart'
+    __table_args__ = (
+        Index('connect_rank_chart_0_bonus_level', 'bonus_level'),
+    )
+
+    rank: Mapped[int] = mapped_column(Integer, primary_key=True)
+    bonus_level: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class ConnectRankEnhance(Base):
+    __tablename__ = 'connect_rank_enhance'
+    __table_args__ = (
+        Index('connect_rank_enhance_0_rank', 'rank'),
+    )
+
+    role_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    rank: Mapped[int] = mapped_column(Integer, primary_key=True)
+    required_item_count_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    required_item_count_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    required_item_count_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    required_item_id_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    required_item_id_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    required_item_id_3: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class ConnectRankLimitCommon(Base):
+    __tablename__ = 'connect_rank_limit_common'
+
+    max_rank: Mapped[int] = mapped_column(Integer, primary_key=True)
+    disabled_label_gradation_bottom: Mapped[str] = mapped_column(Text, nullable=False)
+    disabled_label_gradation_top: Mapped[str] = mapped_column(Text, nullable=False)
+    icon_frame_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    label_gradation_bottom: Mapped[str] = mapped_column(Text, nullable=False)
+    label_gradation_top: Mapped[str] = mapped_column(Text, nullable=False)
+    outline_color: Mapped[str] = mapped_column(Text, nullable=False)
+    required_gold: Mapped[int] = mapped_column(Integer, nullable=False)
+    required_material_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    required_promotion_level: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class ConnectRankLimitItem(Base):
+    __tablename__ = 'connect_rank_limit_item'
+
+    group_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    max_rank: Mapped[int] = mapped_column(Integer, primary_key=True)
+    required_item_count_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    required_item_count_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    required_item_count_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    required_item_count_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    required_item_count_5: Mapped[int] = mapped_column(Integer, nullable=False)
+    required_item_id_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    required_item_id_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    required_item_id_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    required_item_id_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    required_item_id_5: Mapped[int] = mapped_column(Integer, nullable=False)
+    required_item_type_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    required_item_type_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    required_item_type_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    required_item_type_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    required_item_type_5: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class ConnectRankStatus(Base):
+    __tablename__ = 'connect_rank_status'
+    __table_args__ = (
+        Index('connect_rank_status_0_role_id', 'role_id'),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    param_type_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    param_type_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    param_type_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    param_type_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    param_type_5: Mapped[int] = mapped_column(Integer, nullable=False)
+    rank_from: Mapped[int] = mapped_column(Integer, nullable=False)
+    rank_to: Mapped[int] = mapped_column(Integer, nullable=False)
+    role_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    value_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    value_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    value_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    value_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    value_5: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
 class ContentMapDatum(Base):
     __tablename__ = 'content_map_data'
 
@@ -3929,6 +4107,151 @@ class EmblemMissionRewardDatum(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
 
 
+class EmpressBossReward(Base):
+    __tablename__ = 'empress_boss_reward'
+
+    reward_group_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    reward_id_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_id_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_id_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_id_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_id_5: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_num_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_num_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_num_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_num_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_num_5: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_type_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_type_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_type_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_type_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_type_5: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class EmpressCinemaCharaType(Base):
+    __tablename__ = 'empress_cinema_chara_type'
+
+    chara_type: Mapped[int] = mapped_column(Integer, primary_key=True)
+    unit_id: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class EmpressEnemyParameter(Base):
+    __tablename__ = 'empress_enemy_parameter'
+
+    enemy_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    accuracy: Mapped[int] = mapped_column(Integer, nullable=False)
+    atk: Mapped[int] = mapped_column(Integer, nullable=False)
+    break_durability: Mapped[int] = mapped_column(Integer, nullable=False)
+    def_: Mapped[int] = mapped_column('def', Integer, nullable=False)
+    dodge: Mapped[int] = mapped_column(Integer, nullable=False)
+    energy_recovery_rate: Mapped[int] = mapped_column(Integer, nullable=False)
+    energy_reduce_rate: Mapped[int] = mapped_column(Integer, nullable=False)
+    ex_skill_lv_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    ex_skill_lv_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    ex_skill_lv_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    ex_skill_lv_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    ex_skill_lv_5: Mapped[int] = mapped_column(Integer, nullable=False)
+    hp: Mapped[int] = mapped_column(Integer, nullable=False)
+    hp_recovery_rate: Mapped[int] = mapped_column(Integer, nullable=False)
+    level: Mapped[int] = mapped_column(Integer, nullable=False)
+    life_steal: Mapped[int] = mapped_column(Integer, nullable=False)
+    magic_critical: Mapped[int] = mapped_column(Integer, nullable=False)
+    magic_def: Mapped[int] = mapped_column(Integer, nullable=False)
+    magic_penetrate: Mapped[int] = mapped_column(Integer, nullable=False)
+    magic_str: Mapped[int] = mapped_column(Integer, nullable=False)
+    main_skill_lv_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    main_skill_lv_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    main_skill_lv_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    main_skill_lv_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    main_skill_lv_5: Mapped[int] = mapped_column(Integer, nullable=False)
+    main_skill_lv_6: Mapped[int] = mapped_column(Integer, nullable=False)
+    main_skill_lv_7: Mapped[int] = mapped_column(Integer, nullable=False)
+    main_skill_lv_8: Mapped[int] = mapped_column(Integer, nullable=False)
+    main_skill_lv_9: Mapped[int] = mapped_column(Integer, nullable=False)
+    main_skill_lv_10: Mapped[int] = mapped_column(Integer, nullable=False)
+    name: Mapped[str] = mapped_column(Text, nullable=False)
+    physical_critical: Mapped[int] = mapped_column(Integer, nullable=False)
+    physical_penetrate: Mapped[int] = mapped_column(Integer, nullable=False)
+    promotion_level: Mapped[int] = mapped_column(Integer, nullable=False)
+    rarity: Mapped[int] = mapped_column(Integer, nullable=False)
+    resist_status_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    resist_variation_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    union_burst_level: Mapped[int] = mapped_column(Integer, nullable=False)
+    unique_equipment_flag_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    unit_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    virtual_hp: Mapped[int] = mapped_column(Integer, nullable=False)
+    wave_energy_recovery: Mapped[int] = mapped_column(Integer, nullable=False)
+    wave_hp_recovery: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class EmpressQuestDatum(Base):
+    __tablename__ = 'empress_quest_data'
+
+    quest_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    background: Mapped[int] = mapped_column(Integer, nullable=False)
+    bg_position: Mapped[int] = mapped_column(Integer, nullable=False)
+    clear_story_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    deck_number: Mapped[int] = mapped_column(Integer, nullable=False)
+    disappearance_story_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_position_offset_x: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_position_offset_y: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_size: Mapped[float] = mapped_column(REAL, nullable=False)
+    first_clear_reward_group_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    limit_time: Mapped[int] = mapped_column(Integer, nullable=False)
+    name: Mapped[str] = mapped_column(Text, nullable=False)
+    result_boss_position_y: Mapped[int] = mapped_column(Integer, nullable=False)
+    result_camera_size: Mapped[float] = mapped_column(REAL, nullable=False)
+    wave_bgm: Mapped[str] = mapped_column(Text, nullable=False)
+    wave_bgm_sheet: Mapped[str] = mapped_column(Text, nullable=False)
+    wave_group_id: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class EmpressSetting(Base):
+    __tablename__ = 'empress_setting'
+
+    setting_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    setting_value: Mapped[str] = mapped_column(Text, nullable=False)
+
+
+class EmpressSfcNaviComment(Base):
+    __tablename__ = 'empress_sfc_navi_comment'
+
+    comment_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    change_face_time: Mapped[float] = mapped_column(REAL, nullable=False)
+    change_face_type: Mapped[int] = mapped_column(Integer, nullable=False)
+    character_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    character_name: Mapped[str] = mapped_column(Text, nullable=False)
+    description: Mapped[Optional[str]] = mapped_column(Text)
+    face_type: Mapped[int] = mapped_column(Integer, nullable=False)
+    is_select_comment: Mapped[int] = mapped_column(Integer, nullable=False)
+    pos_x: Mapped[float] = mapped_column(REAL, nullable=False)
+    pos_y: Mapped[float] = mapped_column(REAL, nullable=False)
+    voice_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    where_type: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class EmpressSfcSpecialAdv(Base):
+    __tablename__ = 'empress_sfc_special_adv'
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    boss_defeat_story_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    new_chapter_story_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    princess_select_story_id: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class EmpressWaveGroupDatum(Base):
+    __tablename__ = 'empress_wave_group_data'
+
+    wave_group_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    enemy_id_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_id_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_id_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_id_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_id_5: Mapped[int] = mapped_column(Integer, nullable=False)
+    guest_enemy_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    guest_lane: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
 class EnemyCommentOverride(Base):
     __tablename__ = 'enemy_comment_override'
 
@@ -4045,11 +4368,11 @@ class EnemyTagDatum(Base):
 
     tag_id_2: Mapped[int] = mapped_column(Integer, nullable=False)
     tag_id_5: Mapped[int] = mapped_column(Integer, nullable=False)
-    enemy_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    unit_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     tag_id_6: Mapped[int] = mapped_column(Integer, nullable=False)
     tag_id_9: Mapped[int] = mapped_column(Integer, nullable=False)
     tag_id_3: Mapped[int] = mapped_column(Integer, nullable=False)
-    unit_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    enemy_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     tag_id_1: Mapped[int] = mapped_column(Integer, nullable=False)
     tag_id_8: Mapped[int] = mapped_column(Integer, nullable=False)
     tag_id_7: Mapped[int] = mapped_column(Integer, nullable=False)
@@ -4084,9 +4407,9 @@ class EnvironmentSkillDetail(Base):
 class EquipConvertAlcesPoint(Base):
     __tablename__ = 'equip_convert_alces_point'
 
-    equipment_type: Mapped[int] = mapped_column(Integer, primary_key=True)
-    alces_point: Mapped[int] = mapped_column(Integer, nullable=False)
     promotion_level: Mapped[int] = mapped_column(Integer, primary_key=True)
+    alces_point: Mapped[int] = mapped_column(Integer, nullable=False)
+    equipment_type: Mapped[int] = mapped_column(Integer, primary_key=True)
 
 
 class EquipmentCraft(Base):
@@ -4167,10 +4490,10 @@ class EquipmentDonation(Base):
 class EquipmentEnhanceDatum(Base):
     __tablename__ = 'equipment_enhance_data'
 
-    equipment_enhance_level: Mapped[int] = mapped_column(Integer, primary_key=True)
+    promotion_level: Mapped[int] = mapped_column(Integer, primary_key=True)
     needed_point: Mapped[int] = mapped_column(Integer, nullable=False)
     total_point: Mapped[int] = mapped_column(Integer, nullable=False)
-    promotion_level: Mapped[int] = mapped_column(Integer, primary_key=True)
+    equipment_enhance_level: Mapped[int] = mapped_column(Integer, primary_key=True)
 
 
 class EquipmentEnhanceRate(Base):
@@ -4275,8 +4598,8 @@ class EventBossTreasureContent(Base):
 class EventEffectSetting(Base):
     __tablename__ = 'event_effect_setting'
 
-    type: Mapped[int] = mapped_column(Integer, primary_key=True)
     event_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    type: Mapped[int] = mapped_column(Integer, primary_key=True)
     value: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
@@ -4728,8 +5051,8 @@ class ExEquipmentRestrictionUnit(Base):
         Index('ex_equipment_restriction_unit_0_restriction_id', 'restriction_id'),
     )
 
-    unit_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     restriction_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    unit_id: Mapped[int] = mapped_column(Integer, primary_key=True)
 
 
 class ExEquipmentSubStatus(Base):
@@ -4782,6 +5105,31 @@ class ExPlus(Base):
     story_id_mode_start: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
+class ExUniqueEquipment1(Base):
+    __tablename__ = 'ex_unique_equipment_1'
+
+    equipment_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    accuracy: Mapped[int] = mapped_column(Integer, nullable=False)
+    attack: Mapped[int] = mapped_column(Integer, nullable=False)
+    critical: Mapped[int] = mapped_column(Integer, nullable=False)
+    defense: Mapped[int] = mapped_column(Integer, nullable=False)
+    dodge: Mapped[int] = mapped_column(Integer, nullable=False)
+    energy_recovery_rate: Mapped[int] = mapped_column(Integer, nullable=False)
+    energy_reduce_rate: Mapped[int] = mapped_column(Integer, nullable=False)
+    hp: Mapped[int] = mapped_column(Integer, nullable=False)
+    hp_recovery_rate: Mapped[int] = mapped_column(Integer, nullable=False)
+    life_steal: Mapped[int] = mapped_column(Integer, nullable=False)
+    magic_attack: Mapped[int] = mapped_column(Integer, nullable=False)
+    magic_critical: Mapped[int] = mapped_column(Integer, nullable=False)
+    magic_defense: Mapped[int] = mapped_column(Integer, nullable=False)
+    magic_penetration: Mapped[int] = mapped_column(Integer, nullable=False)
+    penetration: Mapped[int] = mapped_column(Integer, nullable=False)
+    required_item_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    required_item_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    wave_energy_recovery: Mapped[int] = mapped_column(Integer, nullable=False)
+    wave_hp_recovery: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
 class ExceedLevelStage(Base):
     __tablename__ = 'exceed_level_stage'
 
@@ -4830,6 +5178,17 @@ class ExchangeTicketDatum(Base):
 
     ticket_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     icon_id: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class ExclusiveGachaTicket(Base):
+    __tablename__ = 'exclusive_gacha_ticket'
+    __table_args__ = (
+        Index('exclusive_gacha_ticket_0_gacha_id', 'gacha_id'),
+    )
+
+    exclusive_ticket_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    draw_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    gacha_id: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
 class ExperienceKnightRank(Base):
@@ -5003,7 +5362,7 @@ class FixLineupGroupSet(Base):
     reward_id_1: Mapped[int] = mapped_column(Integer, nullable=False)
     reward_id_17: Mapped[int] = mapped_column(Integer, nullable=False)
     reward_count_11: Mapped[int] = mapped_column(Integer, nullable=False)
-    team_level_to: Mapped[int] = mapped_column(Integer, primary_key=True)
+    team_level_from: Mapped[int] = mapped_column(Integer, primary_key=True)
     currency_id_20: Mapped[int] = mapped_column(Integer, nullable=False)
     reward_count_17: Mapped[int] = mapped_column(Integer, nullable=False)
     reward_type_3: Mapped[int] = mapped_column(Integer, nullable=False)
@@ -5036,7 +5395,7 @@ class FixLineupGroupSet(Base):
     reward_id_16: Mapped[int] = mapped_column(Integer, nullable=False)
     reward_id_15: Mapped[int] = mapped_column(Integer, nullable=False)
     reward_id_12: Mapped[int] = mapped_column(Integer, nullable=False)
-    team_level_from: Mapped[int] = mapped_column(Integer, primary_key=True)
+    team_level_to: Mapped[int] = mapped_column(Integer, primary_key=True)
     reward_type_6: Mapped[int] = mapped_column(Integer, nullable=False)
     price_type_1: Mapped[int] = mapped_column(Integer, nullable=False)
     price_type_2: Mapped[int] = mapped_column(Integer, nullable=False)
@@ -5185,6 +5544,8 @@ class GachaDatum(Base):
     gacha_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     discount_price: Mapped[int] = mapped_column(Integer, nullable=False)
     free_gacha_type: Mapped[int] = mapped_column(Integer, nullable=False)
+    banner_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    display_order: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
 class GachaExchangeLineup(Base):
@@ -5209,10 +5570,10 @@ class GachaPickup(Base):
         Index('gacha_pickup_0_id_1_reward_id', 'id', 'reward_id')
     )
 
-    priority: Mapped[int] = mapped_column(Integer, primary_key=True)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
     reward_type: Mapped[int] = mapped_column(Integer, nullable=False)
     name: Mapped[str] = mapped_column(Text, nullable=False)
-    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    priority: Mapped[int] = mapped_column(Integer, primary_key=True)
     reward_id: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
@@ -5459,6 +5820,16 @@ class GuildAdditionalMember(Base):
     member6: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
+class GuildSearchRankRange(Base):
+    __tablename__ = 'guild_search_rank_range'
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    rank_max: Mapped[int] = mapped_column(Integer, nullable=False)
+    rank_min: Mapped[int] = mapped_column(Integer, nullable=False)
+    sort: Mapped[int] = mapped_column(Integer, nullable=False)
+    text: Mapped[str] = mapped_column(Text, nullable=False)
+
+
 class HatsuneBattleMissionDatum(Base):
     __tablename__ = 'hatsune_battle_mission_data'
 
@@ -5561,10 +5932,10 @@ class HatsuneBossEnemySetting(Base):
     )
 
     event_boss_treasure_box_id: Mapped[int] = mapped_column(Integer, nullable=False)
-    enemy_identify: Mapped[int] = mapped_column(Integer, primary_key=True)
+    boss_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     map_scale: Mapped[float] = mapped_column(REAL, nullable=False)
     map_offset_x: Mapped[int] = mapped_column(Integer, nullable=False)
-    boss_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    enemy_identify: Mapped[int] = mapped_column(Integer, primary_key=True)
     map_depth: Mapped[int] = mapped_column(Integer, nullable=False)
     detail_offset_x: Mapped[int] = mapped_column(Integer, nullable=False)
     event_id: Mapped[int] = mapped_column(Integer, nullable=False)
@@ -6178,6 +6549,524 @@ class HpDrainAt(Base):
     limit_value: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
+class HuntBattleEffect(Base):
+    __tablename__ = 'hunt_battle_effect'
+    __table_args__ = (
+        Index('hunt_battle_effect_0_quest_id', 'quest_id'),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    description: Mapped[str] = mapped_column(Text, nullable=False)
+    effect_name: Mapped[str] = mapped_column(Text, nullable=False)
+    icon_name: Mapped[str] = mapped_column(Text, nullable=False)
+    quest_id: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class HuntChallengeDatum(Base):
+    __tablename__ = 'hunt_challenge_data'
+
+    challenge_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    challenge_condition: Mapped[int] = mapped_column(Integer, nullable=False)
+    condition_value: Mapped[int] = mapped_column(Integer, nullable=False)
+    description: Mapped[str] = mapped_column(Text, nullable=False)
+
+
+class HuntEnemyParameter(Base):
+    __tablename__ = 'hunt_enemy_parameter'
+
+    enemy_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    accuracy: Mapped[int] = mapped_column(Integer, nullable=False)
+    atk: Mapped[int] = mapped_column(Integer, nullable=False)
+    break_durability: Mapped[int] = mapped_column(Integer, nullable=False)
+    def_: Mapped[int] = mapped_column('def', Integer, nullable=False)
+    dodge: Mapped[int] = mapped_column(Integer, nullable=False)
+    energy_recovery_rate: Mapped[int] = mapped_column(Integer, nullable=False)
+    energy_reduce_rate: Mapped[int] = mapped_column(Integer, nullable=False)
+    ex_skill_lv_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    ex_skill_lv_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    ex_skill_lv_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    ex_skill_lv_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    ex_skill_lv_5: Mapped[int] = mapped_column(Integer, nullable=False)
+    hp: Mapped[int] = mapped_column(Integer, nullable=False)
+    hp_recovery_rate: Mapped[int] = mapped_column(Integer, nullable=False)
+    level: Mapped[int] = mapped_column(Integer, nullable=False)
+    life_steal: Mapped[int] = mapped_column(Integer, nullable=False)
+    magic_critical: Mapped[int] = mapped_column(Integer, nullable=False)
+    magic_def: Mapped[int] = mapped_column(Integer, nullable=False)
+    magic_penetrate: Mapped[int] = mapped_column(Integer, nullable=False)
+    magic_str: Mapped[int] = mapped_column(Integer, nullable=False)
+    main_skill_lv_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    main_skill_lv_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    main_skill_lv_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    main_skill_lv_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    main_skill_lv_5: Mapped[int] = mapped_column(Integer, nullable=False)
+    main_skill_lv_6: Mapped[int] = mapped_column(Integer, nullable=False)
+    main_skill_lv_7: Mapped[int] = mapped_column(Integer, nullable=False)
+    main_skill_lv_8: Mapped[int] = mapped_column(Integer, nullable=False)
+    main_skill_lv_9: Mapped[int] = mapped_column(Integer, nullable=False)
+    main_skill_lv_10: Mapped[int] = mapped_column(Integer, nullable=False)
+    name: Mapped[str] = mapped_column(Text, nullable=False)
+    physical_critical: Mapped[int] = mapped_column(Integer, nullable=False)
+    physical_penetrate: Mapped[int] = mapped_column(Integer, nullable=False)
+    promotion_level: Mapped[int] = mapped_column(Integer, nullable=False)
+    rarity: Mapped[int] = mapped_column(Integer, nullable=False)
+    resist_status_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    resist_variation_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    union_burst_level: Mapped[int] = mapped_column(Integer, nullable=False)
+    unique_equipment_flag_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    unit_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    virtual_hp: Mapped[int] = mapped_column(Integer, nullable=False)
+    wave_energy_recovery: Mapped[int] = mapped_column(Integer, nullable=False)
+    wave_hp_recovery: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class HuntMissionDatum(Base):
+    __tablename__ = 'hunt_mission_data'
+    __table_args__ = (
+        Index('hunt_mission_data_0_mission_group_id', 'mission_group_id'),
+    )
+
+    mission_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    condition_num: Mapped[int] = mapped_column(Integer, nullable=False)
+    condition_value: Mapped[int] = mapped_column(Integer, nullable=False)
+    description: Mapped[str] = mapped_column(Text, nullable=False)
+    disp_icon_on_bar: Mapped[int] = mapped_column(Integer, nullable=False)
+    mission_condition: Mapped[int] = mapped_column(Integer, nullable=False)
+    mission_group_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    mission_reward_id: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class HuntMissionRewardDatum(Base):
+    __tablename__ = 'hunt_mission_reward_data'
+    __table_args__ = (
+        Index('hunt_mission_reward_data_0_mission_reward_id', 'mission_reward_id'),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    mission_reward_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_num: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_type: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class HuntQuestDatum(Base):
+    __tablename__ = 'hunt_quest_data'
+    __table_args__ = (
+        Index('hunt_quest_data_0_schedule_id', 'schedule_id'),
+    )
+
+    quest_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    background: Mapped[int] = mapped_column(Integer, nullable=False)
+    challenge_id_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    challenge_id_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    challenge_id_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    detail_bg_position: Mapped[int] = mapped_column(Integer, nullable=False)
+    difficulty: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_position_x_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_position_x_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_position_x_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_position_x_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_position_x_5: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_position_y_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_position_y_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_position_y_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_position_y_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_position_y_5: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_size_1: Mapped[float] = mapped_column(REAL, nullable=False)
+    enemy_size_2: Mapped[float] = mapped_column(REAL, nullable=False)
+    enemy_size_3: Mapped[float] = mapped_column(REAL, nullable=False)
+    enemy_size_4: Mapped[float] = mapped_column(REAL, nullable=False)
+    enemy_size_5: Mapped[float] = mapped_column(REAL, nullable=False)
+    first_clear_reward_group_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    limit_time: Mapped[int] = mapped_column(Integer, nullable=False)
+    love: Mapped[int] = mapped_column(Integer, nullable=False)
+    order_num: Mapped[int] = mapped_column(Integer, nullable=False)
+    quest_name: Mapped[str] = mapped_column(Text, nullable=False)
+    reward_count_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_count_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_count_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_count_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_count_5: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_image_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_image_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_image_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_image_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_image_5: Mapped[int] = mapped_column(Integer, nullable=False)
+    schedule_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    stamina: Mapped[int] = mapped_column(Integer, nullable=False)
+    team_exp: Mapped[int] = mapped_column(Integer, nullable=False)
+    thumb_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    unit_exp: Mapped[int] = mapped_column(Integer, nullable=False)
+    wave_bgm: Mapped[str] = mapped_column(Text, nullable=False)
+    wave_group_id: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class HuntQuestDifficulty(Base):
+    __tablename__ = 'hunt_quest_difficulty'
+
+    difficulty: Mapped[int] = mapped_column(Integer, primary_key=True)
+    plate_image: Mapped[str] = mapped_column(Text, nullable=False)
+    text_format: Mapped[str] = mapped_column(Text, nullable=False)
+
+
+class HuntSchedule(Base):
+    __tablename__ = 'hunt_schedule'
+
+    schedule_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    achievement_title: Mapped[str] = mapped_column(Text, nullable=False)
+    banner_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    count_start_time: Mapped[str] = mapped_column(Text, nullable=False)
+    end_time: Mapped[str] = mapped_column(Text, nullable=False)
+    mission_group_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    navi_comment_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    start_time: Mapped[str] = mapped_column(Text, nullable=False)
+    top_bgm: Mapped[str] = mapped_column(Text, nullable=False)
+
+
+class HuntWaveGroupDatum(Base):
+    __tablename__ = 'hunt_wave_group_data'
+
+    wave_group_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    enemy_id_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_id_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_id_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_id_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_id_5: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class InvasionBossDifficulty(Base):
+    __tablename__ = 'invasion_boss_difficulty'
+    __table_args__ = (
+        Index('invasion_boss_difficulty_0_quest_id', 'quest_id'),
+        Index('invasion_boss_difficulty_0_schedule_id', 'schedule_id'),
+        Index('invasion_boss_difficulty_0_schedule_id_1_position_id', 'schedule_id', 'position_id'),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    difficulty: Mapped[int] = mapped_column(Integer, nullable=False)
+    position_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    quest_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    schedule_id: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class InvasionClearReward(Base):
+    __tablename__ = 'invasion_clear_reward'
+
+    reward_group_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    reward_id_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_id_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_id_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_id_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_id_5: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_num_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_num_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_num_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_num_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_num_5: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_type_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_type_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_type_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_type_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_type_5: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class InvasionDifficultyEffect(Base):
+    __tablename__ = 'invasion_difficulty_effect'
+    __table_args__ = (
+        Index('invasion_difficulty_effect_0_difficulty', 'difficulty'),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    description: Mapped[str] = mapped_column(Text, nullable=False)
+    difficulty: Mapped[int] = mapped_column(Integer, nullable=False)
+    effect_name: Mapped[str] = mapped_column(Text, nullable=False)
+    icon_name: Mapped[str] = mapped_column(Text, nullable=False)
+
+
+class InvasionDifficultyEnemy(Base):
+    __tablename__ = 'invasion_difficulty_enemy'
+
+    difficulty: Mapped[int] = mapped_column(Integer, primary_key=True)
+    enemy_id_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_id_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_id_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_id_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_id_5: Mapped[int] = mapped_column(Integer, nullable=False)
+    exec_timing_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    exec_timing_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    exec_timing_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    exec_timing_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    exec_timing_5: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class InvasionDifficultyLabel(Base):
+    __tablename__ = 'invasion_difficulty_label'
+
+    difficulty: Mapped[int] = mapped_column(Integer, primary_key=True)
+    icon_name: Mapped[str] = mapped_column(Text, nullable=False)
+    label: Mapped[str] = mapped_column(Text, nullable=False)
+    outline_color: Mapped[str] = mapped_column(Text, nullable=False)
+
+
+class InvasionDifficultyScore(Base):
+    __tablename__ = 'invasion_difficulty_score'
+
+    difficulty: Mapped[int] = mapped_column(Integer, primary_key=True)
+    base_score: Mapped[int] = mapped_column(Integer, nullable=False)
+    defeat_score: Mapped[int] = mapped_column(Integer, nullable=False)
+    score_rate: Mapped[int] = mapped_column(Integer, nullable=False)
+    single_battle_score: Mapped[int] = mapped_column(Integer, nullable=False)
+    triple_battle_score: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class InvasionEnemyParameter(Base):
+    __tablename__ = 'invasion_enemy_parameter'
+
+    enemy_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    accuracy: Mapped[int] = mapped_column(Integer, nullable=False)
+    atk: Mapped[int] = mapped_column(Integer, nullable=False)
+    break_durability: Mapped[int] = mapped_column(Integer, nullable=False)
+    def_: Mapped[int] = mapped_column('def', Integer, nullable=False)
+    dodge: Mapped[int] = mapped_column(Integer, nullable=False)
+    energy_recovery_rate: Mapped[int] = mapped_column(Integer, nullable=False)
+    energy_reduce_rate: Mapped[int] = mapped_column(Integer, nullable=False)
+    ex_skill_lv_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    ex_skill_lv_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    ex_skill_lv_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    ex_skill_lv_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    ex_skill_lv_5: Mapped[int] = mapped_column(Integer, nullable=False)
+    hp: Mapped[int] = mapped_column(Integer, nullable=False)
+    hp_recovery_rate: Mapped[int] = mapped_column(Integer, nullable=False)
+    level: Mapped[int] = mapped_column(Integer, nullable=False)
+    life_steal: Mapped[int] = mapped_column(Integer, nullable=False)
+    magic_critical: Mapped[int] = mapped_column(Integer, nullable=False)
+    magic_def: Mapped[int] = mapped_column(Integer, nullable=False)
+    magic_penetrate: Mapped[int] = mapped_column(Integer, nullable=False)
+    magic_str: Mapped[int] = mapped_column(Integer, nullable=False)
+    main_skill_lv_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    main_skill_lv_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    main_skill_lv_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    main_skill_lv_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    main_skill_lv_5: Mapped[int] = mapped_column(Integer, nullable=False)
+    main_skill_lv_6: Mapped[int] = mapped_column(Integer, nullable=False)
+    main_skill_lv_7: Mapped[int] = mapped_column(Integer, nullable=False)
+    main_skill_lv_8: Mapped[int] = mapped_column(Integer, nullable=False)
+    main_skill_lv_9: Mapped[int] = mapped_column(Integer, nullable=False)
+    main_skill_lv_10: Mapped[int] = mapped_column(Integer, nullable=False)
+    name: Mapped[str] = mapped_column(Text, nullable=False)
+    physical_critical: Mapped[int] = mapped_column(Integer, nullable=False)
+    physical_penetrate: Mapped[int] = mapped_column(Integer, nullable=False)
+    promotion_level: Mapped[int] = mapped_column(Integer, nullable=False)
+    rarity: Mapped[int] = mapped_column(Integer, nullable=False)
+    resist_status_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    resist_variation_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    union_burst_level: Mapped[int] = mapped_column(Integer, nullable=False)
+    unique_equipment_flag_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    unit_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    virtual_hp: Mapped[int] = mapped_column(Integer, nullable=False)
+    wave_energy_recovery: Mapped[int] = mapped_column(Integer, nullable=False)
+    wave_hp_recovery: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class InvasionFirstClearSetting(Base):
+    __tablename__ = 'invasion_first_clear_setting'
+    __table_args__ = (
+        Index('invasion_first_clear_setting_0_schedule_id_1_position_id', 'schedule_id', 'position_id'),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    clear_reward_group_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    position_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    schedule_id: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class InvasionMissionDatum(Base):
+    __tablename__ = 'invasion_mission_data'
+    __table_args__ = (
+        Index('invasion_mission_data_0_schedule_id', 'schedule_id'),
+    )
+
+    mission_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    condition_num: Mapped[int] = mapped_column(Integer, nullable=False)
+    condition_value: Mapped[int] = mapped_column(Integer, nullable=False)
+    description: Mapped[str] = mapped_column(Text, nullable=False)
+    mission_condition: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_id_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_id_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_id_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_num_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_num_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_num_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_type_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_type_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_type_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    schedule_id: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class InvasionQuestDatum(Base):
+    __tablename__ = 'invasion_quest_data'
+
+    quest_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    battle_bg_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    bgm_que_id: Mapped[str] = mapped_column(Text, nullable=False)
+    bgm_sheet_id: Mapped[str] = mapped_column(Text, nullable=False)
+    clear_reward_group_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    limit_time: Mapped[int] = mapped_column(Integer, nullable=False)
+    quest_name: Mapped[str] = mapped_column(Text, nullable=False)
+    quest_type: Mapped[int] = mapped_column(Integer, nullable=False)
+    schedule_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    wave_group_id: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class InvasionQuestDisplay(Base):
+    __tablename__ = 'invasion_quest_display'
+
+    schedule_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    position_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    background_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    background_offset_y: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_position_x_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_position_x_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_position_x_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_position_x_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_position_x_5: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_position_y_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_position_y_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_position_y_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_position_y_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_position_y_5: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_size_1: Mapped[float] = mapped_column(REAL, nullable=False)
+    enemy_size_2: Mapped[float] = mapped_column(REAL, nullable=False)
+    enemy_size_3: Mapped[float] = mapped_column(REAL, nullable=False)
+    enemy_size_4: Mapped[float] = mapped_column(REAL, nullable=False)
+    enemy_size_5: Mapped[float] = mapped_column(REAL, nullable=False)
+    map_point_arrow_position_x: Mapped[int] = mapped_column(Integer, nullable=False)
+    map_point_arrow_position_y: Mapped[int] = mapped_column(Integer, nullable=False)
+    map_point_enemy_depth: Mapped[int] = mapped_column(Integer, nullable=False)
+    map_point_enemy_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    map_point_enemy_position_x: Mapped[int] = mapped_column(Integer, nullable=False)
+    map_point_enemy_position_y: Mapped[int] = mapped_column(Integer, nullable=False)
+    map_point_enemy_size: Mapped[float] = mapped_column(REAL, nullable=False)
+    skip_enemy_position_x: Mapped[int] = mapped_column(Integer, nullable=False)
+    skip_enemy_position_y: Mapped[int] = mapped_column(Integer, nullable=False)
+    skip_enemy_size: Mapped[float] = mapped_column(REAL, nullable=False)
+
+
+class InvasionRelic(Base):
+    __tablename__ = 'invasion_relic'
+
+    relic_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    description: Mapped[str] = mapped_column(Text, nullable=False)
+    effect_description: Mapped[str] = mapped_column(Text, nullable=False)
+    effect_group_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    name: Mapped[str] = mapped_column(Text, nullable=False)
+    rarity: Mapped[int] = mapped_column(Integer, nullable=False)
+    relic_mark_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    relic_mark_id: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class InvasionRelicEffect(Base):
+    __tablename__ = 'invasion_relic_effect'
+
+    effect_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    effect_type: Mapped[int] = mapped_column(Integer, nullable=False)
+    effect_value_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    effect_value_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    effect_value_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    effect_value_4: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class InvasionRelicEffectGroup(Base):
+    __tablename__ = 'invasion_relic_effect_group'
+
+    effect_group_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    effect_id_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    effect_id_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    effect_id_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    effect_id_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    effect_id_5: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class InvasionRelicMarkEffect(Base):
+    __tablename__ = 'invasion_relic_mark_effect'
+    __table_args__ = (
+        Index('invasion_relic_mark_effect_0_relic_mark_id', 'relic_mark_id'),
+    )
+
+    relic_mark_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    trigger_count: Mapped[int] = mapped_column(Integer, primary_key=True)
+    description: Mapped[str] = mapped_column(Text, nullable=False)
+    effect_group_id: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class InvasionRelicMarkSeries(Base):
+    __tablename__ = 'invasion_relic_mark_series'
+
+    relic_mark_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    relic_mark_series_name: Mapped[str] = mapped_column(Text, nullable=False)
+    relic_mark_title: Mapped[str] = mapped_column(Text, nullable=False)
+    series_description: Mapped[str] = mapped_column(Text, nullable=False)
+
+
+class InvasionRelicSchedule(Base):
+    __tablename__ = 'invasion_relic_schedule'
+    __table_args__ = (
+        Index('invasion_relic_schedule_0_schedule_id', 'schedule_id'),
+        Index('invasion_relic_schedule_0_schedule_id_1_relic_id', 'schedule_id', 'relic_id'),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    is_initial: Mapped[int] = mapped_column(Integer, nullable=False)
+    relic_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    schedule_id: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class InvasionSchedule(Base):
+    __tablename__ = 'invasion_schedule'
+
+    schedule_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    end_time: Mapped[str] = mapped_column(Text, nullable=False)
+    start_time: Mapped[str] = mapped_column(Text, nullable=False)
+
+
+class InvasionScoreReward(Base):
+    __tablename__ = 'invasion_score_reward'
+    __table_args__ = (
+        Index('invasion_score_reward_0_schedule_id', 'schedule_id'),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    reward_id_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_id_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_id_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_id_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_id_5: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_image_name: Mapped[str] = mapped_column(Text, nullable=False)
+    reward_num_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_num_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_num_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_num_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_num_5: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_type_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_type_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_type_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_type_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_type_5: Mapped[int] = mapped_column(Integer, nullable=False)
+    schedule_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    score: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class InvasionWaveGroupDatum(Base):
+    __tablename__ = 'invasion_wave_group_data'
+
+    wave_group_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    enemy_id_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_id_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_id_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_id_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_id_5: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
 class ItemConvertAlcesPoint(Base):
     __tablename__ = 'item_convert_alces_point'
 
@@ -6187,6 +7076,9 @@ class ItemConvertAlcesPoint(Base):
 
 class ItemDatum(Base):
     __tablename__ = 'item_data'
+    __table_args__ = (
+        Index('item_data_0_item_type', 'item_type'),
+    )
 
     limit_num: Mapped[int] = mapped_column(Integer, nullable=False)
     item_type: Mapped[int] = mapped_column(Integer, nullable=False)
@@ -6223,6 +7115,33 @@ class ItemETicketDatum(Base):
     exchange_number: Mapped[int] = mapped_column(Integer, primary_key=True)
     reward_count_3: Mapped[int] = mapped_column(Integer, nullable=False)
     end_time: Mapped[str] = mapped_column(Text, nullable=False)
+
+
+class ItemSourceQuestDispLimit(Base):
+    __tablename__ = 'item_source_quest_disp_limit'
+    __table_args__ = (
+        Index('item_source_quest_disp_limit_0_item_id', 'item_id'),
+        Index('item_source_quest_disp_limit_0_item_id_1_area_type', 'item_id', 'area_type', unique=True),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    area_type: Mapped[int] = mapped_column(Integer, nullable=False)
+    disp_limit: Mapped[int] = mapped_column(Integer, nullable=False)
+    item_id: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class ItemSourceSystemDatum(Base):
+    __tablename__ = 'item_source_system_data'
+    __table_args__ = (
+        Index('item_source_system_data_0_item_id', 'item_id'),
+        Index('item_source_system_data_0_item_id_1_system_id', 'item_id', 'system_id', unique=True),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    disp_order: Mapped[int] = mapped_column(Integer, nullable=False)
+    item_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    plate_text: Mapped[str] = mapped_column(Text, nullable=False)
+    system_id: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
 class JewelStoreNew(Base):
@@ -6665,8 +7584,8 @@ class LabyrinthEventEffectRewardEmpty(Base):
         Index('labyrinth_event_effect_reward_empty_0_effect_type', 'effect_type'),
     )
 
-    effect_value: Mapped[int] = mapped_column(Integer, primary_key=True)
     effect_type: Mapped[int] = mapped_column(Integer, primary_key=True)
+    effect_value: Mapped[int] = mapped_column(Integer, primary_key=True)
     description: Mapped[str] = mapped_column(Text, nullable=False)
 
 
@@ -6722,9 +7641,9 @@ class LabyrinthMapBgDatum(Base):
 
     width: Mapped[int] = mapped_column(Integer, nullable=False)
     offset_y: Mapped[int] = mapped_column(Integer, nullable=False)
-    column: Mapped[int] = mapped_column(Integer, primary_key=True)
-    offset_x: Mapped[int] = mapped_column(Integer, nullable=False)
     area_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    offset_x: Mapped[int] = mapped_column(Integer, nullable=False)
+    column: Mapped[int] = mapped_column(Integer, primary_key=True)
     height: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
@@ -6789,6 +7708,8 @@ class LabyrinthNpcUnitEnhanceDatum(Base):
     unique_equipment_level_1: Mapped[int] = mapped_column(Integer, nullable=False)
     ex_equip_enhance_level_3: Mapped[int] = mapped_column(Integer, nullable=False)
     equipment_slot_5: Mapped[int] = mapped_column(Integer, nullable=False)
+    connect_rank: Mapped[int] = mapped_column(Integer, nullable=False)
+    unique_equipment_1_is_ex: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
 class LabyrinthPointReward(Base):
@@ -6900,17 +7821,17 @@ class LabyrinthRelicRestrictGroup(Base):
         Index('labyrinth_relic_restrict_group_0_group_id', 'group_id'),
     )
 
-    relic_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     group_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    relic_id: Mapped[int] = mapped_column(Integer, primary_key=True)
 
 
 class LabyrinthRewardByGuild(Base):
     __tablename__ = 'labyrinth_reward_by_guild'
 
-    guild_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    reward_group_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     reward_id: Mapped[int] = mapped_column(Integer, nullable=False)
     reward_type: Mapped[int] = mapped_column(Integer, nullable=False)
-    reward_group_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    guild_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     reward_num: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
@@ -6993,9 +7914,9 @@ class LabyrinthTreasureDisplay(Base):
         Index('labyrinth_treasure_display_0_guild_id', 'guild_id'),
     )
 
-    reward_index: Mapped[int] = mapped_column(Integer, primary_key=True)
-    reward_type: Mapped[int] = mapped_column(Integer, nullable=False)
     guild_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    reward_type: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_index: Mapped[int] = mapped_column(Integer, primary_key=True)
     reward_image: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
@@ -7009,9 +7930,9 @@ class LabyrinthVoiceSetting(Base):
     __tablename__ = 'labyrinth_voice_setting'
 
     cue_name: Mapped[str] = mapped_column(Text, nullable=False)
-    unit_id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    cue_sheet_name: Mapped[str] = mapped_column(Text, nullable=False)
     scene_type: Mapped[int] = mapped_column(Integer, primary_key=True)
+    cue_sheet_name: Mapped[str] = mapped_column(Text, nullable=False)
+    unit_id: Mapped[int] = mapped_column(Integer, primary_key=True)
 
 
 class LabyrinthWaveGroupDatum(Base):
@@ -7228,6 +8149,9 @@ class LegionSpecialBattle(Base):
 
 class LimitedMissionCategory(Base):
     __tablename__ = 'limited_mission_category'
+    __table_args__ = (
+        Index('limited_mission_category_0_root_category_id', 'root_category_id'),
+    )
 
     release_condition_type: Mapped[int] = mapped_column(Integer, nullable=False)
     category_id: Mapped[int] = mapped_column(Integer, primary_key=True)
@@ -7241,6 +8165,7 @@ class LimitedMissionCategory(Base):
     short_name: Mapped[str] = mapped_column(Text, nullable=False)
     display_start_time: Mapped[str] = mapped_column(Text, nullable=False)
     start_time: Mapped[str] = mapped_column(Text, nullable=False)
+    root_category_id: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
 class LimitedMissionDetail(Base):
@@ -7302,10 +8227,10 @@ class LimitedMissionReward(Base):
     )
 
     reward_id: Mapped[int] = mapped_column(Integer, nullable=False)
-    reward_index: Mapped[int] = mapped_column(Integer, primary_key=True)
+    reward_group_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     reward_num: Mapped[int] = mapped_column(Integer, nullable=False)
     reward_type: Mapped[int] = mapped_column(Integer, nullable=False)
-    reward_group_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    reward_index: Mapped[int] = mapped_column(Integer, primary_key=True)
 
 
 class LimitedMissionStep(Base):
@@ -7919,6 +8844,7 @@ class MissionRewardDatum(Base):
     reward_type: Mapped[int] = mapped_column(Integer, nullable=False)
     reward_num: Mapped[int] = mapped_column(Integer, nullable=False)
     reward_id: Mapped[Optional[int]] = mapped_column(Integer)
+    design_type: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
 class MmeStoryDatum(Base):
@@ -8599,10 +9525,10 @@ class NbbScoreReward(Base):
     score: Mapped[int] = mapped_column(Integer, nullable=False)
     reward_id: Mapped[int] = mapped_column(Integer, nullable=False)
     reward_count: Mapped[int] = mapped_column(Integer, nullable=False)
-    nbb_chara_type: Mapped[int] = mapped_column(Integer, primary_key=True)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
     reward_type: Mapped[int] = mapped_column(Integer, nullable=False)
     detail: Mapped[str] = mapped_column(Text, nullable=False)
-    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    nbb_chara_type: Mapped[int] = mapped_column(Integer, primary_key=True)
 
 
 class NbbSpeedSetting(Base):
@@ -9246,9 +10172,9 @@ class PkbPitcherBallType(Base):
         Index('pkb_pitcher_ball_type_0_pitcher_id', 'pitcher_id'),
     )
 
-    ball_type: Mapped[int] = mapped_column(Integer, primary_key=True)
-    ball_type_name: Mapped[str] = mapped_column(Text, nullable=False)
     pitcher_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    ball_type_name: Mapped[str] = mapped_column(Text, nullable=False)
+    ball_type: Mapped[int] = mapped_column(Integer, primary_key=True)
 
 
 class PkbReward(Base):
@@ -9382,7 +10308,7 @@ class PromotionBonus(Base):
     wave_energy_recovery: Mapped[float] = mapped_column(REAL, nullable=False)
     hp_recovery_rate: Mapped[float] = mapped_column(REAL, nullable=False)
     life_steal: Mapped[float] = mapped_column(REAL, nullable=False)
-    promotion_level: Mapped[int] = mapped_column(Integer, primary_key=True)
+    unit_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     accuracy: Mapped[float] = mapped_column(REAL, nullable=False)
     hp: Mapped[float] = mapped_column(REAL, nullable=False)
     wave_hp_recovery: Mapped[float] = mapped_column(REAL, nullable=False)
@@ -9392,10 +10318,21 @@ class PromotionBonus(Base):
     energy_recovery_rate: Mapped[float] = mapped_column(REAL, nullable=False)
     atk: Mapped[float] = mapped_column(REAL, nullable=False)
     magic_str: Mapped[float] = mapped_column(REAL, nullable=False)
-    unit_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    promotion_level: Mapped[int] = mapped_column(Integer, primary_key=True)
     magic_critical: Mapped[float] = mapped_column(REAL, nullable=False)
     magic_penetrate: Mapped[float] = mapped_column(REAL, nullable=False)
     magic_def: Mapped[float] = mapped_column(REAL, nullable=False)
+
+
+class PromotionGrade(Base):
+    __tablename__ = 'promotion_grade'
+
+    grade_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    label_effect_color: Mapped[str] = mapped_column(Text, nullable=False)
+    label_gradation_bottom: Mapped[str] = mapped_column(Text, nullable=False)
+    label_gradation_top: Mapped[str] = mapped_column(Text, nullable=False)
+    max_promotion_level: Mapped[int] = mapped_column(Integer, nullable=False)
+    min_promotion_level: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
 class PsyDrama(Base):
@@ -9475,9 +10412,9 @@ class PsyReward(Base):
 class QuestAnnihilation(Base):
     __tablename__ = 'quest_annihilation'
 
-    quest_id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    quest_effect_position: Mapped[int] = mapped_column(Integer, nullable=False)
     system_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    quest_effect_position: Mapped[int] = mapped_column(Integer, nullable=False)
+    quest_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     se_cue_name: Mapped[str] = mapped_column(Text, nullable=False)
     effect_type: Mapped[int] = mapped_column(Integer, nullable=False)
 
@@ -9593,6 +10530,17 @@ class QuestRewardDatum(Base):
     reward_type_1: Mapped[int] = mapped_column(Integer, nullable=False)
     reward_type_2: Mapped[int] = mapped_column(Integer, nullable=False)
     reward_num_3: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class QuestRewardImageDecoration(Base):
+    __tablename__ = 'quest_reward_image_decoration'
+
+    quest_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    decoration_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    decoration_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    decoration_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    decoration_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    decoration_5: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
 class RagDramaScript(Base):
@@ -9749,6 +10697,8 @@ class RelicSkillExecTime(Base):
     exec_time: Mapped[float] = mapped_column(REAL, nullable=False)
     skill_id: Mapped[int] = mapped_column(Integer, nullable=False)
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    repeat_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    repeat_interval: Mapped[float] = mapped_column(REAL, nullable=False)
 
 
 class ReplaceTutorialCharacter(Base):
@@ -10109,6 +11059,14 @@ class RoomItemGetAnnouncement(Base):
     room_item_id: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
+class RoomItemLevelUp(Base):
+    __tablename__ = 'room_item_level_up'
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    priority: Mapped[int] = mapped_column(Integer, nullable=False)
+    room_item_id: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
 class RoomReleaseDatum(Base):
     __tablename__ = 'room_release_data'
 
@@ -10154,12 +11112,12 @@ class RoomUnitComments(Base):
     description: Mapped[str] = mapped_column(Text, nullable=False)
     insert_word_type: Mapped[int] = mapped_column(Integer, nullable=False)
     face_id: Mapped[int] = mapped_column(Integer, nullable=False)
-    time: Mapped[int] = mapped_column(Integer, primary_key=True)
-    id: Mapped[int] = mapped_column(Integer, nullable=False)
     unit_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    id: Mapped[int] = mapped_column(Integer, nullable=False)
     trigger: Mapped[int] = mapped_column(Integer, primary_key=True)
-    beloved_step: Mapped[int] = mapped_column(Integer, nullable=False)
     voice_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    beloved_step: Mapped[int] = mapped_column(Integer, nullable=False)
+    time: Mapped[int] = mapped_column(Integer, primary_key=True)
 
 
 class SdNaviComment(Base):
@@ -10255,11 +11213,11 @@ class SeasonpassLevelReward(Base):
 
     charge_reward_num_1: Mapped[int] = mapped_column(Integer, nullable=False)
     free_reward_id: Mapped[int] = mapped_column(Integer, nullable=False)
-    event_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    level_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     charge_reward_type_2: Mapped[int] = mapped_column(Integer, nullable=False)
     charge_reward_id_2: Mapped[int] = mapped_column(Integer, nullable=False)
     charge_reward_id_1: Mapped[int] = mapped_column(Integer, nullable=False)
-    level_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    event_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     charge_reward_num_2: Mapped[int] = mapped_column(Integer, nullable=False)
     degree: Mapped[int] = mapped_column(Integer, nullable=False)
     charge_reward_type_1: Mapped[int] = mapped_column(Integer, nullable=False)
@@ -10659,11 +11617,11 @@ class SelectionTicketDatum(Base):
     reward_type_1: Mapped[int] = mapped_column(Integer, nullable=False)
     end_time: Mapped[str] = mapped_column(Text, nullable=False)
     reward_id_1: Mapped[int] = mapped_column(Integer, nullable=False)
-    exchange_number: Mapped[int] = mapped_column(Integer, primary_key=True)
+    ticket_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     start_time: Mapped[str] = mapped_column(Text, nullable=False)
     icon_id: Mapped[int] = mapped_column(Integer, nullable=False)
     reward_count_1: Mapped[int] = mapped_column(Integer, nullable=False)
-    ticket_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    exchange_number: Mapped[int] = mapped_column(Integer, primary_key=True)
 
 
 class SerialCodeDatum(Base):
@@ -10802,12 +11760,12 @@ class SevenCommonMissionDatum(Base):
     id: Mapped[int] = mapped_column(Integer, nullable=False)
     mission_condition: Mapped[int] = mapped_column(Integer, nullable=False)
     reward_num_1: Mapped[int] = mapped_column(Integer, nullable=False)
-    mission_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    mission_group_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     description: Mapped[str] = mapped_column(Text, nullable=False)
     reward_type_3: Mapped[int] = mapped_column(Integer, nullable=False)
     reward_id_3: Mapped[int] = mapped_column(Integer, nullable=False)
     reward_type_1: Mapped[int] = mapped_column(Integer, nullable=False)
-    mission_group_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    mission_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     mission_type: Mapped[int] = mapped_column(Integer, nullable=False)
     category_icon: Mapped[int] = mapped_column(Integer, nullable=False)
     reward_num_2: Mapped[int] = mapped_column(Integer, nullable=False)
@@ -10829,9 +11787,9 @@ class SevenContentsCondition(Base):
         Index('seven_contents_condition_0_event_id', 'event_id')
     )
 
-    contents_type: Mapped[int] = mapped_column(Integer, primary_key=True)
-    condition_boss: Mapped[int] = mapped_column(Integer, nullable=False)
     event_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    condition_boss: Mapped[int] = mapped_column(Integer, nullable=False)
+    contents_type: Mapped[int] = mapped_column(Integer, primary_key=True)
     condition_story: Mapped[int] = mapped_column(Integer, nullable=False)
     condition_quest: Mapped[int] = mapped_column(Integer, nullable=False)
     contents_name: Mapped[str] = mapped_column(Text, nullable=False)
@@ -10845,10 +11803,10 @@ class SevenDearChara(Base):
     )
 
     chara_name: Mapped[str] = mapped_column(Text, nullable=False)
-    chara_index: Mapped[int] = mapped_column(Integer, primary_key=True)
+    event_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     episode_unlock_offset_x: Mapped[int] = mapped_column(Integer, nullable=False)
     dear_point_up_offset_y: Mapped[int] = mapped_column(Integer, nullable=False)
-    event_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    chara_index: Mapped[int] = mapped_column(Integer, primary_key=True)
     dear_point_up_offset_x: Mapped[int] = mapped_column(Integer, nullable=False)
     reference_id: Mapped[int] = mapped_column(Integer, nullable=False)
     reference_type: Mapped[int] = mapped_column(Integer, nullable=False)
@@ -10902,9 +11860,9 @@ class SevenDearStoryDetail(Base):
 class SevenEffectSetting(Base):
     __tablename__ = 'seven_effect_setting'
 
-    type: Mapped[int] = mapped_column(Integer, primary_key=True)
-    value: Mapped[int] = mapped_column(Integer, nullable=False)
     event_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    value: Mapped[int] = mapped_column(Integer, nullable=False)
+    type: Mapped[int] = mapped_column(Integer, primary_key=True)
 
 
 class SevenEnemyParameter(Base):
@@ -11007,6 +11965,13 @@ class SevenLimitChara(Base):
     limit_chara_type_1: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
+class SevenLimitedMissionStepImage(Base):
+    __tablename__ = 'seven_limited_mission_step_image'
+
+    step_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    image_id: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
 class SevenNaviComment(Base):
     __tablename__ = 'seven_navi_comment'
 
@@ -11085,6 +12050,7 @@ class SevenSchedule(Base):
     __tablename__ = 'seven_schedule'
     __table_args__ = (
         Index('seven_schedule_0_event_id', 'event_id'),
+        Index('seven_schedule_0_limited_mission_category_id', 'limited_mission_category_id'),
     )
 
     schedule_id: Mapped[int] = mapped_column(Integer, primary_key=True)
@@ -11096,6 +12062,7 @@ class SevenSchedule(Base):
     event_id: Mapped[int] = mapped_column(Integer, nullable=False)
     gacha_ticket_id: Mapped[int] = mapped_column(Integer, nullable=False)
     start_time: Mapped[str] = mapped_column(Text, nullable=False)
+    limited_mission_category_id: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
 class SevenSpecialBattleDetail(Base):
@@ -11204,6 +12171,88 @@ class SevenWaveGroupDatum(Base):
     guest_lane: Mapped[int] = mapped_column(Integer, nullable=False)
     enemy_id_2: Mapped[int] = mapped_column(Integer, nullable=False)
     guest_enemy_id: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class SfcGroupName(Base):
+    __tablename__ = 'sfc_group_name'
+    __table_args__ = (
+        Index('sfc_group_name_0_schedule_id', 'schedule_id'),
+    )
+
+    group_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    group_name: Mapped[str] = mapped_column(Text, nullable=False)
+    schedule_id: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class SfcNaviComment(Base):
+    __tablename__ = 'sfc_navi_comment'
+
+    comment_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    change_face_time: Mapped[float] = mapped_column(REAL, nullable=False)
+    change_face_type: Mapped[int] = mapped_column(Integer, nullable=False)
+    character_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    character_name: Mapped[str] = mapped_column(Text, nullable=False)
+    description: Mapped[Optional[str]] = mapped_column(Text)
+    end_time: Mapped[str] = mapped_column(Text, nullable=False)
+    face_type: Mapped[int] = mapped_column(Integer, nullable=False)
+    pos_x: Mapped[float] = mapped_column(REAL, nullable=False)
+    pos_y: Mapped[float] = mapped_column(REAL, nullable=False)
+    schedule_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    start_time: Mapped[str] = mapped_column(Text, nullable=False)
+    voice_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    where_type: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class SfcSchedule(Base):
+    __tablename__ = 'sfc_schedule'
+
+    schedule_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    display_banner: Mapped[int] = mapped_column(Integer, nullable=False)
+    end_time: Mapped[str] = mapped_column(Text, nullable=False)
+    reward_id_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_id_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_id_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_id_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_id_5: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_num_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_num_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_num_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_num_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_num_5: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_type_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_type_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_type_3: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_type_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_type_5: Mapped[int] = mapped_column(Integer, nullable=False)
+    start_time: Mapped[str] = mapped_column(Text, nullable=False)
+    title: Mapped[str] = mapped_column(Text, nullable=False)
+
+
+class SfcSelectDatum(Base):
+    __tablename__ = 'sfc_select_data'
+    __table_args__ = (
+        Index('sfc_select_data_0_group_id', 'group_id'),
+        Index('sfc_select_data_0_schedule_id', 'schedule_id'),
+        Index('sfc_select_data_0_schedule_id_1_select_value', 'schedule_id', 'select_value'),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    group_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    schedule_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    select_type: Mapped[int] = mapped_column(Integer, nullable=False)
+    select_value: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class SfcUrl(Base):
+    __tablename__ = 'sfc_url'
+    __table_args__ = (
+        Index('sfc_url_0_schedule_id_1_select_value', 'schedule_id', 'select_value'),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    schedule_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    select_value: Mapped[int] = mapped_column(Integer, nullable=False)
+    url_param: Mapped[str] = mapped_column(Text, nullable=False)
 
 
 class ShioriBattleMissionDatum(Base):
@@ -11841,6 +12890,26 @@ class SkillDatum(Base):
     depend_action_2: Mapped[int] = mapped_column(Integer, nullable=False)
     depend_action_5: Mapped[int] = mapped_column(Integer, nullable=False)
     name: Mapped[Optional[str]] = mapped_column(Text)
+    action_11: Mapped[int] = mapped_column(Integer, nullable=False)
+    action_12: Mapped[int] = mapped_column(Integer, nullable=False)
+    action_13: Mapped[int] = mapped_column(Integer, nullable=False)
+    action_14: Mapped[int] = mapped_column(Integer, nullable=False)
+    action_15: Mapped[int] = mapped_column(Integer, nullable=False)
+    action_16: Mapped[int] = mapped_column(Integer, nullable=False)
+    action_17: Mapped[int] = mapped_column(Integer, nullable=False)
+    action_18: Mapped[int] = mapped_column(Integer, nullable=False)
+    action_19: Mapped[int] = mapped_column(Integer, nullable=False)
+    action_20: Mapped[int] = mapped_column(Integer, nullable=False)
+    depend_action_11: Mapped[int] = mapped_column(Integer, nullable=False)
+    depend_action_12: Mapped[int] = mapped_column(Integer, nullable=False)
+    depend_action_13: Mapped[int] = mapped_column(Integer, nullable=False)
+    depend_action_14: Mapped[int] = mapped_column(Integer, nullable=False)
+    depend_action_15: Mapped[int] = mapped_column(Integer, nullable=False)
+    depend_action_16: Mapped[int] = mapped_column(Integer, nullable=False)
+    depend_action_17: Mapped[int] = mapped_column(Integer, nullable=False)
+    depend_action_18: Mapped[int] = mapped_column(Integer, nullable=False)
+    depend_action_19: Mapped[int] = mapped_column(Integer, nullable=False)
+    depend_action_20: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
 class SkipBossDatum(Base):
@@ -11923,8 +12992,8 @@ class SpLoseVoice(Base):
 class SpLoseVoiceGroup(Base):
     __tablename__ = 'sp_lose_voice_group'
 
-    unit_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     group_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    unit_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     speaker_unit_id: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
@@ -11973,6 +13042,13 @@ class SpaceTopDatum(Base):
     space_battle_id: Mapped[int] = mapped_column(Integer, nullable=False)
     skip_battle_time: Mapped[str] = mapped_column(Text, nullable=False)
     story_id: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class SpecialEnhanceItem(Base):
+    __tablename__ = 'special_enhance_item'
+
+    item_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    disp_order: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
 class SpecialStill(Base):
@@ -12047,6 +13123,28 @@ class SpskillLvInitializeDatum(Base):
     initialize_skill_id: Mapped[int] = mapped_column(Integer, primary_key=True)
 
 
+class SreAddPartsDatum(Base):
+    __tablename__ = 'sre_add_parts_data'
+    __table_args__ = (
+        Index('sre_add_parts_data_0_add_parts_group_id', 'add_parts_group_id'),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    add_parts_group_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    disp_type: Mapped[int] = mapped_column(Integer, nullable=False)
+    effect_name_filter: Mapped[str] = mapped_column(Text, nullable=False)
+    effect_resource_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    effect_size: Mapped[float] = mapped_column(REAL, nullable=False)
+    parts_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    parts_is_front: Mapped[int] = mapped_column(Integer, nullable=False)
+    parts_position_x: Mapped[int] = mapped_column(Integer, nullable=False)
+    parts_position_y: Mapped[int] = mapped_column(Integer, nullable=False)
+    parts_size: Mapped[float] = mapped_column(REAL, nullable=False)
+    quest_detail_position_x: Mapped[int] = mapped_column(Integer, nullable=False)
+    quest_detail_position_y: Mapped[int] = mapped_column(Integer, nullable=False)
+    quest_detail_size: Mapped[float] = mapped_column(REAL, nullable=False)
+
+
 class SreAddTimesDatum(Base):
     __tablename__ = 'sre_add_times_data'
     __table_args__ = (
@@ -12057,6 +13155,39 @@ class SreAddTimesDatum(Base):
     sre_id: Mapped[int] = mapped_column(Integer, nullable=False)
     add_times_time: Mapped[str] = mapped_column(Text, nullable=False)
     add_times: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class SreAdv(Base):
+    __tablename__ = 'sre_adv'
+    __table_args__ = (
+        Index('sre_adv_0_sre_id_1_trigger_type', 'sre_id', 'trigger_type'),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    adv_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    sre_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    trigger_type: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class SreAnnounceDatum(Base):
+    __tablename__ = 'sre_announce_data'
+    __table_args__ = (
+        Index('sre_announce_data_0_sre_id', 'sre_id'),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    character_name: Mapped[str] = mapped_column(Text, nullable=False)
+    comment: Mapped[str] = mapped_column(Text, nullable=False)
+    image_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    priority: Mapped[int] = mapped_column(Integer, nullable=False)
+    select_unit_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    sre_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    trigger_param_1: Mapped[str] = mapped_column(Text, nullable=False)
+    trigger_param_2: Mapped[str] = mapped_column(Text, nullable=False)
+    trigger_param_3: Mapped[str] = mapped_column(Text, nullable=False)
+    trigger_type: Mapped[int] = mapped_column(Integer, nullable=False)
+    voice_cue_name: Mapped[str] = mapped_column(Text, nullable=False)
+    voice_cue_sheet: Mapped[str] = mapped_column(Text, nullable=False)
 
 
 class SreBattleBonus(Base):
@@ -12097,7 +13228,8 @@ class SreBossDatum(Base):
     __tablename__ = 'sre_boss_data'
     __table_args__ = (
         Index('sre_boss_data_0_sre_id', 'sre_id'),
-        Index('sre_boss_data_0_sre_id_1_phase', 'sre_id', 'phase')
+        Index('sre_boss_data_0_sre_id_1_phase', 'sre_id', 'phase'),
+        Index('sre_boss_data_0_sre_boss_id', 'sre_boss_id'),
     )
 
     result_boss_position_y_4: Mapped[float] = mapped_column(REAL, nullable=False)
@@ -12138,10 +13270,10 @@ class SreBossDatum(Base):
     result_boss_position_y_1: Mapped[float] = mapped_column(REAL, nullable=False)
     reward_count_1: Mapped[int] = mapped_column(Integer, nullable=False)
     enemy_size_1: Mapped[float] = mapped_column(REAL, nullable=False)
-    sre_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    sre_boss_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     bonus_max: Mapped[int] = mapped_column(Integer, nullable=False)
     reward_image_5: Mapped[int] = mapped_column(Integer, nullable=False)
-    sre_boss_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    sre_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     reward_count_3: Mapped[int] = mapped_column(Integer, nullable=False)
     enemy_position_x_1: Mapped[int] = mapped_column(Integer, nullable=False)
     phase: Mapped[int] = mapped_column(Integer, nullable=False)
@@ -12154,6 +13286,7 @@ class SreBossDatum(Base):
     enemy_size_2: Mapped[float] = mapped_column(REAL, nullable=False)
     challenge_odds_group_id: Mapped[int] = mapped_column(Integer, nullable=False)
     reward_count_4: Mapped[int] = mapped_column(Integer, nullable=False)
+    result_camera_size: Mapped[float] = mapped_column(REAL, nullable=False)
 
 
 class SreEffect(Base):
@@ -12175,8 +13308,8 @@ class SreEffectiveUnit(Base):
 
     effect_id: Mapped[int] = mapped_column(Integer, nullable=False)
     sre_id: Mapped[int] = mapped_column(Integer, nullable=False)
-    unit_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     sre_boss_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    unit_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     support_effect_id: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
@@ -12229,6 +13362,21 @@ class SreEnemyParameter(Base):
     accuracy: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
+class SreEnemyParameterOverride(Base):
+    __tablename__ = 'sre_enemy_parameter_override'
+    __table_args__ = (
+        Index('sre_enemy_parameter_override_0_source_enemy_parameter_id', 'source_enemy_parameter_id'),
+        Index('sre_enemy_parameter_override_0_sre_boss_id', 'sre_boss_id'),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    hp_threshold_rate: Mapped[float] = mapped_column(REAL, nullable=False)
+    override_background_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    override_enemy_parameter_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    source_enemy_parameter_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    sre_boss_id: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
 class SreExterminationReward(Base):
     __tablename__ = 'sre_extermination_reward'
 
@@ -12248,6 +13396,42 @@ class SreExterminationReward(Base):
     reward_type_2: Mapped[int] = mapped_column(Integer, nullable=False)
     reward_type_5: Mapped[int] = mapped_column(Integer, nullable=False)
     reward_id_4: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class SreMainBossDisplay(Base):
+    __tablename__ = 'sre_main_boss_display'
+    __table_args__ = (
+        Index('sre_main_boss_display_0_sre_id', 'sre_id'),
+        Index('sre_main_boss_display_0_sre_id_1_phase', 'sre_id', 'phase'),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    is_display: Mapped[int] = mapped_column(Integer, nullable=False)
+    phase: Mapped[int] = mapped_column(Integer, nullable=False)
+    position_x: Mapped[int] = mapped_column(Integer, nullable=False)
+    position_y: Mapped[int] = mapped_column(Integer, nullable=False)
+    sre_id: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class SreMapDatum(Base):
+    __tablename__ = 'sre_map_data'
+
+    sre_boss_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    sre_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    add_parts_group_id_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    add_parts_group_id_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_facing_right_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_facing_right_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_position_x_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_position_x_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_position_y_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_position_y_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    enemy_size_1: Mapped[float] = mapped_column(REAL, nullable=False)
+    enemy_size_2: Mapped[float] = mapped_column(REAL, nullable=False)
+    map_collider_height: Mapped[int] = mapped_column(Integer, nullable=False)
+    map_collider_width: Mapped[int] = mapped_column(Integer, nullable=False)
+    map_position_x: Mapped[int] = mapped_column(Integer, nullable=False)
+    map_position_y: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
 class SreMissionCategoryDatum(Base):
@@ -12294,10 +13478,10 @@ class SreMissionRewardDatum(Base):
 class SreQuestDifficultyDatum(Base):
     __tablename__ = 'sre_quest_difficulty_data'
 
-    difficulty: Mapped[int] = mapped_column(Integer, primary_key=True)
+    sre_boss_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     sre_id: Mapped[int] = mapped_column(Integer, nullable=False)
     wave_group_id: Mapped[int] = mapped_column(Integer, nullable=False)
-    sre_boss_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    difficulty: Mapped[int] = mapped_column(Integer, primary_key=True)
     icon_id: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
@@ -12319,6 +13503,23 @@ class SreSchedule(Base):
     sre_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     name: Mapped[str] = mapped_column(Text, nullable=False)
     close_story_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    clear_bgm: Mapped[str] = mapped_column(Text, nullable=False)
+    teaser_story_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    top_bgm_2: Mapped[str] = mapped_column(Text, nullable=False)
+
+
+class SreTutorialDatum(Base):
+    __tablename__ = 'sre_tutorial_data'
+    __table_args__ = (
+        Index('sre_tutorial_data_0_sre_id_1_tutorial_type', 'sre_id', 'tutorial_type'),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    disp_type: Mapped[int] = mapped_column(Integer, nullable=False)
+    sre_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    tutorial_image_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    tutorial_text: Mapped[str] = mapped_column(Text, nullable=False)
+    tutorial_type: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
 class SreWaveGroupDatum(Base):
@@ -12442,6 +13643,18 @@ class SspStoryDatum(Base):
     original_event_id: Mapped[int] = mapped_column(Integer, nullable=False)
     title: Mapped[str] = mapped_column(Text, nullable=False)
     condition_quest_id: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class StaminaPointSchedule(Base):
+    __tablename__ = 'stamina_point_schedule'
+
+    schedule_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    banner_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    coin_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    dialog_bg_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    end_time: Mapped[str] = mapped_column(Text, nullable=False)
+    shop_lineup_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    start_time: Mapped[str] = mapped_column(Text, nullable=False)
 
 
 class Stamp(Base):
@@ -12601,6 +13814,37 @@ class StoryFbsTop(Base):
     thumbnail_id: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
+class StoryForceContinuous(Base):
+    __tablename__ = 'story_force_continuous'
+
+    story_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    next_story_id: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class StoryPsaAdvSetting(Base):
+    __tablename__ = 'story_psa_adv_setting'
+
+    chara_type: Mapped[int] = mapped_column(Integer, primary_key=True)
+    choice_text: Mapped[str] = mapped_column(Text, nullable=False)
+    unit_id: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class StoryPsaParam(Base):
+    __tablename__ = 'story_psa_param'
+
+    story_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    animation_pattern: Mapped[int] = mapped_column(Integer, nullable=False)
+    chara_1_height: Mapped[int] = mapped_column(Integer, nullable=False)
+    chara_1_pos_x: Mapped[float] = mapped_column(REAL, nullable=False)
+    chara_1_pos_y: Mapped[float] = mapped_column(REAL, nullable=False)
+    chara_1_width: Mapped[int] = mapped_column(Integer, nullable=False)
+    chara_2_height: Mapped[int] = mapped_column(Integer, nullable=False)
+    chara_2_pos_x: Mapped[float] = mapped_column(REAL, nullable=False)
+    chara_2_pos_y: Mapped[float] = mapped_column(REAL, nullable=False)
+    chara_2_width: Mapped[int] = mapped_column(Integer, nullable=False)
+    chara_id: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
 class StoryQuestDatum(Base):
     __tablename__ = 'story_quest_data'
 
@@ -12720,8 +13964,8 @@ class TalentLevelMaterial(Base):
         Index('talent_level_material_0_talent_id', 'talent_id'),
     )
 
-    idx: Mapped[int] = mapped_column(Integer, primary_key=True)
     talent_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    idx: Mapped[int] = mapped_column(Integer, primary_key=True)
     point: Mapped[int] = mapped_column(Integer, nullable=False)
     reward_type: Mapped[int] = mapped_column(Integer, nullable=False)
     item_id: Mapped[int] = mapped_column(Integer, nullable=False)
@@ -13526,9 +14770,9 @@ class TopicTalkChara(Base):
     reference_type: Mapped[int] = mapped_column(Integer, nullable=False)
     id: Mapped[int] = mapped_column(Integer, nullable=False)
     reference_id: Mapped[int] = mapped_column(Integer, nullable=False)
-    chara_index: Mapped[int] = mapped_column(Integer, primary_key=True)
-    chara_name: Mapped[str] = mapped_column(Text, nullable=False)
     original_event_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    chara_name: Mapped[str] = mapped_column(Text, nullable=False)
+    chara_index: Mapped[int] = mapped_column(Integer, primary_key=True)
     name_effect_color: Mapped[str] = mapped_column(Text, nullable=False)
 
 
@@ -13536,10 +14780,10 @@ class TopicTalkDrama(Base):
     __tablename__ = 'topic_talk_drama'
 
     knight_skin_id: Mapped[int] = mapped_column(Integer, nullable=False)
-    lottery_type: Mapped[int] = mapped_column(Integer, primary_key=True)
+    original_event_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     drama_id: Mapped[int] = mapped_column(Integer, nullable=False)
     id: Mapped[int] = mapped_column(Integer, nullable=False)
-    original_event_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    lottery_type: Mapped[int] = mapped_column(Integer, primary_key=True)
 
 
 class TopicTalkDramaScript(Base):
@@ -14144,8 +15388,8 @@ class TravelDramaExceptUnit(Base):
         Index('travel_drama_except_unit_0_type', 'type'),
     )
 
-    unit_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     type: Mapped[int] = mapped_column(Integer, primary_key=True)
+    unit_id: Mapped[int] = mapped_column(Integer, primary_key=True)
 
 
 class TravelExEventDatum(Base):
@@ -14302,13 +15546,13 @@ class TravelTopEventDatum(Base):
         Index('travel_top_event_data_0_top_event_id', 'top_event_id'),
     )
 
-    pattern: Mapped[int] = mapped_column(Integer, primary_key=True)
+    top_event_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     branch_id_3: Mapped[int] = mapped_column(Integer, nullable=False)
     branch_id_4: Mapped[int] = mapped_column(Integer, nullable=False)
     branch_id_5: Mapped[int] = mapped_column(Integer, nullable=False)
     drama_type: Mapped[int] = mapped_column(Integer, nullable=False)
     pre_drama_id: Mapped[int] = mapped_column(Integer, nullable=False)
-    top_event_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    pattern: Mapped[int] = mapped_column(Integer, primary_key=True)
     branch_id_2: Mapped[int] = mapped_column(Integer, nullable=False)
     zoom_offset_y: Mapped[int] = mapped_column(Integer, nullable=False)
     top_icon_type: Mapped[int] = mapped_column(Integer, nullable=False)
@@ -14663,8 +15907,8 @@ class UniqueEquipConsumeGroup(Base):
         Index('unique_equip_consume_group_0_item_id', 'item_id', unique=True)
     )
 
-    index_in_group: Mapped[int] = mapped_column(Integer, primary_key=True)
     group_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    index_in_group: Mapped[int] = mapped_column(Integer, primary_key=True)
     item_id: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
@@ -14705,35 +15949,6 @@ class UniqueEquipEnhanceRate(Base):
     magic_critical: Mapped[float] = mapped_column(REAL, nullable=False)
     accuracy: Mapped[float] = mapped_column(REAL, nullable=False)
     magic_def: Mapped[float] = mapped_column(REAL, nullable=False)
-
-
-class UniqueEquipmentBonus(Base):
-    __tablename__ = 'unique_equipment_bonus'
-    __table_args__ = (
-        Index('unique_equipment_bonus_0_equipment_id', 'equipment_id'),
-    )
-
-    wave_hp_recovery: Mapped[float] = mapped_column(REAL, nullable=False)
-    max_lv: Mapped[int] = mapped_column(Integer, nullable=False)
-    magic_critical: Mapped[float] = mapped_column(REAL, nullable=False)
-    energy_reduce_rate: Mapped[float] = mapped_column(REAL, nullable=False)
-    hp_recovery_rate: Mapped[float] = mapped_column(REAL, nullable=False)
-    min_lv: Mapped[int] = mapped_column(Integer, nullable=False)
-    atk: Mapped[float] = mapped_column(REAL, nullable=False)
-    def_: Mapped[float] = mapped_column('def', REAL, nullable=False)
-    magic_str: Mapped[float] = mapped_column(REAL, nullable=False)
-    life_steal: Mapped[float] = mapped_column(REAL, nullable=False)
-    equipment_id: Mapped[int] = mapped_column(Integer, nullable=False)
-    id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    accuracy: Mapped[float] = mapped_column(REAL, nullable=False)
-    wave_energy_recovery: Mapped[float] = mapped_column(REAL, nullable=False)
-    physical_critical: Mapped[float] = mapped_column(REAL, nullable=False)
-    energy_recovery_rate: Mapped[float] = mapped_column(REAL, nullable=False)
-    physical_penetrate: Mapped[float] = mapped_column(REAL, nullable=False)
-    magic_def: Mapped[float] = mapped_column(REAL, nullable=False)
-    hp: Mapped[float] = mapped_column(REAL, nullable=False)
-    dodge: Mapped[float] = mapped_column(REAL, nullable=False)
-    magic_penetrate: Mapped[float] = mapped_column(REAL, nullable=False)
 
 
 class UniqueEquipmentCraft(Base):
@@ -14802,6 +16017,7 @@ class UniqueEquipmentDatum(Base):
     equipment_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     equipment_enhance_point: Mapped[int] = mapped_column(Integer, nullable=False)
     magic_penetrate: Mapped[float] = mapped_column(REAL, nullable=False)
+    release_time: Mapped[str] = mapped_column(Text, nullable=False)
 
 
 class UniqueEquipmentEnhanceDatum(Base):
@@ -15043,6 +16259,13 @@ class UnitIntroduction(Base):
     end_time: Mapped[str] = mapped_column(Text, nullable=False)
 
 
+class UnitMaterial(Base):
+    __tablename__ = 'unit_material'
+
+    unit_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    material_id: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
 class UnitMotionList(Base):
     __tablename__ = 'unit_motion_list'
 
@@ -15166,8 +16389,8 @@ class UnitPromotionStatus(Base):
     magic_str: Mapped[float] = mapped_column(REAL, nullable=False)
     hp_recovery_rate: Mapped[float] = mapped_column(REAL, nullable=False)
     magic_def: Mapped[float] = mapped_column(REAL, nullable=False)
-    promotion_level: Mapped[int] = mapped_column(Integer, primary_key=True)
     unit_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    promotion_level: Mapped[int] = mapped_column(Integer, primary_key=True)
     physical_penetrate: Mapped[float] = mapped_column(REAL, nullable=False)
     magic_critical: Mapped[float] = mapped_column(REAL, nullable=False)
     dodge: Mapped[float] = mapped_column(REAL, nullable=False)
@@ -15197,7 +16420,7 @@ class UnitRarity(Base):
     wave_hp_recovery: Mapped[float] = mapped_column(REAL, nullable=False)
     hp: Mapped[float] = mapped_column(REAL, nullable=False)
     def_: Mapped[float] = mapped_column('def', REAL, nullable=False)
-    rarity: Mapped[int] = mapped_column(Integer, primary_key=True)
+    unit_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     consume_gold: Mapped[int] = mapped_column(Integer, nullable=False)
     life_steal_growth: Mapped[float] = mapped_column(REAL, nullable=False)
     unit_material_id: Mapped[int] = mapped_column(Integer, nullable=False)
@@ -15209,7 +16432,7 @@ class UnitRarity(Base):
     magic_def: Mapped[float] = mapped_column(REAL, nullable=False)
     atk: Mapped[float] = mapped_column(REAL, nullable=False)
     accuracy: Mapped[float] = mapped_column(REAL, nullable=False)
-    unit_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    rarity: Mapped[int] = mapped_column(Integer, primary_key=True)
     wave_energy_recovery_growth: Mapped[float] = mapped_column(REAL, nullable=False)
     energy_recovery_rate_growth: Mapped[float] = mapped_column(REAL, nullable=False)
     hp_growth: Mapped[float] = mapped_column(REAL, nullable=False)
@@ -15240,11 +16463,11 @@ class UnitRoleGachaLevel(Base):
 class UnitRoleMasteryEnhanceDatum(Base):
     __tablename__ = 'unit_role_mastery_enhance_data'
 
-    slot_level: Mapped[int] = mapped_column(Integer, primary_key=True)
+    mastery_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     role_param_type_2: Mapped[int] = mapped_column(Integer, nullable=False)
     role_param_type_1: Mapped[int] = mapped_column(Integer, nullable=False)
     enhance_value_1: Mapped[int] = mapped_column(Integer, nullable=False)
-    mastery_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    slot_level: Mapped[int] = mapped_column(Integer, primary_key=True)
     enhance_value_2: Mapped[int] = mapped_column(Integer, nullable=False)
     enhance_level: Mapped[int] = mapped_column(Integer, primary_key=True)
 
@@ -15267,8 +16490,8 @@ class UnitRoleMasteryItemDatum(Base):
     )
 
     item_id_1: Mapped[int] = mapped_column(Integer, nullable=False)
-    slot_level: Mapped[int] = mapped_column(Integer, primary_key=True)
     mastery_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    slot_level: Mapped[int] = mapped_column(Integer, primary_key=True)
 
 
 class UnitRoleMasteryLevel(Base):
@@ -15278,16 +16501,16 @@ class UnitRoleMasteryLevel(Base):
     )
 
     num: Mapped[int] = mapped_column(Integer, nullable=False)
-    enhance_level: Mapped[int] = mapped_column(Integer, primary_key=True)
     mastery_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     slot_level: Mapped[int] = mapped_column(Integer, primary_key=True)
+    enhance_level: Mapped[int] = mapped_column(Integer, primary_key=True)
 
 
 class UnitRoleMasterySlotDatum(Base):
     __tablename__ = 'unit_role_mastery_slot_data'
 
-    slot_level: Mapped[int] = mapped_column(Integer, primary_key=True)
     mastery_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    slot_level: Mapped[int] = mapped_column(Integer, primary_key=True)
     icon_id: Mapped[int] = mapped_column(Integer, nullable=False)
     name: Mapped[str] = mapped_column(Text, nullable=False)
 
@@ -15335,6 +16558,10 @@ class UnitSkillDatum(Base):
     sp_skill_evolution_2: Mapped[int] = mapped_column(Integer, nullable=False)
     ex_skill_5: Mapped[int] = mapped_column(Integer, nullable=False)
     ex_skill_evolution_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    main_skill_revolution_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    main_skill_revolution_2: Mapped[int] = mapped_column(Integer, nullable=False)
+    sp_skill_revolution_1: Mapped[int] = mapped_column(Integer, nullable=False)
+    sp_skill_revolution_2: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
 class UnitSkillDatumRf(Base):
@@ -15381,6 +16608,10 @@ class UnitStatusCoefficient(Base):
     magic_str_coefficient: Mapped[float] = mapped_column(REAL, nullable=False)
     coefficient_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     magic_def_coefficient: Mapped[float] = mapped_column(REAL, nullable=False)
+    skill1_revolution_coefficient: Mapped[int] = mapped_column(Integer, nullable=False)
+    skill1_revolution_slv_coefficient: Mapped[float] = mapped_column(REAL, nullable=False)
+    skill2_revolution_coefficient: Mapped[int] = mapped_column(Integer, nullable=False)
+    skill2_revolution_slv_coefficient: Mapped[float] = mapped_column(REAL, nullable=False)
 
 
 class UnitTalent(Base):
@@ -15392,14 +16623,6 @@ class UnitTalent(Base):
     setting_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     talent_id: Mapped[int] = mapped_column(Integer, nullable=False)
     unit_id: Mapped[int] = mapped_column(Integer, nullable=False)
-
-
-class UnitUniqueEquip(Base):
-    __tablename__ = 'unit_unique_equip'
-
-    equip_slot: Mapped[int] = mapped_column(Integer, nullable=False)
-    equip_id: Mapped[int] = mapped_column(Integer, nullable=False)
-    unit_id: Mapped[int] = mapped_column(Integer, primary_key=True)
 
 
 class UnitUniqueEquipment(Base):
@@ -15428,15 +16651,15 @@ class UnlockRarity6(Base):
     material_count: Mapped[int] = mapped_column(Integer, nullable=False)
     energy_recovery_rate: Mapped[int] = mapped_column(Integer, nullable=False)
     accuracy: Mapped[int] = mapped_column(Integer, nullable=False)
-    slot_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    unit_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     atk: Mapped[int] = mapped_column(Integer, nullable=False)
     magic_critical: Mapped[int] = mapped_column(Integer, nullable=False)
     dodge: Mapped[int] = mapped_column(Integer, nullable=False)
-    unlock_level: Mapped[int] = mapped_column(Integer, primary_key=True)
+    slot_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     physical_penetrate: Mapped[int] = mapped_column(Integer, nullable=False)
     magic_def: Mapped[int] = mapped_column(Integer, nullable=False)
     magic_penetrate: Mapped[int] = mapped_column(Integer, nullable=False)
-    unit_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    unlock_level: Mapped[int] = mapped_column(Integer, primary_key=True)
     material_id: Mapped[int] = mapped_column(Integer, nullable=False)
     energy_reduce_rate: Mapped[int] = mapped_column(Integer, nullable=False)
     wave_energy_recovery: Mapped[int] = mapped_column(Integer, nullable=False)
@@ -15555,8 +16778,8 @@ class VoteUnit(Base):
     __tablename__ = 'vote_unit'
 
     unit_rarity: Mapped[int] = mapped_column(Integer, nullable=False)
-    unit_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     vote_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    unit_id: Mapped[int] = mapped_column(Integer, primary_key=True)
 
 
 class WacBirthdayDramaScript(Base):
@@ -15595,10 +16818,10 @@ class WacDatum(Base):
     draw_end_to_center: Mapped[int] = mapped_column(Integer, nullable=False)
     post_drama_id: Mapped[int] = mapped_column(Integer, nullable=False)
     mural_offset_x: Mapped[float] = mapped_column(REAL, nullable=False)
-    date_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    wac_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     unit_id_1: Mapped[int] = mapped_column(Integer, nullable=False)
     mural_group_id: Mapped[int] = mapped_column(Integer, nullable=False)
-    wac_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    date_id: Mapped[int] = mapped_column(Integer, primary_key=True)
 
 
 class WacDramaScript(Base):
@@ -15638,13 +16861,13 @@ class WacMuralDatum(Base):
     )
 
     depth: Mapped[int] = mapped_column(Integer, nullable=False)
-    date_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    mural_group_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     pos_x: Mapped[int] = mapped_column(Integer, nullable=False)
     parts_id: Mapped[int] = mapped_column(Integer, nullable=False)
     pos_y: Mapped[int] = mapped_column(Integer, nullable=False)
     width: Mapped[int] = mapped_column(Integer, nullable=False)
     height: Mapped[int] = mapped_column(Integer, nullable=False)
-    mural_group_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    date_id: Mapped[int] = mapped_column(Integer, primary_key=True)
 
 
 class WacPresentStillDatum(Base):

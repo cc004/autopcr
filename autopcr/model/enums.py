@@ -32,6 +32,8 @@ class eInventoryType(IntEnum):
     LabyrinthUnit = 27
     AlphaRupee = 28
     LabyrinthTreasureBox = 29
+    InvasionRelic = 30
+    BattlepassPoint = 31
     EquipmentBox = 50
     SeasonPassStamina = 51
     PaidItem = 52
@@ -81,6 +83,16 @@ class ePromotionLevel(IntEnum):
     LEVEL_38 = 38
     LEVEL_39 = 39
     LEVEL_40 = 40
+    LEVEL_41 = 41
+    LEVEL_42 = 42
+    LEVEL_43 = 43
+    LEVEL_44 = 44
+    LEVEL_45 = 45
+    LEVEL_46 = 46
+    LEVEL_47 = 47
+    LEVEL_48 = 48
+    LEVEL_49 = 49
+    LEVEL_50 = 50
 
 class ePartyType(IntEnum):
     QUEST = 1
@@ -136,6 +148,12 @@ class ePartyType(IntEnum):
     STORY_RAID_EVENT_RAID_2 = 1006
     STORY_RAID_EVENT_RAID_3 = 1007
     STORY_RAID_EVENT_RAID_4 = 1008
+    EMPRESS_RAID_BOSS_BATTLE_1 = 1009
+    EMPRESS_RAID_BOSS_BATTLE_2 = 1010
+    EMPRESS_RAID_BOSS_BATTLE_3 = 1011
+    EMPRESS_RAID_BOSS_BATTLE_4 = 1012
+    EMPRESS_RAID_BOSS_BATTLE_5 = 1013
+    EMPRESS_RAID_BOSS_BATTLE_6 = 1014
     MIROKU_MAIN_BATTLE = 3008
     INVALID_VALUE = -1
     BYWAY_QUEST = 42
@@ -177,7 +195,17 @@ class ePartyType(IntEnum):
     LABYRINTH_EX_1 = 132
     LABYRINTH_EX_2 = 133
     LABYRINTH_EX_3 = 134
+    INVASION_SINGLE_1 = 141
+    INVASION_SINGLE_2 = 142
+    INVASION_SINGLE_3 = 143
+    INVASION_SINGLE_4 = 144
+    INVASION_TRIPLE_1 = 145
+    INVASION_TRIPLE_2 = 146
+    INVASION_TRIPLE_3 = 147
     MINI_RAID = 151
+    HUNT = 161
+    EMPRESS_MAIN_BATTLE = 171
+    SECRET_DUNGEON = 191
 
 class eClanRole(IntEnum):
     MEMBER = 0
@@ -298,6 +326,9 @@ class eSystemId(IntEnum):
     STORY_RAID_EVENT = 123
     MAIN_QUEST_AUTO = 124
     DIMENSION_FAULT = 125
+    INVASION = 137
+    HUNT = 139
+    EMPRESS = 140
     NORMAL_SHOP = 201
     ARENA_SHOP = 202
     GRAND_ARENA_SHOP = 203
@@ -351,6 +382,8 @@ class eSystemId(IntEnum):
     CHARA_EXCHANGE_TICKET = 908
     TRIAL_BATTLE = 909
     DAILY_TASK = 910
+    BATTLEPASS = 911
+    SFC_ADVANCE_CAMPAIGN = 912
     TRAVEL = 1001
     HATSUNE_TOP = 6001
     HATSUNE_GACHA = 6002
@@ -425,12 +458,13 @@ class eSystemId(IntEnum):
     CARAVAN_MILE_SHOP = 990001
     CARAVAN_COIN_SHOP = 990002
     LABYRINTH_COIN_SHOP = 990003
+    STAMINA_POINT_SHOP = 990004
 
 class eShopItemBannerType(IntEnum):
     NONE = 0
     RED_RIBBON = 1
     BLUE_RIBBON = 2
-    GREEN_RIBBON = 3
+    SPECIAL_SHOP = 3
     INVALID_VALUE = -1
 
 class eExchangeStaminaState(IntEnum):
@@ -550,6 +584,8 @@ class eGachaDrawType(IntEnum):
     Temp_Ticket_10 = 9003
     Monthly_Free_Single = 9005
     Monthly_Free_Multi = 9006
+    TicketExclusive = 13
+    TicketExclusive10 = 14
 
 class eSkillLocationCategory(IntEnum):
     NO_SKILLSLOT = 0
@@ -702,6 +738,8 @@ class eCampaignCategory(IntEnum):
     PLAYER_EXP_AMOUNT_CROWN = 1251
     CROWN_CATEGORY_MIN = 1211
     CROWN_CATEGORY_MAX = 1251
+    MASTER_COIN_DROP_HUNT = 1341
+    PLAYER_EXP_AMOUNT_HUNT = 1351
 
 class eStoryVisibleType(IntEnum):
     PRE_STORYID_AND_LOVE_LEVEL = 0
@@ -754,6 +792,9 @@ class eParamType(IntEnum):
     DEBUFF_ENHANCE = 109
     HEAL_ENHANCE = 110
     ENERGY_CHARGE = 111
+    WHOLE_DAMAGE_UP = 112
+    WHOLE_DAMAGE_CUT = 113
+    TRANSCEND_DAMAGE = 114
 
 class eSeasonPackType(IntEnum):
     TRAINING_PACK = 1
@@ -784,6 +825,8 @@ class eBattleContentSupportPostType(IntEnum):
     LABYRINTH_BOSS = 12
     MRE = 13
     TALENT_QUEST = 14
+    INVASION_SINGLE = 15
+    INVASION_TRIPLE = 16
     INVALID_VALUE = -1
 
 class eSupportType(IntEnum):
@@ -802,6 +845,7 @@ class eLimitedMissionCategoryStatusType(IntEnum):
     NONE = 0
     CATEGORY_EFFECT = 2
     GROUP_EFFECT = 3
+    ALL_CLEAR = 4
     INVALID_VALUE = -1
 
 class eLabyrinthStatusType(IntEnum):
@@ -837,6 +881,7 @@ class eLabyrinthBlockType(IntEnum):
     RELIC = 6
     SHOP = 7
     BOSS_QUEST = 8
+    HELL_QUEST = 9
     INVALID_VALUE = -1
 
 class eFpcPeriod(IntEnum):
@@ -855,5 +900,19 @@ class eRoundEventResultType(IntEnum):
     SUCCESS = 1
     FAILURE = 2
     END = 3
+    INVALID_VALUE = -1
+
+class eLabyrinthBlockStatus(IntEnum):
+    NONE = 0
+    SKIPPED = 1
+    INVALID_VALUE = -1
+
+class eMissionProgressScheme(IntEnum):
+    LIMITED_MISSION = 1
+    MRE = 2
+    STATIONARY_MISSION = 3
+    BATTLEPASS = 4
+    INVASION_MISSION = 6
+    HUNT = 7
     INVALID_VALUE = -1
 

@@ -702,6 +702,7 @@ class ClanSearchRequest(Request[ClanSearchResponse]):
     member_condition_range: int = None
     activity: int = None
     clan_battle_mode: int = None
+    rank_range_id: int = None
     @property
     def url(self) -> str:
         return "clan/search_clan"
@@ -1792,11 +1793,6 @@ class MyPageRegisterMyPageRequest(Request[MyPageRegisterMyPageResponse]):
     @property
     def url(self) -> str:
         return "my_page/register_my_page"
-class MyPageSetMyPageRequest(Request[MyPageSetMyPageResponse]):
-    my_page_info: List[MyPageOld] = None
-    @property
-    def url(self) -> str:
-        return "my_page/set_my_page"
 class OtherClanInfoRequest(Request[OtherClanInfoResponse]):
     clan_id: int = None
     @property
@@ -2159,27 +2155,11 @@ class RoomItemSellRequest(Request[RoomItemSellResponse]):
     @property
     def url(self) -> str:
         return "room/sell"
-class RoomLevelUpEndRequest(Request[RoomLevelUpEndResponse]):
-    serial_id: int = None
-    @property
-    def url(self) -> str:
-        return "room/level_up_end"
 class RoomLevelUpShorteningRequest(Request[RoomLevelUpShorteningResponse]):
     serial_id: int = None
     @property
     def url(self) -> str:
         return "room/level_up_shortening"
-class RoomLevelUpStartRequest(Request[RoomLevelUpStartResponse]):
-    floor_number: int = None
-    serial_id: int = None
-    @property
-    def url(self) -> str:
-        return "room/level_up_start"
-class RoomLevelUpStopRequest(Request[RoomLevelUpStopResponse]):
-    serial_id: int = None
-    @property
-    def url(self) -> str:
-        return "room/level_up_stop"
 class RoomLikeHistoryRequest(Request[RoomLikeHistoryResponse]):
     @property
     def url(self) -> str:
@@ -2195,11 +2175,6 @@ class RoomMultiGiveGiftRequest(Request[RoomMultiGiveGiftResponse]):
     @property
     def url(self) -> str:
         return "room/multi_give_gift"
-class RoomMultiLevelUpEndRequest(Request[RoomMultiLevelUpEndResponse]):
-    serial_id_list: List[int] = None
-    @property
-    def url(self) -> str:
-        return "room/multi_level_up_end"
 class RoomMysetDeleteRequest(Request[RoomMysetDeleteResponse]):
     myset_index: int = None
     @property
@@ -2483,13 +2458,6 @@ class ShopAlchemyRequest(Request[ShopAlchemyResponse]):
     @property
     def url(self) -> str:
         return "shop/alchemy"
-class ShopBuyMultipleRequest(Request[ShopBuyMultipleResponse]):
-    system_id: int = None
-    slot_ids: List[int] = None
-    current_currency_num: int = None
-    @property
-    def url(self) -> str:
-        return "shop/buy_multiple"
 class ShopBuyRequest(Request[ShopBuyResponse]):
     system_id: int = None
     slot_id: int = None
@@ -3561,6 +3529,7 @@ class UnitGrowthEnhanceRequest(Request[UnitGrowthEnhanceResponse]):
         return "unit/growth_enhance"
 class UnitMultiAutomaticEnhanceRequest(Request[UnitMultiAutomaticEnhanceResponse]):
     enhance_list: List[MultiAutomaticEnhance] = None
+    is_synchro: int = None
     @property
     def url(self) -> str:
         return "unit/multi_automatic_enhance"
@@ -3947,6 +3916,48 @@ class AsmTopRequest(Request[AsmTopResponse]):
     @property
     def url(self) -> str:
         return "asm/top"
+class BattlepassLevelUpRequest(Request[BattlepassLevelUpResponse]):
+    season_id: int = None
+    current_jewel: int = None
+    after_jewel: int = None
+    current_level: int = None
+    after_level: int = None
+    @property
+    def url(self) -> str:
+        return "battlepass/level_up"
+class BattlepassReceiveLevelRewardAutoRequest(Request[BattlepassReceiveLevelRewardAutoResponse]):
+    @property
+    def url(self) -> str:
+        return "battlepass/receive_level_reward_auto"
+class BattlepassReceiveLevelRewardRequest(Request[BattlepassReceiveLevelRewardResponse]):
+    season_id: int = None
+    target_level: int = None
+    @property
+    def url(self) -> str:
+        return "battlepass/receive_level_reward"
+class BattlepassReceiveMissionRewardAutoRequest(Request[BattlepassReceiveMissionRewardAutoResponse]):
+    @property
+    def url(self) -> str:
+        return "battlepass/receive_mission_reward_auto"
+class BattlepassReceiveMissionRewardRequest(Request[BattlepassReceiveMissionRewardResponse]):
+    season_id: int = None
+    mission_id_list: List[int] = None
+    @property
+    def url(self) -> str:
+        return "battlepass/receive_mission_reward"
+class BattlepassReleaseLineRequest(Request[BattlepassReleaseLineResponse]):
+    season_id: int = None
+    line_id: int = None
+    plus_option: int = None
+    current_jewel: int = None
+    after_jewel: int = None
+    @property
+    def url(self) -> str:
+        return "battlepass/release_line"
+class BattlepassTopRequest(Request[BattlepassTopResponse]):
+    @property
+    def url(self) -> str:
+        return "battlepass/top"
 class BsmBattleFinishRequest(Request[BsmBattleFinishResponse]):
     battle_result: int = None
     token: str = None
@@ -4050,7 +4061,7 @@ class BywayQuestBattleRetireRequest(Request[BywayQuestBattleRetireResponse]):
     quest_id: int = None
     @property
     def url(self) -> str:
-        return ""
+        return "byway_quest/retire"
 class BywayQuestBattleStartRequest(Request[BywayQuestBattleStartResponse]):
     quest_id: int = None
     token: str = None
@@ -4109,7 +4120,7 @@ class CaravanDiceMultiRollRequest(Request[CaravanDiceMultiRollResponse]):
     roll_num: int = None
     @property
     def url(self) -> str:
-        return ""
+        return "caravan/dice_multiroll"
 class CaravanDiceRerollRequest(Request[CaravanDiceRerollResponse]):
     season_id: int = None
     current_count: int = None
@@ -4289,10 +4300,24 @@ class ColosseumTopRequest(Request[ColosseumTopResponse]):
     @property
     def url(self) -> str:
         return "colosseum/top"
+class ConnectRankEnhanceRequest(Request[ConnectRankEnhanceResponse]):
+    enhance_list: List[ConnectRankEnhanceInfo] = None
+    @property
+    def url(self) -> str:
+        return "connect_rank/enhance"
+class ConnectRankExceedLimitRequest(Request[ConnectRankExceedLimitResponse]):
+    unit_id: int = None
+    consume_item_list: List[EnhanceRecipe] = None
+    after_rank_limit: int = None
+    cost_gold: int = None
+    current_gold: int = None
+    @property
+    def url(self) -> str:
+        return "connect_rank/exceed_limit"
 class ConnectShopItemListRequest(Request[ConnectShopItemListResponse]):
     @property
     def url(self) -> str:
-        return ""
+        return "shop/connect_shop_item_list"
 class CrownBossBattleFinishRequest(Request[CrownBossBattleFinishResponse]):
     event_id: int = None
     quest_id: int = None
@@ -4384,12 +4409,6 @@ class CrownUnlockScenarioBossRequest(Request[CrownUnlockScenarioBossResponse]):
     @property
     def url(self) -> str:
         return "crown/unlock_scenario_boss"
-class CustomMissionAcceptRequest(Request[CustomMissionAcceptResponse]):
-    type: int = None
-    id: int = None
-    @property
-    def url(self) -> str:
-        return ""
 class DomeBattleFinishRequest(Request[DomeBattleFinishResponse]):
     quest_id: int = None
     user_unit_info: List[DomeBattleFinishUnitInfo] = None
@@ -4438,24 +4457,77 @@ class EmblemPossessionRequest(Request[EmblemPossessionResponse]):
     @property
     def url(self) -> str:
         return "emblem/possession"
+class EmpressBattleFinishRequest(Request[EmpressBattleFinishResponse]):
+    quest_id: int = None
+    battle_log_id: int = None
+    remain_time: int = None
+    user_unit: BossBattleFinishUnit = None
+    enemy_info: List[EventEnemyInfo] = None
+    auto_clear: int = None
+    support_unit_info: RentalMultipleSupportUnitInfo = None
+    @property
+    def url(self) -> str:
+        return "empress/battle_finish"
+class EmpressBattleRetireRequest(Request[EmpressBattleRetireResponse]):
+    quest_id: int = None
+    battle_log_id: int = None
+    @property
+    def url(self) -> str:
+        return "empress/battle_retire"
+class EmpressBattleStartRequest(Request[EmpressBattleStartResponse]):
+    quest_id: int = None
+    token: str = None
+    support_unit_info: RentalMultipleSupportUnitInfo = None
+    from_event_flag: int = None
+    @property
+    def url(self) -> str:
+        return "empress/battle_start"
+class EmpressPrincessSelectRequest(Request[EmpressPrincessSelectResponse]):
+    select_value: int = None
+    @property
+    def url(self) -> str:
+        return "empress/princess_select"
+class EmpressTopRequest(Request[EmpressTopResponse]):
+    is_first: int = None
+    @property
+    def url(self) -> str:
+        return "empress/top"
+class EmpressUpdateDeckRequest(Request[EmpressUpdateDeckResponse]):
+    deck_number: int = None
+    unit_id_1: int = None
+    unit_id_2: int = None
+    unit_id_3: int = None
+    unit_id_4: int = None
+    unit_id_5: int = None
+    @property
+    def url(self) -> str:
+        return "empress/update_deck"
 class EnhanceTalentLevelRequest(Request[EnhanceTalentLevelResponse]):
     enhance_info_list: List[TalentLevelInfo] = None
     item_list: List[ItemInfo] = None
     @property
     def url(self) -> str:
-        return ""
+        return "princess_knight/enhance_talent_level"
 class EnhanceTalentSkillRequest(Request[EnhanceTalentSkillResponse]):
     enhance_node_list: List[TalentSkillNodeInfo] = None
     item_list: List[ItemInfo] = None
     @property
     def url(self) -> str:
-        return ""
+        return "princess_knight/enhance_talent_skill"
 class EnhanceTeamSkillRequest(Request[EnhanceTeamSkillResponse]):
     enhance_node_list: List[TalentSkillNodeInfo] = None
     item_list: List[ItemInfo] = None
     @property
     def url(self) -> str:
-        return ""
+        return "princess_knight/enhance_team_skill"
+class EquipmentMultiAutomaticEnhanceUniqueRequest(Request[EquipmentMultiAutomaticEnhanceUniqueResponse]):
+    current_gold_num: int = None
+    use_growth_sphere: int = None
+    unit_id_list: List[int] = None
+    unit_info_list: List[MultiAutomaticEnhanceUniqueUnitInfo] = None
+    @property
+    def url(self) -> str:
+        return "equipment/multi_automatic_enhance_unique"
 class ExchangeTicketRewardListRequest(Request[ExchangeTicketRewardListResponse]):
     ticket_id: int = None
     @property
@@ -4472,35 +4544,31 @@ class ExternalPaymentApplyPendingProductListRequest(Request[ExternalPaymentApply
     @property
     def url(self) -> str:
         return "external_payment/apply_pending_product_list"
-class GachaMonthlyIndexRequest(Request[GachaMonthlyIndexResponse]):
-    @property
-    def url(self) -> str:
-        return "gacha/resident"
 class GetClearedUnitListRequest(Request[GetClearedUnitListResponse]):
     battle_content_id: eBattleContentSupportPostType = None
     quest_id: int = None
     @property
     def url(self) -> str:
-        return ""
+        return "support_unit/get_cleared_unit_list"
 class GetMreBossSupportListRequest(Request[GetMreBossSupportListResponse]):
     mre_id: int = None
     @property
     def url(self) -> str:
-        return ""
+        return "support_unit/get_mre_boss_support"
 class GetReusableSupportListRequest(Request[GetReusableSupportListResponse]):
     support_group: eSupportType = None
     @property
     def url(self) -> str:
-        return ""
+        return "support_unit/get_reusable_support_list"
 class GetSevenScenarioBossSupportListRequest(Request[GetSevenScenarioBossSupportListResponse]):
     event_id: int = None
     @property
     def url(self) -> str:
-        return ""
+        return "support_unit/get_seven_scenario_boss_support"
 class GetValidFriendSupportUnitListRequest(Request[GetValidFriendSupportUnitListResponse]):
     @property
     def url(self) -> str:
-        return ""
+        return "support_unit/get_valid_friend_support_unit_list"
 class HatsuneExPlusFinishRequest(Request[HatsuneExPlusFinishResponse]):
     event_id: int = None
     boss_id: int = None
@@ -4512,28 +4580,28 @@ class HatsuneExPlusFinishRequest(Request[HatsuneExPlusFinishResponse]):
     manual_flags: int = None
     @property
     def url(self) -> str:
-        return ""
+        return "event/hatsune/ex_plus_finish"
 class HatsuneExPlusHistoryRequest(Request[HatsuneExPlusHistoryResponse]):
     event_id: int = None
     appear_num: int = None
     page: int = None
     @property
     def url(self) -> str:
-        return ""
+        return "event/hatsune/ex_plus_history"
 class HatsuneExPlusResetRequest(Request[HatsuneExPlusResetResponse]):
     event_id: int = None
     boss_id: int = None
     appear_num: int = None
     @property
     def url(self) -> str:
-        return ""
+        return "event/hatsune/ex_plus_reset"
 class HatsuneExPlusRetireRequest(Request[HatsuneExPlusRetireResponse]):
     event_id: int = None
     boss_id: int = None
     manual_flags: int = None
     @property
     def url(self) -> str:
-        return ""
+        return "event/hatsune/ex_plus_retire"
 class HatsuneExPlusStartRequest(Request[HatsuneExPlusStartResponse]):
     boss_id: int = None
     event_id: int = None
@@ -4544,7 +4612,7 @@ class HatsuneExPlusStartRequest(Request[HatsuneExPlusStartResponse]):
     support_battle_rarity: int = None
     @property
     def url(self) -> str:
-        return ""
+        return "event/hatsune/ex_plus_start"
 class HatsuneQuestSkipMultipleRequest(Request[HatsuneQuestSkipMultipleResponse]):
     event_id: int = None
     normal_skip_list: List[QuestSkipInfo] = None
@@ -4552,39 +4620,177 @@ class HatsuneQuestSkipMultipleRequest(Request[HatsuneQuestSkipMultipleResponse])
     current_ticket_num: int = None
     @property
     def url(self) -> str:
-        return ""
+        return "event/hatsune/quest_skip_multiple"
 class HatsuneReadTopicTalkStoryRequest(Request[HatsuneReadTopicTalkStoryResponse]):
     event_id: int = None
     sub_story_id: int = None
     skip_info: StorySkipInfo = None
     @property
     def url(self) -> str:
-        return ""
+        return "event/hatsune/read_topic_talk_story"
 class HatsuneTopicTalkGetTopicRequest(Request[HatsuneTopicTalkGetTopicResponse]):
     event_id: int = None
     chara_index: int = None
     is_free: int = None
     @property
     def url(self) -> str:
-        return ""
+        return "event/hatsune/topic_talk_get_topic"
 class HatsuneTopicTalkTopRequest(Request[HatsuneTopicTalkTopResponse]):
     event_id: int = None
     @property
     def url(self) -> str:
-        return ""
+        return "event/hatsune/topic_talk_top"
 class HatsuneUnlockRestrictedTopicTalkStoryRequest(Request[HatsuneUnlockRestrictedTopicTalkStoryResponse]):
     event_id: int = None
     sub_story_id: int = None
     @property
     def url(self) -> str:
-        return ""
+        return "event/hatsune/unlock_restricted_topic_talk_story"
 class HatsuneUpdateSkipQuestListRequest(Request[HatsuneUpdateSkipQuestListResponse]):
     event_id: int = None
     skip_count: int = None
     skip_list: List[int] = None
     @property
     def url(self) -> str:
-        return ""
+        return "event/hatsune/update_skip_quest_list"
+class HuntClearPartyListRequest(Request[HuntClearPartyListResponse]):
+    quest_id: int = None
+    schedule_id: int = None
+    @property
+    def url(self) -> str:
+        return "hunt/clear_party_list"
+class HuntMissionAcceptRequest(Request[HuntMissionAcceptResponse]):
+    schedule_id: int = None
+    @property
+    def url(self) -> str:
+        return "hunt/mission_accept"
+class HuntQuestFinishRequest(Request[HuntQuestFinishResponse]):
+    schedule_id: int = None
+    quest_id: int = None
+    remain_time: int = None
+    unit_hp_list: List[UnitHpInfo] = None
+    auto_clear: int = None
+    is_rehearsal: int = None
+    @property
+    def url(self) -> str:
+        return "hunt/quest_finish"
+class HuntQuestRetireRequest(Request[HuntQuestRetireResponse]):
+    schedule_id: int = None
+    quest_id: int = None
+    is_rehearsal: int = None
+    @property
+    def url(self) -> str:
+        return "hunt/quest_retire"
+class HuntQuestStartRequest(Request[HuntQuestStartResponse]):
+    schedule_id: int = None
+    quest_id: int = None
+    token: str = None
+    is_rehearsal: int = None
+    @property
+    def url(self) -> str:
+        return "hunt/quest_start"
+class HuntTopRequest(Request[HuntTopResponse]):
+    @property
+    def url(self) -> str:
+        return "hunt/top"
+class InvasionBattleFinishRequest(Request[InvasionBattleFinishResponse]):
+    schedule_id: int = None
+    quest_id: int = None
+    difficulty: int = None
+    position_id: int = None
+    unit_hp_list: List[UnitHpInfo] = None
+    auto_clear: int = None
+    support_unit_info: RentalSupportUnitInfo = None
+    is_rehearsal: int = None
+    remain_time: int = None
+    @property
+    def url(self) -> str:
+        return "invasion/battle_finish"
+class InvasionBattleRetireRequest(Request[InvasionBattleRetireResponse]):
+    schedule_id: int = None
+    quest_id: int = None
+    difficulty: int = None
+    position_id: int = None
+    @property
+    def url(self) -> str:
+        return "invasion/battle_retire"
+class InvasionBattleSkipMultipleRequest(Request[InvasionBattleSkipMultipleResponse]):
+    schedule_id: int = None
+    skip_count: int = None
+    current_challenge_count: int = None
+    @property
+    def url(self) -> str:
+        return "invasion/battle_skip_multiple"
+class InvasionBattleSkipRequest(Request[InvasionBattleSkipResponse]):
+    schedule_id: int = None
+    position_id: int = None
+    @property
+    def url(self) -> str:
+        return "invasion/battle_skip"
+class InvasionBattleStartRequest(Request[InvasionBattleStartResponse]):
+    schedule_id: int = None
+    quest_id: int = None
+    difficulty: int = None
+    position_id: int = None
+    token: str = None
+    support_unit_info: RentalSupportUnitInfo = None
+    is_rehearsal: int = None
+    @property
+    def url(self) -> str:
+        return "invasion/battle_start"
+class InvasionLastBattleFinishRequest(Request[InvasionLastBattleFinishResponse]):
+    schedule_id: int = None
+    quest_id: int = None
+    difficulty: int = None
+    position_id: int = None
+    wave_result_list: List[TowerWaveResultInfo] = None
+    versus_user_list: List[DungeonQueryUnit] = None
+    auto_clear: int = None
+    support_unit_info: RentalSupportUnitInfo = None
+    is_rehearsal: int = None
+    @property
+    def url(self) -> str:
+        return "invasion/last_battle_finish"
+class InvasionLastBattleRetireRequest(Request[InvasionLastBattleRetireResponse]):
+    schedule_id: int = None
+    quest_id: int = None
+    difficulty: int = None
+    position_id: int = None
+    @property
+    def url(self) -> str:
+        return "invasion/last_battle_retire"
+class InvasionLastBattleSkipRequest(Request[InvasionLastBattleSkipResponse]):
+    schedule_id: int = None
+    position_id: int = None
+    @property
+    def url(self) -> str:
+        return "invasion/last_battle_skip"
+class InvasionLastBattleStartRequest(Request[InvasionLastBattleStartResponse]):
+    schedule_id: int = None
+    quest_id: int = None
+    difficulty: int = None
+    position_id: int = None
+    token: str = None
+    support_unit_info: RentalSupportUnitInfo = None
+    is_rehearsal: int = None
+    @property
+    def url(self) -> str:
+        return "invasion/last_battle_start"
+class InvasionMissionAcceptRequest(Request[InvasionMissionAcceptResponse]):
+    schedule_id: int = None
+    @property
+    def url(self) -> str:
+        return "invasion/mission_accept"
+class InvasionTopRequest(Request[InvasionTopResponse]):
+    @property
+    def url(self) -> str:
+        return "invasion/top"
+class InvasionUpdateRelicDeckRequest(Request[InvasionUpdateRelicDeckResponse]):
+    schedule_id: int = None
+    relic_id_list: List[int] = None
+    @property
+    def url(self) -> str:
+        return "invasion/update_relic_deck"
 class ItemConvertAlcesPointRequest(Request[ItemConvertAlcesPointResponse]):
     convert_item_list: List[ItemInfo] = None
     convert_equip_list: List[ItemInfo] = None
@@ -4592,6 +4798,12 @@ class ItemConvertAlcesPointRequest(Request[ItemConvertAlcesPointResponse]):
     @property
     def url(self) -> str:
         return "item/convert_alces_point"
+class LabyrinthAvoidDefeatRequest(Request[LabyrinthAvoidDefeatResponse]):
+    quest_id: int = None
+    enter_id: int = None
+    @property
+    def url(self) -> str:
+        return "labyrinth/avoid_defeat"
 class LabyrinthBattleFinishRequest(Request[LabyrinthBattleFinishResponse]):
     enter_id: int = None
     block_id: int = None
@@ -4616,6 +4828,11 @@ class LabyrinthBattleRetryRequest(Request[LabyrinthBattleRetryResponse]):
     @property
     def url(self) -> str:
         return "labyrinth/battle_retry"
+class LabyrinthBattleSkipRequest(Request[LabyrinthBattleSkipResponse]):
+    enter_id: int = None
+    @property
+    def url(self) -> str:
+        return "labyrinth/battle_skip"
 class LabyrinthBattleStartRequest(Request[LabyrinthBattleStartResponse]):
     enter_id: int = None
     block_id: int = None
@@ -4727,7 +4944,7 @@ class LabyrinthReRollUnitRequest(Request[LabyrinthReRollUnitResponse]):
     reroll_unit_count: int = None
     @property
     def url(self) -> str:
-        return ""
+        return "labyrinth/reroll_unit"
 class LabyrinthResumeRequest(Request[LabyrinthResumeResponse]):
     enter_id: int = None
     @property
@@ -5030,6 +5247,11 @@ class ProfileSetPictureFrameRequest(Request[ProfileSetPictureFrameResponse]):
     @property
     def url(self) -> str:
         return "profile/set_picture_frame"
+class RoomMultiLevelUpRequest(Request[RoomMultiLevelUpResponse]):
+    level_up_list: List[ItemLevelUpData] = None
+    @property
+    def url(self) -> str:
+        return "room/multi_level_up"
 class SeasonPassBuyLevelRequest(Request[SeasonPassBuyLevelResponse]):
     season_id: int = None
     current_currency_num: int = None
@@ -5307,6 +5529,17 @@ class SevenUpdateSkipQuestListRequest(Request[SevenUpdateSkipQuestListResponse])
     @property
     def url(self) -> str:
         return "seven/update_skip_quest_list"
+class SfcSelectRequest(Request[SfcSelectResponse]):
+    schedule_id: int = None
+    select_value: int = None
+    @property
+    def url(self) -> str:
+        return "sfc/select"
+class SfcTopRequest(Request[SfcTopResponse]):
+    schedule_id: int = None
+    @property
+    def url(self) -> str:
+        return "sfc/top"
 class ShopBuyBulkRequest(Request[ShopBuyBulkResponse]):
     system_id: int = None
     buy_item_list: List[BuyBulkBuyItemList] = None
@@ -5314,6 +5547,38 @@ class ShopBuyBulkRequest(Request[ShopBuyBulkResponse]):
     @property
     def url(self) -> str:
         return "shop/buy_bulk"
+class SreAdvReadRequest(Request[SreAdvReadResponse]):
+    sre_id: int = None
+    adv_id: int = None
+    @property
+    def url(self) -> str:
+        return "sre/adv_read"
+class StaminaPointShopBuyRequest(Request[StaminaPointShopBuyResponse]):
+    schedule_id: int = None
+    buy_item_list: List[StaminaPointShopBuyItem] = None
+    coin_id: int = None
+    current_coin_num: int = None
+    @property
+    def url(self) -> str:
+        return "stamina_point_shop/buy"
+class StaminaPointShopLineupRequest(Request[StaminaPointShopLineupResponse]):
+    schedule_id: int = None
+    @property
+    def url(self) -> str:
+        return "stamina_point_shop/lineup"
+class StaminaPoolGetListRequest(Request[StaminaPoolGetListResponse]):
+    @property
+    def url(self) -> str:
+        return "stamina_pool/get_list"
+class StaminaPoolReceiveRequest(Request[StaminaPoolReceiveResponse]):
+    total_stamina: int = None
+    mission_id_list: List[int] = None
+    limited_present_id_list: List[int] = None
+    unlimited_present_id_list: List[int] = None
+    room_item_id_list: List[int] = None
+    @property
+    def url(self) -> str:
+        return "stamina_pool/receive"
 class StoryDeleteBookmarkRequest(Request[StoryDeleteBookmarkResponse]):
     story_id_list: List[int] = None
     @property
@@ -5467,7 +5732,7 @@ class TestBuyMonthlyCardRequest(Request[TestBuyMonthlyCardResponse]):
     max_free_count_10: int = None
     @property
     def url(self) -> str:
-        return ""
+        return "test/buy_month_card"
 class TestBuyTicketRequest(Request[TestBuyTicketResponse]):
     season_id: int = None
     @property
@@ -5488,6 +5753,12 @@ class TravelResultRoundEventRequest(Request[TravelResultRoundEventResponse]):
     @property
     def url(self) -> str:
         return "travel/result_round_event"
+class UniqueEquip1SpecializeRequest(Request[UniqueEquip1SpecializeResponse]):
+    unit_id: int = None
+    consume_item_list: List[EnhanceRecipe] = None
+    @property
+    def url(self) -> str:
+        return "equipment/specialize_unique_1"
 class UniqueEquip2MultiEnhanceRequest(Request[UniqueEquip2MultiEnhanceResponse]):
     unit_id: int = None
     current_enhance_level: int = None
@@ -5506,6 +5777,11 @@ class UnitChangeMultiAutomaticPromotionSettingRequest(Request[UnitChangeMultiAut
     @property
     def url(self) -> str:
         return "unit/change_multi_automatic_promotion_setting"
+class UnitChangeMultiAutomaticUniqueEquipSettingRequest(Request[UnitChangeMultiAutomaticUniqueEquipSettingResponse]):
+    setting: List[int] = None
+    @property
+    def url(self) -> str:
+        return "unit/change_multi_automatic_unique_equip_setting"
 class UnitGetMultiAutomaticSettingRequest(Request[UnitGetMultiAutomaticSettingResponse]):
     @property
     def url(self) -> str:
@@ -5516,6 +5792,7 @@ class UnitMultiAutomaticPromotionRequest(Request[UnitMultiAutomaticPromotionResp
     promotion_info_list: List[MultiAutomaticPromotion] = None
     free_promotion_unit_id_list: List[int] = None
     current_gold: int = None
+    is_synchro: int = None
     @property
     def url(self) -> str:
         return "unit/multi_automatic_promotion"
