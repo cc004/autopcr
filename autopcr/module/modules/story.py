@@ -122,13 +122,6 @@ class main_story_reading(Module):
 @name('阅读露娜塔剧情')
 @default(True)
 class tower_story_reading(Module):
-    async def _is_summit_ex_cleared(self, client: pcrclient, quest_id: int) -> bool:
-        tower = client.data.tower_status
-        if tower is not None and tower.max_cleared_ex_quest_id == quest_id:
-            return True
-        top = await client.get_tower_top(return_cleared_ex_quest=True)
-        return quest_id in (top.cleared_ex_quest_ids or [])
-
     async def do_task(self, client: pcrclient):
         read_story = set(client.data.read_story_ids)
         read_story.add(0) # no pre story
@@ -141,16 +134,15 @@ class tower_story_reading(Module):
 
             quest_id = story.unlock_quest_id
             if not await client.unlock_quest_id(quest_id):
-                # 第 30 章第 4 话要求通关 780 层 EX，普通塔层进度无法判定。
-                if story.story_id == 7030004 and quest_id == 72570780:
-                    if not await self._is_summit_ex_cleared(client, quest_id):
-                        self._log(f"《{story.title}》需先通关 780 层 EX")
-                        break
+                quest = db.tower_quest.get(quest_id)
+                if quest is not None:
+                    requirement = f"第 {quest.floor_num} 层"
                 else:
-                    quest = db.tower_quest.get(quest_id)
-                    requirement = f"第 {quest.floor_num} 层" if quest is not None else f"关卡 {quest_id}"
-                    self._log(f"《{story.title}》需先通关{requirement}")
-                    break
+                    ex_floor = next((q.floor_num for q in db.tower_quest.values()
+                                     if q.open_tower_ex_quest_id == quest_id), None)
+                    requirement = f"第 {ex_floor} 层 EX" if ex_floor is not None else f"关卡 {quest_id}"
+                self._log(f"《{story.title}》需先通关{requirement}")
+                break
 
             await client.read_story(story.story_id)
             read_story.add(story.story_id)
