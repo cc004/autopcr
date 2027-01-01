@@ -172,16 +172,15 @@ class datamgr(BaseModel, Component[apiclient]):
         if db.is_abyss_quest(quest):
             return self.settings.abyss.daily_clear_limit_count
         if db.is_talent_quest(quest):
-            base = self.settings.talent_quest.daily_clear_limit_count
-            category = eCampaignCategory.CHALLENGE_NUM_TALENT_QUEST
+            return self.settings.talent_quest.daily_clear_limit_count
+
+        base = db.quest_info[quest].daily_limit
+        if db.is_hard_quest(quest):
+            category = eCampaignCategory.CHALLENGE_NUM_HARD
+        elif db.is_very_hard_quest(quest):
+            category = eCampaignCategory.CHALLENGE_NUM_VERY_HARD
         else:
-            base = db.quest_info[quest].daily_limit
-            if db.is_hard_quest(quest):
-                category = eCampaignCategory.CHALLENGE_NUM_HARD
-            elif db.is_very_hard_quest(quest):
-                category = eCampaignCategory.CHALLENGE_NUM_VERY_HARD
-            else:
-                return base
+            return base
 
         # 次数庆典的 value 是追加次数，直接使用原值。
         return base + self.get_campaign_times(
