@@ -125,24 +125,34 @@ class tower_story_reading(Module):
     async def do_task(self, client: pcrclient):
         read_story = set(client.data.read_story_ids)
         read_story.add(0) # no pre story
+        read_count = 0
+        now = apiclient.datetime
         for story in db.tower_story:
-            now = apiclient.datetime
-            start_time = db.parse_time(story.start_time)
-            if now < start_time:
+            if (story.story_id in read_story or story.pre_story_id not in read_story
+                    or now < db.parse_time(story.start_time)):
                 continue
-            if story.story_id not in read_story and story.pre_story_id in read_story:
-                if not await client.unlock_quest_id(story.unlock_quest_id):
-                    floor_num = db.tower_quest[story.unlock_quest_id].floor_num if story.unlock_quest_id in db.tower_quest else 0
-                    self._log(f"层数{floor_num}未通关，无法观看{story.title}\n")
-                    break
-                await client.read_story(story.story_id)
-                read_story.add(story.story_id)
-                self._log(f"阅读了{story.title}")
+
+            quest_id = story.unlock_quest_id
+            if not await client.unlock_quest_id(quest_id):
+                quest = db.tower_quest.get(quest_id)
+                if quest is not None:
+                    requirement = f"第 {quest.floor_num} 层"
+                else:
+                    ex_floor = next((q.floor_num for q in db.tower_quest.values()
+                                     if q.open_tower_ex_quest_id == quest_id), None)
+                    requirement = f"第 {ex_floor} 层 EX" if ex_floor is not None else f"关卡 {quest_id}"
+                self._log(f"《{story.title}》需先通关{requirement}")
+                break
+
+            await client.read_story(story.story_id)
+            read_story.add(story.story_id)
+            read_count += 1
+            self._log(f"阅读了{story.title}")
 
         client.data.read_story_ids = list(read_story)
         if not self.log:
             raise SkipError("不存在未阅读的露娜塔剧情")
-        self._log(f"共{len(self.log)}篇")
+        self._log(f"共{read_count}篇")
 
 @name('阅读活动剧情')
 @default(True)

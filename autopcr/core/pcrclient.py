@@ -1702,11 +1702,15 @@ class pcrclient(apiclient):
         return await self.request(req)
 
     async def unlock_quest_id(self, quest: int):
+        tower = self.data.tower_status
         return (
             (quest == 0) or
             (quest in self.data.quest_dict and self.data.quest_dict[quest].clear_flg > 0) or 
             (quest in self.data.cleared_byway_quest_id_set) or
-            (quest in db.tower_quest and self.data.tower_status and self.data.tower_status.cleared_floor_num >= db.tower_quest[quest].floor_num)
+            # EX 可跳过，登录数据只能确认最高已通关的那一关。
+            (tower is not None and tower.max_cleared_ex_quest_id == quest) or
+            (tower is not None and tower.cleared_floor_num is not None and
+             quest in db.tower_quest and tower.cleared_floor_num >= db.tower_quest[quest].floor_num)
         )
 
     async def quest_skip_aware(self, quest: int, times: int, recover: bool = False, is_total: bool = False) -> Tuple[List[InventoryInfo], int, bool]:
